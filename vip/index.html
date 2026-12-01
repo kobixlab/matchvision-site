@@ -234,7 +234,7 @@ body[data-hero="a"] .hero[data-v="a"],body[data-hero="b"] .hero[data-v="b"],body
 .rail::-webkit-scrollbar{display:none}
 .shot{flex:0 0 86%;max-width:440px;scroll-snap-align:center;border:0;padding:0;background:var(--dark);border-radius:22px;overflow:hidden;box-shadow:0 18px 36px #0D0D0D2E;text-align:left;transform:scale(.9);opacity:.55;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s ease}
 .shot.on{transform:none;opacity:1}
-.shot img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#1B1B1D}   /* 6.9.6: never zoomed or cut */
+.shot img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#1B1B1D;color:transparent}   /* 6.9.6: never zoomed or cut */
 .shot div{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;color:#fff;font-size:15px;font-weight:800;gap:10px}
 .shot div span{background:var(--win);color:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px;white-space:nowrap;flex:none}
 .shot div span.pp{background:var(--part);color:var(--ink)}
@@ -978,7 +978,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '6.9.6';
+const PAGE_VERSION = '6.9.7';
 (function () { const e = document.getElementById('pv'); if (e) e.textContent = PAGE_VERSION; })();   // 6.9.3: the footer shows the real page version
 (function () {
   try {
@@ -1339,6 +1339,13 @@ document.addEventListener('keydown', function (e) {
 });
 // ---------- VIP cards: centred, slide by themselves, swipe any time ----------
 let cardAt = 0, auto = null, pausedUntil = 0;
+// 6.9.7 (Philip 1 Dec 21:33: "this card is not showing"): a VIP card picture that fails to load tries the full picture,
+// then tries again twice (1.5 s and 4 s later). The pictures load straight away (not lazy), and never show the alt words.
+function cardErr(img) {
+  const t = +(img.dataset.t || 0); img.dataset.t = t + 1;
+  if (t === 0 && img.dataset.full && img.src !== img.dataset.full) { img.src = img.dataset.full; return; }
+  if (t < 3) { const base = (img.dataset.full || img.src).split('?')[0]; setTimeout(function () { img.src = base + '?r=' + Date.now(); }, t < 2 ? 1500 : 4000); }
+}
 function cards() { return [].slice.call(document.querySelectorAll('#rail .shot')); }
 function goCard(i, smooth) {
   const cs = cards(); if (!cs.length) return;
@@ -1432,7 +1439,7 @@ function showRecord(list) {
   const wins = withImg.map(function (r, v) { return { r: r, v: v }; }).filter(function (x) { return x.r.won === x.r.of && x.r.date >= WINS_FROM; }).slice(0, WINS_MAX);
   $('rail').innerHTML = wins.map(function (x, i) { const r = x.r;
     const c = r.won === r.of ? '' : r.won === 0 ? 'll' : 'pp';  // green, red or amber
-    return '<button type="button" class="shot" data-s="' + i + '" data-v="' + x.v + '"><img loading="lazy" decoding="async" src="' + MVA + (r.sm || r.img) + '" data-full="' + MVA + r.img + '" onerror="if(this.dataset.full&&this.src!==this.dataset.full)this.src=this.dataset.full" alt="Vision Premium ' + words(r.date) + '"><div>' + words(r.date) + '<span class="' + c + '">' + r.won + '/' + r.of + ' Won</span></div></button>';
+    return '<button type="button" class="shot" data-s="' + i + '" data-v="' + x.v + '"><img loading="eager" fetchpriority="low" decoding="async" src="' + MVA + (r.sm || r.img) + '" data-full="' + MVA + r.img + '" onerror="cardErr(this)" alt="Vision Premium ' + words(r.date) + '"><div>' + words(r.date) + '<span class="' + c + '">' + r.won + '/' + r.of + ' Won</span></div></button>';
   }).join('') || '<p class="lead">Our recent VIP wins show here.</p>';
   $('rail').onclick = function (e) { const b = e.target.closest('.shot'); if (!b) return; if (+b.dataset.s !== cardAt) { pausedUntil = Date.now() + 4000; goCard(+b.dataset.s); } else openViewer(+b.dataset.v); };
   $('dots').innerHTML = wins.map(function (_, i) { return '<i data-i="' + i + '"></i>'; }).join('');
