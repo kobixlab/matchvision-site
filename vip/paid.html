@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3F7E4">
+<link rel="icon" href="../icons/icon-192.png">
+<title>Payment Received · Vision Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap">
+<style>
+/* Thank-you page 1.0 (Philip 1 Dec 2026, site 6.9): Whop sends every website buyer here with ?way=room|pm|wa|email.
+   It tells them the one last step for the way they chose. Match Vision black + lime, same as the join page. */
+:root{--bg:#F3F7E4;--paper:#FFFFFF;--ink:#0D0D0D;--ink2:#2B2E25;--sub:#55594B;--lime:#DFFB51;--dark:#111111;--win:#16A34A;
+  --f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--h:"Sora","Inter",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);-webkit-font-smoothing:antialiased}
+main{max-width:520px;margin:0 auto;padding:28px max(18px,env(safe-area-inset-left,0px)) 40px max(18px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--h);font-weight:800;font-size:15px;letter-spacing:-.01em}
+.brand img{width:34px;height:34px;border-radius:10px}
+.card{background:var(--dark);color:#fff;border-radius:24px;padding:26px 22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 40px #0D0D0D26}
+.tick{width:58px;height:58px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center}
+.tick svg{width:30px;height:30px}
+h1{font-family:var(--h);font-size:28px;line-height:1.1;margin:4px 0 0;letter-spacing:-.02em}
+.card p{margin:0;color:#FFFFFFC7;font-size:15px;line-height:1.5}
+.step{background:var(--paper);border:1px solid #0D0D0D17;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.step .lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+.step h2{font-family:var(--h);font-size:21px;margin:0;letter-spacing:-.01em}
+.step p{margin:0;color:var(--ink2);font-size:15px;line-height:1.5}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;border-radius:16px;font-weight:800;font-size:16.5px;text-decoration:none;text-align:center;padding:12px 16px}
+.btn svg{width:20px;height:20px;flex:none}
+.lime{background:var(--lime);color:var(--ink);border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
+.lime:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.dark{background:var(--ink);color:#fff}
+.fast{background:#FFFFFF;border:2px dashed #0D0D0D2E;border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.fast b{font-family:var(--h);font-size:17px}
+.fast p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.5}
+.small{font-size:13px;color:var(--sub);text-align:center;line-height:1.5;margin:4px 0 0}
+.small a{color:var(--ink);font-weight:700}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="../icons/icon-192.png" alt="">Match Vision · Vision Premium</div>
+
+  <section class="card">
+    <span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <h1>Payment Received</h1>
+    <p>Welcome To Vision Premium. Thank you for joining us.</p>
+  </section>
+
+  <!-- Telegram VIP Channel / Telegram private message -->
+  <section class="step" id="w-tg" hidden>
+    <span class="lbl">One Last Tap</span>
+    <h2>Get Your Private VIP Link</h2>
+    <p>Tap below. Telegram opens our VIP bot: send it the <b>email you just paid with</b> and your private link comes in seconds.</p>
+    <a class="btn lime" id="tgbtn" href="https://t.me/MatchVision707Bot?start=whop">Open Telegram And Get My Link
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="small" id="pmnote" hidden>Your VIP games then come straight to your Telegram chats.</p>
+  </section>
+
+  <!-- WhatsApp -->
+  <section class="step" id="w-wa" hidden>
+    <span class="lbl">One Last Tap</span>
+    <h2>Send Us Your WhatsApp</h2>
+    <p>Tap below to send us one WhatsApp message <b>from the number you want your games on</b>. Your VIP games then come to that WhatsApp every day, before kick-off.</p>
+    <a class="btn lime" id="wabtn" href="#">Send My WhatsApp Number
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </section>
+
+  <!-- Email -->
+  <section class="step" id="w-email" hidden>
+    <span class="lbl">You Are All Set</span>
+    <h2>Your Games Come By Email</h2>
+    <p>Your VIP games come to <b>the email you paid with</b>, every day before kick-off. The first day, check your spam folder and mark us as safe.</p>
+  </section>
+
+  <!-- Telegram is our fastest (WhatsApp and Email buyers) -->
+  <section class="fast" id="fast" hidden>
+    <b>⚡ Telegram Is Our Fastest</b>
+    <p>Your games land the second they drop. Want them on Telegram instead? Open our VIP bot and send it the email you paid with.</p>
+    <a class="btn dark" href="https://t.me/MatchVision707Bot?start=whop">Open Telegram</a>
+  </section>
+
+  <p class="small">Questions? <a href="https://t.me/MatchVision707Bot">Message our VIP assistant</a> · <a href="./">Back to Vision Premium</a></p>
+</main>
+<script>
+// WhatsApp number with country code, digits only (the same one as the join page's WA).
+const WA = '';
+const way = (new URLSearchParams(location.search).get('way') || 'room').toLowerCase();
+const $ = function (id) { return document.getElementById(id); };
+if (way === 'wa' && WA) {
+  $('w-wa').hidden = false;
+  $('fast').hidden = false;
+  $('wabtn').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(
+    'Hi Match Vision, I just paid for Vision Premium on your website. Please send my VIP games to this WhatsApp number. The email I paid with: ');
+} else if (way === 'email') {
+  $('w-email').hidden = false;
+  $('fast').hidden = false;
+} else {
+  $('w-tg').hidden = false;
+  if (way === 'pm') $('pmnote').hidden = false;
+}
+</script>
+</body>
+</html>
