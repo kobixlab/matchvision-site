@@ -292,6 +292,13 @@ body[data-hero="a"] .hero[data-v="a"],body[data-hero="b"] .hero[data-v="b"],body
 .paybtn{width:100%;min-height:62px;font-size:17.5px;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
 .paybtn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
 .agree{color:var(--sub);font-size:12.5px;text-align:center;line-height:1.5}
+.stabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.stab{padding:9px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font:inherit;font-weight:800;font-size:14px;cursor:pointer;color:var(--ink)}
+.stab.on{background:var(--ink);color:var(--lime);border-color:var(--ink)}
+.ssoon{background:var(--dark,#111);color:#fff;border-radius:24px;padding:30px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.ssoon .sball{width:58px;height:58px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-size:30px}
+.ssoon b{font-size:20px}.ssoon span:last-child{color:#FFFFFFB3;font-size:14px;line-height:1.5}
+#record [hidden]{display:none!important}
 .momo-note{display:block;text-align:center;margin:12px 0 0;color:var(--lime);font-weight:800;font-size:14px;text-decoration:underline;text-underline-offset:3px}.momo-note[hidden]{display:none}
 .fn2{display:flex;align-items:center;gap:11px;margin:0 0 12px;padding:10px 12px 10px 14px;border-left:4px solid #0D0D0D;background:#DFFB5166;border-radius:0 10px 10px 0;font-size:13.5px;line-height:1.45;color:var(--ink);font-weight:500}.fn2 b{color:var(--ink);font-weight:800}.dot5{width:9px;height:9px;flex:none;border-radius:50%;background:var(--win);box-shadow:0 0 0 4px #16A34A2E}
 .agree button{border:0;background:none;padding:0;font-weight:700;text-decoration:underline;color:var(--ink)}
@@ -669,6 +676,12 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
 
   <section id="record">
     <h2 class="title">Every VIP Day, Wins And Losses</h2>
+    <div class="stabs" role="tablist" aria-label="Sport">
+      <button type="button" class="stab on" data-sport="football" role="tab" aria-selected="true">⚽ Football</button>
+      <button type="button" class="stab" data-sport="tennis" role="tab" aria-selected="false">🎾 Tennis</button>
+      <button type="button" class="stab" data-sport="basketball" role="tab" aria-selected="false">🏀 Basketball</button>
+    </div>
+    <div class="ssoon" id="ssoon" hidden><span class="sball" id="ssoonIcon">🎾</span><b id="ssoonTitle">Tennis Starts Soon</b><span>Its own record shows here from its first day, wins and losses.</span></div>
     <div class="kpis">
       <button class="kpi" data-rec="all"><b data-k="won">–</b><span>VIP Picks Won</span></button>
       <button class="kpi main" data-rec="all"><b data-k="rate">–</b><span>Win Rate</span></button>
@@ -832,7 +845,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
     <a class="brand" href="#" aria-label="Back To Top"><img src="data:image/png;base64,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" alt="Match Vision" fetchpriority="high" onerror="this.replaceWith(Object.assign(document.createElement('b'),{className:'lw',textContent:'MV.'}))"></a>
     <div class="flinks"><button data-goto="t-terms">Terms</button><button data-goto="t-refund">Refunds</button><button data-goto="t-play">Responsible Play</button><button data-goto="t-privacy">Privacy</button><button data-goto="faq">FAQ</button></div>
     <div><span class="b18">18+</span>18+ only. Predictions are based on data and analysis. No outcome is guaranteed.</div>
-    <div>© <span id="yr">2026</span> Match Vision · Vision Premium · Page <span id="pv">6.9.4</span></div>
+    <div>© <span id="yr">2026</span> Match Vision · Vision Premium · Page <span id="pv">6.9.5</span></div>
     <button class="up" type="button" id="backtop">Back to top ↑</button>
   </footer>
 </main>
@@ -957,7 +970,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '6.9.4';
+const PAGE_VERSION = '6.9.5';
 (function () { const e = document.getElementById('pv'); if (e) e.textContent = PAGE_VERSION; })();   // 6.9.3: the footer shows the real page version
 (function () {
   try {
@@ -1411,6 +1424,16 @@ $('barPay').addEventListener('click', function (e) {
   if (WHOP.any && !(cur && cur[0] === 'GH')) { window.open(WHOP.any, '_blank', 'noopener'); return; }   // 6.9.4: straight to Whop (Ghana: the steps, for MoMo)
   $('join').scrollIntoView({ behavior: 'smooth', block: 'start' });
   setTimeout(function () { const p = $('picker'); p.classList.remove('flash'); void p.offsetWidth; p.classList.add('flash'); }, 500);
+});
+
+// ---------- 6.9.5 (Philip 1 Dec): sport tabs on the record. Football = the VIP record; tennis and basketball start soon
+document.querySelectorAll('.stab').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.stab').forEach(function (x) { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    const sp = b.dataset.sport, fb = sp === 'football';
+    document.querySelector('#record .kpis').hidden = !fb; $('board').hidden = !fb; $('ssoon').hidden = fb;
+    if (!fb) { $('ssoonIcon').textContent = sp === 'tennis' ? '🎾' : '🏀'; $('ssoonTitle').textContent = (sp === 'tennis' ? 'Tennis' : 'Basketball') + ' Starts Soon'; }
+  });
 });
 
 // ---------- FAQ: the first 6, then Show All ----------
