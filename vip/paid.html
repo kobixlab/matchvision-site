@@ -37,6 +37,10 @@ h1{font-family:var(--h);font-size:28px;line-height:1.1;margin:4px 0 0;letter-spa
 .fast{background:#FFFFFF;border:2px dashed #0D0D0D2E;border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
 .fast b{font-family:var(--h);font-size:17px}
 .fast p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.5}
+.ghost{background:#fff;color:var(--ink);border:2px solid var(--ink);font-family:inherit;cursor:pointer;width:100%}
+.tip{display:flex;align-items:center;gap:11px;margin:0;padding:10px 12px 10px 14px;border-left:4px solid #0D0D0D;background:#DFFB5166;border-radius:0 10px 10px 0;font-size:13.5px;line-height:1.45;color:var(--ink)}
+.tip .dot{width:9px;height:9px;flex:none;border-radius:50%;background:var(--win);box-shadow:0 0 0 4px #16A34A2E}
+.ok{margin:0;background:#16A34A14;border:1px solid #16A34A55;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.5;color:var(--ink2)}
 .small{font-size:13px;color:var(--sub);text-align:center;line-height:1.5;margin:4px 0 0}
 .small a{color:var(--ink);font-weight:700}
 [hidden]{display:none!important}
@@ -50,6 +54,18 @@ h1{font-family:var(--h);font-size:28px;line-height:1.1;margin:4px 0 0;letter-spa
     <span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     <h1>Payment Received</h1>
     <p>Welcome To Vision Premium. Thank you for joining us.</p>
+  </section>
+
+  <!-- 1.1 (Philip 1 Dec 19:50): paid with the big Join button = choose where the games go NOW -->
+  <section class="step" id="w-choose" hidden>
+    <span class="lbl">One Last Step</span>
+    <h2>Where Do You Want Your Games?</h2>
+    <p class="tip"><span class="dot"></span><span><b>Tip: Telegram Is Our Fastest.</b> Your games land the second they drop.</span></p>
+    <a class="btn lime" href="https://t.me/MatchVision707Bot?start=whop_room">📢 Telegram VIP Channel</a>
+    <a class="btn dark" href="https://t.me/MatchVision707Bot?start=whop_pm">💬 Telegram Private Message</a>
+    <button class="btn ghost" type="button" id="emailBtn">✉️ Email</button>
+    <p class="small" id="tgnote">Telegram opens our VIP bot: send it the email you just paid with and your access comes in seconds.</p>
+    <p class="ok" id="emailOk" hidden><b>✅ You Are All Set.</b> Your VIP games come to <b>the email you paid with</b>, every day before kick-off. The first day, check your spam folder and mark us as safe.</p>
   </section>
 
   <!-- Telegram VIP Channel / Telegram private message -->
@@ -97,6 +113,9 @@ if (way === 'wa' && WA) {
   $('fast').hidden = false;
   $('wabtn').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(
     'Hi Match Vision, I just paid for Vision Premium on your website. Please send my VIP games to this WhatsApp number. The email I paid with: ');
+} else if (way === 'choose') {
+  $('w-choose').hidden = false;
+  $('emailBtn').addEventListener('click', function () { $('emailOk').hidden = false; $('tgnote').hidden = true; this.hidden = true; });
 } else if (way === 'email') {
   $('w-email').hidden = false;
   $('fast').hidden = false;
