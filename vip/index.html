@@ -232,6 +232,10 @@ body[data-hero="a"] .hero[data-v="a"],body[data-hero="b"] .hero[data-v="b"],body
 /* ===== Latest results gallery ===== */
 .rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--padL)) 0 calc(-1 * var(--padR));padding:8px 9% 22px;scrollbar-width:none;scroll-behavior:smooth}
 .rail::-webkit-scrollbar{display:none}
+/* 6.9.8 (Philip 1 Dec 23:24, laptop: the middle card was dim and the side card bright): the cards are measured from the
+   rail itself, and on a wide screen the rail leaves room so the first and last card can sit in the middle too */
+.rail{position:relative}
+@media (min-width:600px){.rail{padding-left:calc(50% - 220px);padding-right:calc(50% - 220px)}.shot{flex-basis:440px}}
 .shot{flex:0 0 86%;max-width:440px;scroll-snap-align:center;border:0;padding:0;background:var(--dark);border-radius:22px;overflow:hidden;box-shadow:0 18px 36px #0D0D0D2E;text-align:left;transform:scale(.9);opacity:.55;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s ease}
 .shot.on{transform:none;opacity:1}
 .shot img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#1B1B1D;color:transparent}   /* 6.9.6: never zoomed or cut */
@@ -978,7 +982,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '6.9.7';
+const PAGE_VERSION = '6.9.8';
 (function () { const e = document.getElementById('pv'); if (e) e.textContent = PAGE_VERSION; })();   // 6.9.3: the footer shows the real page version
 (function () {
   try {
