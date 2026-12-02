@@ -736,6 +736,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
           <span id="paytext">Pay $28</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
+        <p class="agree" id="notg"><a href="https://whop.com/checkout/ch_sc0ORB7Ni87iIDm/" target="_blank" rel="noopener">No Telegram? Pay here and get the picks by email</a></p>
         <p class="agree">By paying you agree to our <button data-goto="t-terms">Terms</button>, <button data-goto="t-refund">Refund Policy</button> and <button data-goto="t-play">Responsible Play</button> rules.</p>
         <p class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="safetext">Your private VIP link comes right after your payment is confirmed.</span></p>
       </div>
@@ -925,6 +926,10 @@ const PRICES = { USD: 28 };
 const SWITCH = [['US', 'USD'], ['NG', 'NGN'], ['GH', 'GHS'], ['KE', 'KES'], ['ZA', 'ZAR'], ['GB', 'GBP'], ['EU', 'EUR']];
 const FIXED = {};                    // one country, one fixed price (not used now: PRICES does it per currency)
 const BOT = 'https://t.me/MatchVision707Bot';
+// 6.9.9 (Philip 2 Dec 15:22, "door 1"): Telegram payers pay INSIDE the VIP bot. Their own Whop link carries their
+// Telegram, so the private VIP link comes by itself, nothing to type. A website Whop payment has no Telegram and
+// waited for an email (2 Dec: 2 paid, 1 got in). Only Email payers still pay on the page. false = 6.9.8 as it was.
+const DOOR1 = true;
 // 6.9 (Philip 1 Dec: "If the person clicks pay, just pay"): Pay goes STRAIGHT to Whop, no Telegram needed.
 // One fixed Whop link per delivery way (made by the bot, 4.28.0): Whop keeps the choice on the membership, and
 // after paying Whop sends them to paid.html, which tells them the last step for that way.
@@ -934,9 +939,9 @@ const WHOP = { room: 'https://whop.com/checkout/ch_nww7Jk4AGCdeo2F/', pm: 'https
 function joinLinks() {   // 6.9.4 (Philip 1 Dec 19:50): every Join button goes STRAIGHT to Whop
   if (!WHOP.any) return;
   document.querySelectorAll('a[href="#join"]:not(#momoNote), a.join-go').forEach(function (a) {
-    a.classList.add('join-go'); a.href = WHOP.any; a.target = '_blank'; a.rel = 'noopener';
+    a.classList.add('join-go'); a.href = DOOR1 ? BOT + '?start=vip_room' : WHOP.any; a.target = '_blank'; a.rel = 'noopener';
   });
-  const n = document.getElementById('momoNote'); if (n) n.hidden = !(typeof cur !== 'undefined' && cur && cur[0] === 'GH');
+  const n = document.getElementById('momoNote'); if (n) n.hidden = true;   // 6.9.9: everyone pays with Whop (no MoMo)
 }
 // 6.9.6 (Philip 1 Dec 21:03): "Every VIP Day, Wins And Losses" is OFF the page for now (kept, not deleted).
 // "We will add it in the near future when we finish building everything." true = the record is back, as it was.
@@ -948,7 +953,7 @@ const HERO = 'b';                             // default hero style: 'a' light, 
 // Whop link (card, Google Pay, Apple Pay; 6.8, Philip's choice 1 Dec) or the Ghana MoMo way.
 // When Paystack / Flutterwave is ready, put the checkout link in "link" and set live: true.
 const METHODS = {
-  momo:  { name: 'Mobile Money',         sub: 'MTN MoMo, Telecel Cash, AirtelTigo Money', live: true,  link: '', icon: 'phone' },
+  momo:  { name: 'Mobile Money',         sub: 'MTN MoMo, Telecel Cash, AirtelTigo Money', live: false, link: '', icon: 'phone' },   // 6.9.9: Whop only
   mobile:{ name: 'Mobile Money',         sub: 'Your Mobile Money wallet',                live: false, link: '', icon: 'phone' },
   mpesa: { name: 'M-Pesa',               sub: 'Pay from your M-Pesa',                    live: false, link: '', icon: 'phone' },
   card:  { name: 'Debit Or Credit Card', sub: 'Visa, Mastercard',                        live: true,  link: '', icon: 'card' },
@@ -982,7 +987,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '6.9.8';
+const PAGE_VERSION = '6.9.9';
 (function () { const e = document.getElementById('pv'); if (e) e.textContent = PAGE_VERSION; })();   // 6.9.3: the footer shows the real page version
 (function () {
   try {
@@ -1114,6 +1119,7 @@ const ICON = {
 function payLink() {
   const m = method && METHODS[method];
   if (m && m.link) return m.link;
+  if (DOOR1 && way !== 'email') return BOT + '?start=vip_' + way;   // 6.9.9: Telegram ways pay inside the bot
   if (method !== 'momo' && WHOP[way]) return WHOP[way];        // 6.9: straight to Whop
   return BOT + '?start=vip_' + way;
 }
@@ -1185,7 +1191,8 @@ function render() {
       '<span class="ic">' + WICON[w[3]] + '</span><span class="tx"><b>' + w[1] + '</b><small>' + w[2] + '</small></span><span class="rd"></span></button>';
   }).join('');
   $('paybtn').href = payLink();
-  $('safetext').textContent = (m && m.link) ? 'Secure checkout. Your private VIP link comes right after payment.'
+  $('safetext').textContent = (DOOR1 && way !== 'email') ? 'Pay inside our Telegram VIP bot: your private VIP link comes there by itself, nothing to type.'
+    : (m && m.link) ? 'Secure checkout. Your private VIP link comes right after payment.'
     : (method !== 'momo' && WHOP[way]) ? 'Secure checkout on Whop. No Telegram needed to pay.'
     : 'Our VIP assistant on Telegram confirms your MoMo and sends your private link.';
   try { localStorage.setItem('vp-cc', cur[0]); localStorage.setItem('vp-way', way); } catch (e) {}
@@ -1478,7 +1485,8 @@ document.addEventListener('click', function (e) { const b = e.target.closest('[d
 // ---------- Pay Now (bar): to the country and payment part ----------
 $('barPay').addEventListener('click', function (e) {
   e.preventDefault();
-  if (WHOP.any) { const w = window.open(WHOP.any, '_blank', 'noopener'); if (!w) location.href = WHOP.any; return; }   // 6.9.6 (Philip 1 Dec 21:03): STRAIGHT to Whop, every country
+  const go = DOOR1 ? BOT + '?start=vip_room' : WHOP.any;   // 6.9.9: door 1, the VIP bot
+  if (go) { const w = window.open(go, '_blank', 'noopener'); if (!w) location.href = go; return; }   // 6.9.6 (Philip 1 Dec 21:03): STRAIGHT to Whop, every country
   $('join').scrollIntoView({ behavior: 'smooth', block: 'start' });
   setTimeout(function () { const p = $('picker'); p.classList.remove('flash'); void p.offsetWidth; p.classList.add('flash'); }, 500);
 });
