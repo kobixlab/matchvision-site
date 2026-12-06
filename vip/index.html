@@ -597,6 +597,13 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
 #why .feats{gap:0;background:#111;border-radius:22px;padding:6px 16px;color:#fff}#why .feat{background:none;border:0;border-radius:0;padding:16px 0}#why .feat+.feat{border-top:1px solid #FFFFFF14}#why .feat svg{background:#DFFB51;color:#0D0D0D;width:40px;height:40px;padding:10px}#why .feat span{color:#A1A1AA}#why .feat:hover{transform:none;box-shadow:none}
 /* VIP21 questions: style 2 One card + lime ? */
 #faq .acc{gap:0;background:#fff;border:1px solid #0D0D0D12;border-radius:18px;overflow:hidden}#faq .acc details{border:0;border-radius:0}#faq .acc details+details{border-top:1px solid #0D0D0D0F}#faq .acc summary{justify-content:flex-start}#faq .acc summary::after{margin-left:auto}#faq .acc summary::before{content:"?";flex:none;width:28px;height:28px;border-radius:9px;background:#DFFB51;color:#0D0D0D;display:grid;place-items:center;font:800 14px Sora,sans-serif}#faq .acc summary::after{content:"";background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%238A8F7A%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22m6%209%206%206%206-6%22/%3E%3C/svg%3E") no-repeat center/18px;width:22px;height:22px}#faq .acc details[open] summary::after{content:"";background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%238A8F7A%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22m6%209%206%206%206-6%22/%3E%3C/svg%3E") no-repeat center/18px;transform:rotate(180deg)}
+/* 7.1.0 #37 the Join words (Philip 5 Dec 23:14), the same words as the channel join post */
+.promo .pc{background:linear-gradient(160deg,#1A1C14 0%,#111111 45%,#0B0B0B 100%);color:#fff;border-radius:30px;padding:26px 22px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;border:1px solid #FFFFFF14;box-shadow:0 24px 50px #0D0D0D38}
+.promo p{margin:0}
+.promo .p1{font-family:var(--h);font-weight:800;font-size:clamp(22px,6.4vw,28px);letter-spacing:-.02em;color:var(--lime)}
+.promo .p2{font-size:17px;font-weight:600}
+.promo .p3{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:16.5px;font-weight:600}
+.promo .p4{font-family:var(--h);font-size:26px;font-weight:800}
 </style>
 </head>
 <body data-hero="b">
@@ -670,6 +677,17 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
     <div class="ctas">
       <a class="btn dark shine" href="#join">Join Now <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn ghost" href="#record" data-recb="Recent VIP Wins">VIP Record</a>
+    </div>
+  </section>
+
+  <!-- 7.1.0 #37 Join words (Philip 5 Dec 23:14). On the website the Tap To Join line is the join button. -->
+  <section id="promo" class="promo" aria-label="Join Vision Premium Today">
+    <div class="pc">
+      <p class="p1">👑 <b>JOIN VISION PREMIUM TODAY</b></p>
+      <p class="p2">✔ Bet Like You Did The Homework.</p>
+      <ul class="p3"><li>✅ Highly Researched Games</li><li>✅ VIP Slip Every Day</li><li>✅ Top 10 Safest Bets Daily</li></ul>
+      <p class="p4">$28 A Month</p>
+      <a class="btn lime shine" href="#join">👉 Tap To Join</a>
     </div>
   </section>
 
@@ -926,6 +944,7 @@ const PRICES = { USD: 28 };
 const SWITCH = [['US', 'USD'], ['NG', 'NGN'], ['GH', 'GHS'], ['KE', 'KES'], ['ZA', 'ZAR'], ['GB', 'GBP'], ['EU', 'EUR']];
 const FIXED = {};                    // one country, one fixed price (not used now: PRICES does it per currency)
 const BOT = 'https://t.me/MatchVision707Bot';
+// 7.1.0 (Philip 6 Dec, #37): the Join words box under the top card, same words as the channel join post.
 // 7.0.0 (Philip 2 Dec 23:xx): the times on this page: the TOP 10 MOST CONFIDENT at 04:00, the VIP games at 05:00.
 // 6.9.9 (Philip 2 Dec 15:22, "door 1"): Telegram payers pay INSIDE the VIP bot. Their own Whop link carries their
 // Telegram, so the private VIP link comes by itself, nothing to type. A website Whop payment has no Telegram and
@@ -988,7 +1007,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '6.9.9';
+const PAGE_VERSION = '7.1.0';
 (function () { const e = document.getElementById('pv'); if (e) e.textContent = PAGE_VERSION; })();   // 6.9.3: the footer shows the real page version
 (function () {
   try {
