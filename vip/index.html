@@ -754,7 +754,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
           <span id="paytext">Pay $19</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <p class="agree" id="notg"><a href="https://whop.com/checkout/ch_sc0ORB7Ni87iIDm/" target="_blank" rel="noopener">No Telegram? Pay here and get the picks by email</a></p>
+        <p class="agree" id="notg"><a href="https://whop.com/checkout/ch_0NjQUGmydDBwkiV/" target="_blank" rel="noopener">No Telegram? Pay here and get the picks by email</a></p>
         <p class="agree">By paying you agree to our <button data-goto="t-terms">Terms</button>, <button data-goto="t-refund">Refund Policy</button> and <button data-goto="t-play">Responsible Play</button> rules.</p>
         <p class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="safetext">Your private VIP link comes right after your payment is confirmed.</span></p>
       </div>
@@ -954,8 +954,8 @@ const DOOR1 = true;
 // One fixed Whop link per delivery way (made by the bot, 4.28.0): Whop keeps the choice on the membership, and
 // after paying Whop sends them to paid.html, which tells them the last step for that way.
 // Ghana Mobile Money stays with the VIP bot (Whop does not take MoMo).
-const WHOP = { room: 'https://whop.com/checkout/ch_nww7Jk4AGCdeo2F/', pm: 'https://whop.com/checkout/ch_zkEVAkmQJay8ljI/', wa: 'https://whop.com/checkout/ch_apumOlZLG9aGtAe/', email: 'https://whop.com/checkout/ch_sc0ORB7Ni87iIDm/',
-  any: 'https://whop.com/checkout/ch_RYbjXztBPY9roMi/' };   // 6.9.4: the big Join buttons (they choose after paying)
+const WHOP = { room: 'https://whop.com/checkout/ch_0rjgdATp3SnpNJU/', pm: 'https://whop.com/checkout/ch_XXurW46Z9Er4Mra/', wa: 'https://whop.com/checkout/ch_YIgZT1iFcJa1NPB/', email: 'https://whop.com/checkout/ch_0NjQUGmydDBwkiV/',
+  any: 'https://whop.com/checkout/ch_e8bDZqgzBNjUncI/' };   // 6.9.4: the big Join buttons (they choose after paying)
 function joinLinks() {   // 6.9.4 (Philip 1 Dec 19:50): every Join button goes STRAIGHT to Whop
   if (!WHOP.any) return;
   document.querySelectorAll('a[href="#join"]:not(#momoNote), a.join-go').forEach(function (a) {
@@ -1007,7 +1007,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '7.3.0';
+const PAGE_VERSION = '7.3.1';
 (function () { const e = document.getElementById('pv'); if (e) e.textContent = PAGE_VERSION; })();   // 6.9.3: the footer shows the real page version
 (function () {
   try {
