@@ -681,7 +681,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
   </section>
 
   <!-- 7.1.0 #37 Join words (Philip 5 Dec 23:14). On the website the Tap To Join line is the join button. -->
-  <section id="promo" class="promo" aria-label="Join Vision Premium Today">
+  <section id="promo" class="promo" aria-label="Join Vision Premium Today" hidden><!-- 7.2.0 (#103, Philip 7 Dec 13:45): off, the join button at the top already does it (kept, not deleted) -->
     <div class="pc">
       <p class="p1">👑 <b>JOIN VISION PREMIUM TODAY</b></p>
       <p class="p2">✔ Bet Like You Did The Homework.</p>
@@ -1007,7 +1007,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '7.1.0';
+const PAGE_VERSION = '7.2.0';
 (function () { const e = document.getElementById('pv'); if (e) e.textContent = PAGE_VERSION; })();   // 6.9.3: the footer shows the real page version
 (function () {
   try {
@@ -1467,10 +1467,22 @@ function showRecord(list) {
     const si = shots.findIndex(function (s) { return s.date === r.date; });   // 5.2: the card opens straight away,
     if (si >= 0) openViewer(si);                                             // and the hint box never changes
   });
-  const wins = withImg.map(function (r, v) { return { r: r, v: v }; }).filter(function (x) { return x.r.won === x.r.of && x.r.date >= WINS_FROM; }).slice(0, WINS_MAX);
+  const vipW = withImg.map(function (r, v) { return { r: r, v: v, k: 'vip' }; }).filter(function (x) { return x.r.won === x.r.of && x.r.date >= WINS_FROM; });
+  // 7.2.0 (#104, Philip 7 Dec 13:49): Top 10 (10 of 10 only) > VIP Weekly Acca won > Vision Premium won, in turns, newest first
+  const XT = ((window.MVX || {}).t10 || []).filter(function (r) { return r.img && r.of && r.won === r.of; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  const XW = ((window.MVX || {}).weekly || []).filter(function (r) { return r.img && r.of && r.won === r.of; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  function xtra(r, kind, title) { shots.push({ src: MVA + r.img, title: title, date: r.date }); return { r: r, v: shots.length - 1, k: kind }; }
+  const T = XT.map(function (r) { return xtra(r, 'Top 10 Picks', 'Top 10 Picks · ' + words(r.date) + ' · ' + r.won + ' Of ' + r.of + ' Won'); });
+  const Wk = XW.map(function (r) { return xtra(r, 'VIP Weekly Acca', 'VIP Weekly Acca · ' + (r.week || words(r.date)) + ' · All Won'); });
+  const wins = [];
+  for (let i = 0; wins.length < WINS_MAX && (i < T.length || i < Wk.length || i < vipW.length); i++) {
+    if (T[i]) wins.push(T[i]);
+    if (Wk[i] && wins.length < WINS_MAX) wins.push(Wk[i]);
+    if (vipW[i] && wins.length < WINS_MAX) wins.push(vipW[i]);
+  }
   $('rail').innerHTML = wins.map(function (x, i) { const r = x.r;
     const c = r.won === r.of ? '' : r.won === 0 ? 'll' : 'pp';  // green, red or amber
-    return '<button type="button" class="shot" data-s="' + i + '" data-v="' + x.v + '"><img loading="eager" fetchpriority="low" decoding="async" src="' + MVA + (r.sm || r.img) + '" data-full="' + MVA + r.img + '" onerror="cardErr(this)" alt="Vision Premium ' + words(r.date) + '"><div>' + words(r.date) + '<span class="' + c + '">' + r.won + '/' + r.of + ' Won</span></div></button>';
+    return '<button type="button" class="shot" data-s="' + i + '" data-v="' + x.v + '"><img loading="eager" fetchpriority="low" decoding="async" src="' + MVA + (r.sm || r.img) + '" data-full="' + MVA + r.img + '" onerror="cardErr(this)" alt="' + (x.k === 'vip' ? 'Vision Premium' : x.k) + ' ' + words(r.date) + '"><div>' + (x.k === 'vip' ? '' : x.k + ' · ') + words(r.date) + '<span class="' + c + '">' + r.won + '/' + r.of + ' Won</span></div></button>';
   }).join('') || '<p class="lead">Our recent VIP wins show here.</p>';
   $('rail').onclick = function (e) { const b = e.target.closest('.shot'); if (!b) return; if (+b.dataset.s !== cardAt) { pausedUntil = Date.now() + 4000; goCard(+b.dataset.s); } else openViewer(+b.dataset.v); };
   $('dots').innerHTML = wins.map(function (_, i) { return '<i data-i="' + i + '"></i>'; }).join('');
@@ -2052,6 +2064,7 @@ fetch(MVA + 'join/vip.json', { cache: 'no-store' })
   .then(function (r) { return r.json(); })
   .then(function (j) {
     const d = (j && j.days) || [];
+    window.MVX = { t10: (j && j.t10) || [], weekly: (j && j.weekly) || [] };   // 7.2.0 (#104)
     if (!d.length) throw new Error('empty');
     shown = newest(d);
     showRecord(d);
