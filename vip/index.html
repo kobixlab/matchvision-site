@@ -297,10 +297,12 @@ body[data-hero="a"] .hero[data-v="a"],body[data-hero="b"] .hero[data-v="b"],body
 .paybtn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
 /* 7.4.0 (Philip 8 Dec 00:02, style 5C): one line, "Pay $19" on the left, the method in an ink-edged chip on the right */
 .paybtn{justify-content:flex-start;padding:0 18px;white-space:nowrap}
-.paybtn .pt{flex:1;font-size:17.5px;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.paychip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border:1.5px solid var(--ink);border-radius:9px;font-family:inherit;font-size:12px;font-weight:700;line-height:1;letter-spacing:.4px;color:var(--ink);flex:none;white-space:nowrap}
+.paybtn .pt{flex:1;font-size:21px;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.paychip{display:inline-flex;align-items:center;height:31px;padding:0 12px;border:1.5px solid var(--ink);border-radius:11px;font-family:inherit;font-size:14.5px;font-weight:700;line-height:1;letter-spacing:.4px;color:var(--ink);flex:none;white-space:nowrap}
 .paychip[hidden]{display:none}
-.paybtn svg{flex:none}
+.paybtn svg{flex:none;width:24px;height:24px}
+/* 7.4.2 (Philip 8 Dec 08:28): the whole pay button 20% bigger: 74 px tall, Pay 21 px, chip 14.5 px, arrow 24 px */
+.paybtn{min-height:74px;padding:0 22px;gap:12px}
 .agree{color:var(--sub);font-size:12.5px;text-align:center;line-height:1.5}
 .stabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
 .stab{padding:9px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font:inherit;font-weight:800;font-size:14px;cursor:pointer;color:var(--ink)}
@@ -1013,7 +1015,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '7.4.1';
+const PAGE_VERSION = '7.4.2';
 (function () { const e = document.getElementById('pv'); if (e) e.textContent = PAGE_VERSION; })();   // 6.9.3: the footer shows the real page version
 (function () {
   try {
