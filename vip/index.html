@@ -295,6 +295,12 @@ body[data-hero="a"] .hero[data-v="a"],body[data-hero="b"] .hero[data-v="b"],body
 .m .tag{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#0D0D0D12;color:var(--sub);border-radius:999px;padding:4px 8px;flex:none}
 .paybtn{width:100%;min-height:62px;font-size:17.5px;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
 .paybtn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+/* 7.4.0 (Philip 8 Dec 00:02, style 5C): one line, "Pay $19" on the left, the method in an ink-edged chip on the right */
+.paybtn{justify-content:flex-start;padding:0 18px;white-space:nowrap}
+.paybtn .pt{flex:1;font-size:17.5px;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.paychip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border:1.5px solid var(--ink);border-radius:9px;font-family:inherit;font-size:12px;font-weight:700;line-height:1;letter-spacing:.4px;color:var(--ink);flex:none;white-space:nowrap}
+.paychip[hidden]{display:none}
+.paybtn svg{flex:none}
 .agree{color:var(--sub);font-size:12.5px;text-align:center;line-height:1.5}
 .stabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
 .stab{padding:9px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font:inherit;font-weight:800;font-size:14px;cursor:pointer;color:var(--ink)}
@@ -751,7 +757,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
       </div>
       <div class="step" id="btns">
         <a class="btn lime shine paybtn" id="paybtn" href="https://t.me/MatchVision707Bot" target="_blank" rel="noopener">
-          <span id="paytext">Pay $19</span>
+          <span id="paytext" class="pt">Pay $19</span><span class="paychip" id="paychip" hidden></span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
         <p class="agree" id="notg"><a href="https://whop.com/checkout/ch_0NjQUGmydDBwkiV/" target="_blank" rel="noopener">No Telegram? Pay here and get the picks by email</a></p>
@@ -1007,7 +1013,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '7.3.1';
+const PAGE_VERSION = '7.4.0';
 (function () { const e = document.getElementById('pv'); if (e) e.textContent = PAGE_VERSION; })();   // 6.9.3: the footer shows the real page version
 (function () {
   try {
@@ -1205,7 +1211,9 @@ function render() {
       (m.live ? '<span class="rd"></span>' : '<span class="tag">Soon</span>') + '</button>';
   }).join('');
   const m = method && METHODS[method];
-  $('paytext').textContent = m ? 'Pay ' + p.text + ' With ' + (method === 'card' ? 'Card' : m.name) : 'Pay ' + p.text;
+  $('paytext').textContent = 'Pay ' + p.text;      // 7.4.0 (style 5C): one line, the method in its own chip
+  $('paychip').textContent = m ? ((method === 'card' || method === 'ghcard') ? 'CARD' : m.name.toUpperCase()) : '';
+  $('paychip').hidden = !m;
   $('ways').innerHTML = WAYS.map(function (w) {
     return '<button type="button" class="m" role="radio" data-w="' + w[0] + '" aria-checked="' + (w[0] === way) + '">' +
       '<span class="ic">' + WICON[w[3]] + '</span><span class="tx"><b>' + w[1] + '</b><small>' + w[2] + '</small></span><span class="rd"></span></button>';
@@ -1892,7 +1900,86 @@ const KB = [
       ig: 'N’ezie. Pịa n’okpuru iji zitere ndị otu Match Vision ozi.',
       pcm: 'No wahala. Tap below make you message the Match Vision team.',
       de: 'Klar. Tippe unten, um dem Match-Vision-Team zu schreiben.',
-      hi: 'बिल्कुल। नीचे दबाकर Match Vision टीम को संदेश भेजें।' } }
+      hi: 'बिल्कुल। नीचे दबाकर Match Vision टीम को संदेश भेजें।' } },
+  // 7.4.0 (Philip 8 Dec, N24): his 50 approved answers that were not here yet + more (English; the bot answers in the person's language)
+  { id: 'onetime', act: 'pay', w: ['one time', 'one-time', 'onetime', 'once', 'lifetime', 'pay once', 'one off', 'forever'],
+    a: { en: "No. It is a monthly membership." } },
+  { id: 'whymonthly', w: ['why every month', 'why monthly', 'why pay every month', 'why do i pay again', 'pay every month', 'every month'],
+    a: { en: "Your membership covers one month of VIP picks. It renews so you never lose your place." } },
+  { id: 'whop', w: ['whop', 'what is whop', 'whop.com'],
+    a: { en: "Whop is the secure checkout we use for card, Google Pay and Apple Pay payments." } },
+  { id: 'safe', w: ['payment safe', 'is it safe', 'safe to pay', 'secure', 'card details', 'my card safe', 'safe'],
+    a: { en: "Yes. We never see or keep your card details." } },
+  { id: 'receipt', act: 'talk', w: ['receipt', 'invoice', 'proof of payment', 'payment reference'],
+    a: { en: "Every payment is recorded with its reference. Message us if you need it." } },
+  { id: 'share', w: ['share my link', 'share the link', 'give my friend', 'add my friend', 'share with friend', 'share the picks', 'friend join with my', 'share'],
+    a: { en: "No. Each link is for you only. Shared links are cancelled." } },
+  { id: 'notin', act: 'talk', w: ['paid but', 'i have paid', 'i paid', 'already paid', 'not added', 'not in yet', 'still not in', 'i don pay', 'have not been added', 'i just paid', 'paid already'],
+    a: { en: "Send us the email you paid with, or your payment screenshot, and we check it for you." } },
+  { id: 'wrongemail', act: 'talk', w: ['used the wrong email', 'wrong email address', 'wrong email', 'different email', 'another email', 'changed my email', 'email mistake', 'typed the wrong email'],
+    a: { en: "Send us the email you used to pay and we will find your payment." } },
+  { id: 'country', w: ['any country', 'from my country', 'outside ghana', 'from nigeria', 'from kenya', 'from uganda', 'which countries', 'my country allowed', 'i am in', 'from abroad'],
+    a: { en: "Yes. Members join from any country. Select yours above to see the price in your money." } },
+  { id: 'cancel', w: ['cancel', 'unsubscribe', 'stop my subscription', 'stop subscription', 'stop the renewal', 'end my subscription'],
+    a: { en: "Cancel any time in your Whop account." } },
+  { id: 'aftercancel', w: ['what happens when i cancel', 'after i cancel', 'if i cancel', 'when i cancel'],
+    a: { en: "You keep your access until the end of the month you paid for." } },
+  { id: 'end', w: ['when does my membership end', 'when does it end', 'expire', 'expiry', 'how long does it last', 'how long', 'how many days', 'validity', 'end date', 'when will it end', 'duration'],
+    a: { en: "One month after the day you paid, unless it renews." } },
+  { id: 'comeback', act: 'pay', w: ['come back', 'rejoin', 're-join', 'join again', 'my time ended', 'subscription ended', 'removed from the room', 'my membership ended', 'expired can i'],
+    a: { en: "Yes. Tap Pay and you get a new link straight away." } },
+  { id: 'whatget', act: 'pay', w: ['what do i get', 'what will i get', 'what is inside', 'what is in vip', 'what is vip', 'what is vision premium', 'benefits', 'what does it include', 'what do you offer', 'whats inside', 'wetin i go get'],
+    a: { en: "Daily Top 10 picks, the daily VIP slip and the VIP Weekly Acca every Monday." } },
+  { id: 'vipslip', w: ['vip slip', 'what is the slip', 'the slip', 'daily slip', 'vip ticket', 'how many games in the slip'],
+    a: { en: "Our safest games of the day in one slip, usually 4 or 5 games." } },
+  { id: 'top10', w: ['top 10', 'top ten', 'top10', 'most confident', 'confident picks'],
+    a: { en: "Our 10 most confident picks of the day, with our confidence on each one." } },
+  { id: 'weekly', w: ['weekly acca', 'weekly', 'week acca', 'acca', 'accumulator', 'weekly slip'],
+    a: { en: "The safest games of the whole week in one slip, posted every Monday." } },
+  { id: 'beforeko', w: ['before the games', 'before kick off', 'before kickoff', 'before kick-off', 'before the match', 'early enough'],
+    a: { en: "Yes. Always before kick-off." } },
+  { id: 'timezone', w: ['time zone', 'timezone', 'gmt', 'which time'],
+    a: { en: "Ghana time (GMT)." } },
+  { id: 'sports', w: ['which sports', 'what sports', 'basketball', 'tennis', 'other sports', 'only football', 'sports do you'],
+    a: { en: "Mainly football." } },
+  { id: 'how', w: ['how do you choose', 'how do you pick', 'how do you select', 'your method', 'your strategy', 'how do you predict', 'how do you get your picks', 'analysis', 'research'],
+    a: { en: "We research form, home and away record, head to head, injuries and line-ups." } },
+  { id: 'freevs', w: ['difference', 'free channel vs', 'why pay when free', 'free and vip', 'free vs vip', 'different from the free'],
+    a: { en: "The free channel has our daily predictions. Vision Premium has our safest slips." } },
+  { id: 'free', w: ['free channel', 'free picks', 'free tips', 'free predictions', 'anything free', 'free games'],
+    a: { en: "Yes. Our free predictions are on the Match Vision Telegram channel and YouTube." } },
+  { id: 'single', w: ['single of the day', 'single', 'singles'],
+    a: { en: "One free pick a day, posted on our channel and YouTube." } },
+  { id: 'banker', w: ['banker', '2 odds', 'two odds'],
+    a: { en: "Our free daily slip of about 2 odds, posted on our channel and YouTube." } },
+  { id: 'bonus', w: ['telegram bonus', 'bonus'],
+    a: { en: "Two free picks for our Telegram family, posted at 07:00." } },
+  { id: 'losing', w: ['losing days', 'show losses', 'show losing', 'do you show losses', 'lost days', 'losing day'],
+    a: { en: "Yes. Every VIP day is shown on this page, wins and losses." } },
+  { id: 'void', w: ['void', 'what does void mean', 'postponed', 'cancelled game', 'money back', 'refunded bet'],
+    a: { en: "The game was postponed, or the bet returned your stake (for example a draw on draw no bet)." } },
+  { id: 'oddsdiff', w: ['odds are different', 'different odds', 'odds changed', 'my bookmaker', 'odds not the same', 'lower odds', 'odds dropped', 'which bookmaker', 'bookmaker', 'sportybet', 'betway', '1xbet', 'bet9ja'],
+    a: { en: "Odds change during the day and differ between bookmakers. Use the best price you can find." } },
+  { id: 'phone', w: ['changed my phone', 'new phone', 'lost my phone', 'another phone', 'two phones', 'second phone', 'new device', 'change phone'],
+    a: { en: "Your place is on your Telegram account. Log in to the same account and you are still in." } },
+  { id: 'left', act: 'talk', w: ['left the room', 'left the group', 'left the channel', 'exited the group', 'removed myself', 'left by mistake'],
+    a: { en: "Message us and we send you a new link." } },
+  { id: 'stake', w: ['how much should i stake', 'stake', 'how much should i bet', 'how much to bet', 'bankroll', 'staking'],
+    a: { en: "We never advise a stake. Only use money you can afford to lose." } },
+  { id: 'age', w: ['age limit', 'how old', 'minimum age', 'under 18', 'age'],
+    a: { en: "Yes. 18 or older, or the legal betting age in your country." } },
+  { id: 'cards', act: 'pay', w: ['which cards', 'visa', 'mastercard', 'master card', 'debit card', 'credit card', 'google pay', 'apple pay'],
+    a: { en: "Visa and Mastercard, debit or credit, plus Google Pay and Apple Pay." } },
+  { id: 'email', w: ['by email', 'email', 'gmail', 'send to my email'],
+    a: { en: "Yes. Choose Email in step 4 and your games come there." } },
+  { id: 'weekend', w: ['weekend', 'weekends', 'saturday', 'sunday', 'every day'],
+    a: { en: "Yes. The picks come every day, weekends too." } },
+  { id: 'youtube', w: ['youtube', 'your channel on youtube', 'video'],
+    a: { en: "Yes. Our daily predictions are on the Match Vision YouTube channel." } },
+  { id: 'hello', w: ['hello', 'hi', 'hey', 'good morning', 'good afternoon', 'good evening', 'hy', 'hii', 'helo'],
+    a: { en: "Hello. How can we help you? Ask about the price, paying, your link or the picks." } },
+  { id: 'thanks', w: ['thank you', 'thanks', 'thank u', 'thx', 'appreciate'],
+    a: { en: "You are welcome. We are if you need anything else." } }
 ];
 
 function norm(t) {
@@ -1991,8 +2078,9 @@ function ask(text) {
   setTimeout(function () {
     const cc = countryIn(text);
     if (cc) chatCC = cc;
-    let best = null, score = 0;
-    KB.forEach(function (k) { const n = hits(text, k.w); if (n > score) { score = n; best = k; } });
+    let best = null, score = 0, second = 0;
+    KB.forEach(function (k) { const n = hits(text, k.w); if (n > score) { second = score; score = n; best = k; } else if (n > second) second = n; });
+    if (best && second && score - second < 1 && score < 2 * second) best = null;   // 7.4.0 (Philip 7 Dec): two meanings = the team answers, never a guess
     // a country on its own, right after the "when" answer: just give the time there
     if (cc && (!best || score < 1 || best.id === 'when')) {
       const hm = pickTime(cc), name = (C.find(function (c) { return c[0] === cc; }) || [,''])[1] || '';
