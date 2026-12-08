@@ -1013,7 +1013,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '7.4.0';
+const PAGE_VERSION = '7.4.1';
 (function () { const e = document.getElementById('pv'); if (e) e.textContent = PAGE_VERSION; })();   // 6.9.3: the footer shows the real page version
 (function () {
   try {
@@ -2042,6 +2042,7 @@ function fillText(s) {                            // 5.9: renamed, it was hiding
   const p = priceOf(cur);
   let W = 0, N = 0;
   recDays.forEach(function (r) { W += r.won; N += r.of; });
+  if (window.MVR && window.MVR.of) { W = window.MVR.won; N = window.MVR.of; }   // 7.4.1 (Philip 7 Dec, N12): every premium pick
   return String(s).replace('{P}', p.text).replace(/\{U\}/g, USD_PRICE)
     .replace('{W}', W).replace('{N}', N).replace('{R}', N ? Math.round(W * 100 / N) : 0).replace('{D}', recDays.length);
 }
@@ -2153,6 +2154,7 @@ fetch(MVA + 'join/vip.json', { cache: 'no-store' })
   .then(function (j) {
     const d = (j && j.days) || [];
     window.MVX = { t10: (j && j.t10) || [], weekly: (j && j.weekly) || [] };   // 7.2.0 (#104)
+    window.MVR = (j && j.record) || null;          // 7.4.1 (N12): VIP slip + Top 10 + weekly acca, voids out
     if (!d.length) throw new Error('empty');
     shown = newest(d);
     showRecord(d);
