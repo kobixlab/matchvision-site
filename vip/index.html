@@ -1015,7 +1015,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '7.4.2';
+const PAGE_VERSION = '7.5.0';
 (function () { const e = document.getElementById('pv'); if (e) e.textContent = PAGE_VERSION; })();   // 6.9.3: the footer shows the real page version
 (function () {
   try {
@@ -1470,14 +1470,15 @@ function showRecord(list) {
   $('cal').innerHTML = cells.join('');
   watch([$('board')], 'go');
   const withImg = days.filter(function (r) { return r.img; }).reverse();
-  shots = withImg.map(function (r) { return { src: MVA + r.img, title: words(r.date) + ' · ' + r.won + ' Of ' + r.of + ' Won', date: r.date }; });
+  shots = withImg.map(function (r) { return { src: MVA + r.img, title: words(r.date) + ' · ' + (r.sof ? r.slips + ' Of ' + r.sof + ' Slips Won' : r.won + ' Of ' + r.of + ' Won'), date: r.date }; });
   $('cal').addEventListener('click', function (e) {
     const b = e.target.closest('button[data-i]'); if (!b) return;
     const r = days[+b.dataset.i];
     const si = shots.findIndex(function (s) { return s.date === r.date; });   // 5.2: the card opens straight away,
     if (si >= 0) openViewer(si);                                             // and the hint box never changes
   });
-  const vipW = withImg.map(function (r, v) { return { r: r, v: v, k: 'vip' }; }).filter(function (x) { return x.r.won === x.r.of && x.r.date >= WINS_FROM; });
+  // 7.5.0 (#142, Philip 9 Dec 11:02): a 3 slips VIP day shows in Recent Wins ONLY when all 3 slips won (its WON card)
+  const vipW = withImg.map(function (r, v) { return { r: r, v: v, k: 'vip' }; }).filter(function (x) { return (x.r.sof ? x.r.slips === x.r.sof : x.r.won === x.r.of) && x.r.date >= WINS_FROM; });
   // 7.2.0 (#104, Philip 7 Dec 13:49): Top 10 (10 of 10 only) > VIP Weekly Acca won > Vision Premium won, in turns, newest first
   const XT = ((window.MVX || {}).t10 || []).filter(function (r) { return r.img && r.of && r.won === r.of; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
   const XW = ((window.MVX || {}).weekly || []).filter(function (r) { return r.img && r.of && r.won === r.of; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
