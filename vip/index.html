@@ -776,7 +776,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
       <details><summary>How Much Is Vision Premium?</summary><div class="body"><p>$19 a month, the same price for everyone. It renews every month by itself and you can cancel any time. Select your country above to see about how much that is in your own money.</p></div></details>
       <details><summary>How Do I Pay?</summary><div class="body"><p>Select your country, choose how to pay and where you want your games, then tap Pay. You go straight to our secure checkout on Whop: card, Google Pay or Apple Pay, no Telegram needed. In Ghana you can also pay by Mobile Money through our VIP assistant on Telegram.</p></div></details>
       <details><summary>When Do I Get My Join Link?</summary><div class="body"><p>Right after you pay on Whop. Telegram: one tap opens our VIP bot, send it the email you paid with and your private link comes in seconds. Email: you are all set, your games come there. Mobile Money: as soon as we confirm it (usually within 30 minutes). Your link works once, for you only.</p></div></details>
-      <details><summary>When Do The Picks Come?</summary><div class="body"><p>Twice every morning: our Top 10 Most Confident picks around 04:00 Ghana Time (GMT), then your VIP games around 05:00. Both before kick-off.</p></div></details>
+      <details><summary>When Do The Picks Come?</summary><div class="body"><p>Twice every morning: our Top 10 Most Confident picks around <time class="lt" data-gmt="04:00">04:00</time>, then your VIP games around <time class="lt" data-gmt="05:00">05:00</time> (your time). Both before kick-off.</p></div></details>
       <details><summary>Are The Picks Guaranteed?</summary><div class="body"><p>No. No prediction is ever guaranteed and losing days can happen. We post our strongest picks based on research, and we show every result honestly, wins and losses.</p></div></details>
       <details><summary>Can I Get A Refund?</summary><div class="body"><p>Yes, if you ask within 24 hours of paying and you have not joined the room yet. See the Refund Policy below.</p></div></details>
       <details class="more"><summary>How Long Does It Last?</summary><div class="body"><p>Your membership renews every month on the day you joined, until you cancel.</p></div></details>
@@ -801,7 +801,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
     <p class="lead">Every day we study every game on the card. Most picks go free on YouTube and Telegram. Only the few that pass our longest checks go to Vision Premium.</p>
     <div class="feats">
       <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/></svg><p><b>Our Safest VIP Picks Every Day</b><span>Only our highest-confidence picks of the day. Never huge odds.</span></p></div>
-      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg><p><b>Early, Before Kick-Off</b><span>The Top 10 Most Confident around 04:00, your VIP games around 05:00 Ghana Time (GMT).</span></p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg><p><b>Early, Before Kick-Off</b><span>The Top 10 Most Confident around <time class="lt" data-gmt="04:00">04:00</time>, your VIP games around <time class="lt" data-gmt="05:00">05:00</time> (your time).</span></p></div>
       <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 19V9m6 10V5m6 14v-7m4 7H2"/></svg><p><b>Extra Research On Every Pick</b><span>Form, injuries, line-ups, head to head and how the odds move.</span></p></div>
       <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><p><b>A Private Room For Members Only</b><span>VIP picks never go to the free channels before the games.</span></p></div>
       <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M21 4 3 11l6 2 2 6 3-4 5 4 2-15Z"/></svg><p><b>Receive Your Games Your Way</b><span>Telegram VIP Channel, Telegram private message or Email. You choose when you join.</span></p></div>
@@ -1015,9 +1015,13 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '7.5.3';   // 7.5.3 (#247, Philip 12 Dec 12:37): the video music 20% lower
+const PAGE_VERSION = '7.5.4';   // 7.5.4 (#257, Philip 12 Dec 13:43 "this is an international thing"): pick times in each visitor's own time
+// was 7.5.3:   // 7.5.3 (#247, Philip 12 Dec 12:37): the video music 20% lower
 //   // 7.5.2 (#242, Philip 12 Dec 05:29-05:32): the video without units (WE SHOW EVERY RESULT)
 // 7.5.1 (#160, Philip 9 Dec 23:03): the new full HD Vision Premium video
+function localHM(hm) { const t = String(hm).split(':'); const d = new Date(); d.setUTCHours(+t[0], +t[1], 0, 0);
+  try { return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); } catch (e) { return hm + ' GMT'; } }
+document.querySelectorAll('time.lt').forEach(function (e) { e.textContent = localHM(e.dataset.gmt); });
 (function () { const e = document.getElementById('pv'); if (e) e.textContent = PAGE_VERSION; })();   // 6.9.3: the footer shows the real page version
 (function () {
   try {
@@ -1944,7 +1948,7 @@ const KB = [
   { id: 'beforeko', w: ['before the games', 'before kick off', 'before kickoff', 'before kick-off', 'before the match', 'early enough'],
     a: { en: "Yes. Always before kick-off." } },
   { id: 'timezone', w: ['time zone', 'timezone', 'gmt', 'which time'],
-    a: { en: "Ghana time (GMT)." } },
+    a: { en: "The Top 10 comes around " + localHM("04:00") + " and your VIP games around " + localHM("05:00") + ", in your own time." } },
   { id: 'sports', w: ['which sports', 'what sports', 'basketball', 'tennis', 'other sports', 'only football', 'sports do you'],
     a: { en: "Mainly football." } },
   { id: 'how', w: ['how do you choose', 'how do you pick', 'how do you select', 'your method', 'your strategy', 'how do you predict', 'how do you get your picks', 'analysis', 'research'],
