@@ -198,13 +198,13 @@ footer .top{display:inline-flex;margin-top:14px;background:var(--lime);color:#0b
   <a class="lg" href="#"><img src="icons/icon-192.png" alt="Match Vision"></a>
   <nav><a href="vip/#terms">Terms</a><a href="vip/#terms">Refunds</a><a href="vip/#terms">Responsible Play</a><a href="vip/#terms">Privacy</a><a href="vip/#faq">FAQ</a></nav>
   <div class="age"><b>18+</b><span>18+ only. Predictions are based on data and analysis. No outcome is guaranteed.</span></div>
-  <div class="cp2">© 2026 Match Vision · Home 8.0.0</div>
+  <div class="cp2">© 2026 Match Vision · Home 8.1.0</div>
   <a class="top" href="#">Back to top ↑</a>
 </footer>
 </div>
 
 <script>
-const PAGE_VERSION='8.0.0';
+const PAGE_VERSION='8.1.0';   // 8.1.0 (#196): reads the small site file + today's softened cards from the bot
 const APP='https://kwabenaphill.github.io/matchvision-app/';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -279,9 +279,9 @@ function renderLive(d){const ms=(d.matches||[]).filter(m=>{const L=m.live;return
   if(ms.length){$('liveBox').innerHTML=`<div class="kick rv"><span><svg width="22" height="22"><use href="#i-ball"/></svg>${ms.length} match${ms.length>1?'es':''} live now</span></div>`+(allLive?ms:ms.slice(0,LIVE_SHOW)).map(m=>card(d,m)).join('')+(ms.length>LIVE_SHOW?`<button class="more" id="moreLive">${allLive?'Show fewer':`Show all <b>${ms.length}</b> live games`}</button>`:'');}
   else{const up=(d.matches||[]).filter(m=>!m.live||m.live.st==='NS').map(m=>m.kickoff).filter(Boolean).sort()[0];
     $('liveBox').innerHTML=`<div class="empty rv"><b>No game is live right now</b><p>${up?`Next kick-off at <b style="display:inline;font-size:inherit">${esc(localTime(d.date,up))}</b> (your time). `:''}Today's predictions are in our video.</p><a href="${esc(d.video_link||'https://www.youtube.com/@MatchVision707')}" target="_blank" rel="noopener"><svg style="color:#fff;--ytp:#FF0000"><use href="#i-yt"/></svg>Watch today's predictions</a></div>`;}}
-function renderBonus(d){const b=d.bonus;if(!b||!(b.picks||[]).length){$('bonus').parentElement&&($('bonus').style.display='none');return;}
-  $('bonus').style.display='';$('bTot').textContent=b.total?Number(b.total).toFixed(2):'';$('bN').textContent=b.picks.length+' PICKS';
-  $('bRows').innerHTML=b.picks.map(()=>'<div class="row"><i></i><i></i><s></s><u></u></div>').join('');}
+function renderBonus(d){const b=d.bonus;const n=b?(b.n||(b.picks||[]).length):0;if(!n){$('bonus').style.display='none';return;}
+  $('bonus').style.display='';$('bTot').textContent=b.total?Number(b.total).toFixed(2):'';$('bN').textContent=n+' PICKS';
+  $('bRows').innerHTML=Array.from({length:n},()=>'<div class="row"><i></i><i></i><s></s><u></u></div>').join('');}
 function renderResults(){if(!feed)return;const d=(feed.days||[])[rDay];const box=$('resBox');if(!d){box.innerHTML='<div class="empty"><b>No results yet</b></div>';return;}
   const ms=(d.matches||[]).filter(m=>{const L=liveOf(d,m);return L&&L.st==='FT';});
   box.innerHTML=ms.length?ms.slice().reverse().map(m=>card(d,m)).join(''):`<div class="empty rv"><b>No finished games yet</b><p>Results show here as soon as each game ends.</p></div>`;reveal();}
@@ -305,7 +305,11 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 document.addEventListener('click',e=>{if(e.target.closest('#moreLive')){allLive=!allLive;render();}});
 $('rChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rDay=+b.dataset.r;document.querySelectorAll('#rChips button').forEach(x=>x.classList.toggle('on',x===b));renderResults();});
 
-async function load(){try{const r=await fetch(APP+'feed.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);feed=await r.json();render();}
+/* the bot's small site file first (fast), the full app feed if it is not there */
+async function getJSON(u){const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json();}
+function cards(){const t=Date.now()-Date.now()%600000;[['vipImg','vip'],['t10Img','t10']].forEach(([id,k])=>{const im=$(id);if(im.dataset.on)return;im.dataset.on=1;
+  im.onerror=()=>{im.onerror=null;im.src='media/'+k+'-today.jpg';};im.src=APP+'site/'+k+'.jpg?v='+t;});}
+async function load(){cards();try{try{feed=await getJSON(APP+'site/today.json');}catch(e){feed=await getJSON(APP+'feed.json');}render();}
   catch(e){if(!feed){$('liveBox').innerHTML='<div class="empty"><b>Could not load the games</b><p>Check your internet and pull down to refresh.</p></div>';}}}
 reveal();load();
 setInterval(()=>{if(!document.hidden)load();},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
