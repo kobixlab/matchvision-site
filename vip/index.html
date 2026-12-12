@@ -663,7 +663,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
       <div class="chip"><span class="dot"></span>Vision Premium · Private VIP Room</div>
       <h1>Stop Guessing. <em>Get Our Top Safest Picks</em> Every Day.</h1>
       <div class="vbox" id="vbox">
-        <video id="vvid" muted autoplay loop playsinline preload="none" poster="video/poster.jpg?v=7.5.1" data-src="video/vision-premium.mp4?v=7.5.1"></video>
+        <video id="vvid" muted autoplay loop playsinline preload="none" poster="video/poster.jpg?v=7.5.2" data-src="video/vision-premium.mp4?v=7.5.2"></video>
         <button class="vsound" id="vsound" type="button"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4Z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></i>Tap For Sound</button>
         <div class="vnote" id="vnote">Playing On Mute · Starts Over With Sound</div>
       </div>
@@ -1015,7 +1015,8 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '7.5.1';   // 7.5.1 (#160, Philip 9 Dec 23:03): the new full HD Vision Premium video
+const PAGE_VERSION = '7.5.2';   // 7.5.2 (#242, Philip 12 Dec 05:29-05:32): the video without units (WE SHOW EVERY RESULT)
+// 7.5.1 (#160, Philip 9 Dec 23:03): the new full HD Vision Premium video
 (function () { const e = document.getElementById('pv'); if (e) e.textContent = PAGE_VERSION; })();   // 6.9.3: the footer shows the real page version
 (function () {
   try {
