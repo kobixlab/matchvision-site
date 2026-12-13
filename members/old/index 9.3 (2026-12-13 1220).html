@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vision Premium</title><meta name="robots" content="noindex"><meta name="theme-color" content="#000000">
+<style>html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Inter,system-ui,-apple-system,sans-serif}
+.sp{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.lg{width:72px;height:72px;border-radius:18px;background:#111;border:1px solid #2a2a2e;display:grid;place-items:center;font:900 italic 26px Inter,sans-serif;color:#DFFF4F}
+.t{font:900 20px Inter,sans-serif;letter-spacing:.02em;color:#ECC462}.s{color:#8E8E93;font-size:14px}
+.r{width:34px;height:34px;border-radius:50%;border:3px solid #2a2a2e;border-top-color:#DFFF4F;animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}.b{display:none;margin-top:6px;background:#DFFF4F;color:#000;border:0;border-radius:12px;font:800 15px Inter,sans-serif;padding:12px 22px}
+</style></head><body><div class="sp"><div class="lg">MV.</div><div class="t">👑 VISION PREMIUM</div><div class="r"></div><div class="s" id="s">Loading your VIP App…</div><button class="b" id="b" onclick="location.reload()">Try again</button></div>
+<script>(function(){
+var A="https://kwabenaphill.github.io/matchvision-app/members.html",done=false,t2=setTimeout(function(){var s=document.getElementById('s');if(s)s.textContent='Slow network. Still loading…';},6000);
+function put(h){if(done)return;done=true;clearTimeout(t2);document.open();document.write(h);document.close();}
+function get(u,ms){return new Promise(function(ok,no){var c=window.AbortController?new AbortController():null,t=setTimeout(function(){if(c)c.abort();no('time');},ms);
+ fetch(u,{cache:'no-store',signal:c?c.signal:undefined}).then(function(r){clearTimeout(t);return r.ok?r.text():Promise.reject(r.status);}).then(function(h){h.indexOf('mvGate')>0?ok(h):no('bad');}).catch(function(e){clearTimeout(t);no(e);});});}
+get(A+'?v='+Date.now(),20000).then(put).catch(function(){get('app.html?v='+Date.now(),20000).then(put).catch(function(){var s=document.getElementById('s');if(s)s.textContent='No internet. Check your connection.';var b=document.getElementById('b');if(b)b.style.display='inline-block';});});})();</script></body></html>
