@@ -617,6 +617,20 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
 #app .row4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}#app .row4 figure{margin:0;text-align:center}#app .row4 img{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 18px #0D0D0D40)}
 #app .row4 b{display:block;font-size:14px;margin-top:6px}#app .row4 span{display:block;font-size:12px;color:var(--sub);line-height:1.3}
 @media (min-width:900px){#app .row4{gap:22px}#app .row4 b{font-size:18px}#app .row4 span{font-size:14px}}
+
+/* 7.6.0 (#463, Philip 16 Dec 02:08 style 3): pay badges + small rows for where the games come */
+.paywith{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 2px}
+.paywith button{font:700 13px Inter,system-ui,sans-serif;color:#555;border:1.5px solid #ddd;border-radius:999px;padding:6px 12px;background:#fff;cursor:pointer}
+.paywith button.on{border:2px solid #111;background:#E2FB52;color:#111}
+#ways{gap:7px}
+#ways .m{padding:9px 12px;border-radius:14px;gap:11px;min-height:0}
+#ways .m small{display:none}
+#ways .m .ic{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:#2AABEE;color:#fff}
+#ways .m[data-w="email"] .ic{background:#EA4335}
+#ways .m .ic svg{width:17px;height:17px}
+#ways .m b{font-size:15px}
+#ways .m .fast{font:800 10px Inter,system-ui,sans-serif;background:#E2FB52;color:#111;border-radius:999px;padding:2px 7px;margin-left:7px;vertical-align:2px}
+#ways .m[aria-checked="true"]{border:2px solid #111}
 </style>
 </head>
 <body data-hero="b">
@@ -736,7 +750,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
 
   <!-- Join -->
   <section id="join">
-    <h2 class="title">Join In 4 Simple Steps</h2>
+    <h2 class="title">Join In 3 Simple Steps</h2>
     <div class="checkout">
       <div class="step">
         <div class="step-h"><i>1</i>Select Your Country</div>
@@ -753,13 +767,12 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
         <div class="usd" id="usd">In US Dollars</div>
         <div class="fine" id="fine">One price for everyone. Renews every month, cancel any time.</div>
       </div>
-      <div class="step">
+      <div class="step" hidden style="display:none">   <!-- 7.6.0 (#463): every way pays in the same bot / Whop, the choice is the badges under Pay -->
         <div class="step-h"><i>3</i>Choose How To Pay</div>
         <div class="methods" id="methods" role="radiogroup" aria-label="Payment Method"></div>
       </div>
       <div class="step">
-        <div class="step-h"><i>4</i>Choose Where You Get Your Games</div>
-        <p class="fastnote fn2"><span class="dot5"></span><span><b>Tip: Telegram Is Our Fastest.</b> Your games land the second they drop.</span></p>
+        <div class="step-h"><i>3</i>Where You Get Your Games</div>
         <div class="methods" id="ways" role="radiogroup" aria-label="Where You Get Your Games"></div>
       </div>
       <div class="step" id="btns">
@@ -767,10 +780,23 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
           <span id="paytext" class="pt">Pay $19</span><span class="paychip" id="paychip" hidden></span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
+        <div class="paywith" id="paywith" role="radiogroup" aria-label="Payment Method"><button type="button" data-pw="card">💳 Card</button><button type="button" data-pw="gpay">Google Pay</button><button type="button" data-pw="apay">Apple Pay</button></div>
         <p class="agree" id="notg"><a href="https://whop.com/checkout/ch_0NjQUGmydDBwkiV/" target="_blank" rel="noopener">No Telegram? Pay here and get the picks by email</a></p>
         <p class="agree">By paying you agree to our <button data-goto="t-terms">Terms</button>, <button data-goto="t-refund">Refund Policy</button> and <button data-goto="t-play">Responsible Play</button> rules.</p>
         <p class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="safetext">Your private VIP link comes right after your payment is confirmed.</span></p>
       </div>
+    </div>
+  </section>
+
+  <section id="app">
+    <span class="eyebrow">Your VIP App</span>
+    <h2 class="title">Your Picks, Live, In One App</h2>
+    <p class="lead">Members open the Vision Premium app from the pinned post in the VIP channel. Everything is in one place and updates by itself.</p>
+    <div class="row4">
+      <figure><img src="app/home.webp" alt="Home tab" width="360" height="771" loading="lazy"><b>Home</b><span>All Match Vision slips today</span></figure>
+      <figure><img src="app/vip.webp" alt="VIP tab" width="360" height="771" loading="lazy"><b>VIP</b><span>All Vision Premium slips</span></figure>
+      <figure><img src="app/games.webp" alt="Games tab" width="360" height="771" loading="lazy"><b>Games</b><span>Every game with live scores</span></figure>
+      <figure><img src="app/rank.webp" alt="Ranked tab" width="360" height="771" loading="lazy"><b>Ranked</b><span>Our most confident picks, ranked</span></figure>
     </div>
   </section>
 
@@ -801,17 +827,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
 
   <!-- What you get -->
   <!-- 7.6.0 #385: Your VIP App -->
-  <section id="app">
-    <span class="eyebrow">Your VIP App</span>
-    <h2 class="title">Your Picks, Live, In One App</h2>
-    <p class="lead">Members open the Vision Premium app from the pinned post in the VIP channel. Everything is in one place and updates by itself.</p>
-    <div class="row4">
-      <figure><img src="app/home.webp" alt="Home tab" width="360" height="771" loading="lazy"><b>Home</b><span>All Match Vision slips today</span></figure>
-      <figure><img src="app/vip.webp" alt="VIP tab" width="360" height="771" loading="lazy"><b>VIP</b><span>All Vision Premium slips</span></figure>
-      <figure><img src="app/games.webp" alt="Games tab" width="360" height="771" loading="lazy"><b>Games</b><span>Every game with live scores</span></figure>
-      <figure><img src="app/rank.webp" alt="Ranked tab" width="360" height="771" loading="lazy"><b>Ranked</b><span>Our most confident picks, ranked</span></figure>
-    </div>
-  </section>
+
 
   <section id="why">
     <span class="eyebrow">What You Get</span>
@@ -1012,10 +1028,10 @@ const SHOW_SOON = false;   // 6.9.1 (Philip 1 Dec 17:25): only the ways that wor
 const WA = '';   // WhatsApp number with country code, digits only (Philip adds it)
 // 6.7 (Philip 30 Nov): "Receive your games your way". The choice goes to the VIP bot in the Pay link (?start=vip_<way>).
 const WAYS = [
-  ['room',  'Telegram VIP Channel',     'Our private VIP room on Telegram', 'tg'],
-  ['pm',    'Telegram Private Message', 'Straight to your Telegram chats',  'chat'],
+  ['room',  'VIP Room<span class="fast">Fastest</span>', 'Our private VIP room on Telegram', 'tg'],   // 7.6.0 (#463 his style 3)
+  ['pm',    'Private Message', 'Straight to your Telegram chats',  'chat'],
   // ['wa', 'WhatsApp', 'Sent to your WhatsApp number', 'wa'],   // 6.9 (Philip 1 Dec): off until the Match Vision WhatsApp is ready
-  ['email', 'Email',                    'Sent to your email inbox',         'mail']
+  ['email', 'Email', 'Sent to your email inbox', 'mail']
 ];
 const WICON = {
   tg: '<svg viewBox="0 0 24 24"><path d="M21 4 3 11l6 2 2 6 3-4 5 4 2-15Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
@@ -1033,7 +1049,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '7.5.4';   // 7.5.4 (#257, Philip 12 Dec 13:43 "this is an international thing"): pick times in each visitor's own time
+const PAGE_VERSION = '7.6.0';   // 7.6.0 (#462 #463, 16 Dec 03:00 night build): the VIP app section right under payment, pay badges, his small rows.   // 7.5.4 (#257, Philip 12 Dec 13:43 "this is an international thing"): pick times in each visitor's own time
 // was 7.5.3:   // 7.5.3 (#247, Philip 12 Dec 12:37): the video music 20% lower
 //   // 7.5.2 (#242, Philip 12 Dec 05:29-05:32): the video without units (WE SHOW EVERY RESULT)
 // 7.5.1 (#160, Philip 9 Dec 23:03): the new full HD Vision Premium video
@@ -1245,6 +1261,7 @@ function render() {
       '<span class="ic">' + WICON[w[3]] + '</span><span class="tx"><b>' + w[1] + '</b><small>' + w[2] + '</small></span><span class="rd"></span></button>';
   }).join('');
   $('paybtn').href = payLink();
+  try { const pw = (method === 'ghcard') ? 'card' : method; document.querySelectorAll('#paywith [data-pw]').forEach(function (x) { const have = [...document.querySelectorAll('#methods .m')].some(function (y) { return y.dataset.m === x.dataset.pw || (x.dataset.pw === 'card' && y.dataset.m === 'ghcard'); }); x.hidden = !have; x.classList.toggle('on', x.dataset.pw === pw); x.setAttribute('aria-checked', x.dataset.pw === pw); }); } catch (_) {}
   $('safetext').textContent = (DOOR1 && way !== 'email') ? 'Pay inside our Telegram VIP bot: your private VIP link comes there by itself, nothing to type.'
     : (m && m.link) ? 'Secure checkout. Your private VIP link comes right after payment.'
     : (method !== 'momo' && WHOP[way]) ? 'Secure checkout on Whop. No Telegram needed to pay.'
@@ -1278,6 +1295,12 @@ function render() {
 $('methods').addEventListener('click', function (e) {
   const b = e.target.closest('.m'); if (!b || b.classList.contains('soon')) return;
   method = b.dataset.m; render();
+});
+$('paywith').addEventListener('click', function (e) {   // 7.6.0 (#463): the badges choose the pay way
+  const b = e.target.closest('[data-pw]'); if (!b) return;
+  const want = b.dataset.pw === 'card' ? ['card', 'ghcard'] : [b.dataset.pw];
+  const t = [...document.querySelectorAll('#methods .m')].find(function (x) { return want.indexOf(x.dataset.m) >= 0; });
+  if (t) { method = t.dataset.m; render(); }
 });
 $('ways').addEventListener('click', function (e) {
   const b = e.target.closest('.m'); if (!b) return;
