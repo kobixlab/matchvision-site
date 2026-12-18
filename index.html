@@ -142,6 +142,74 @@ footer .top{display:inline-flex;margin-top:14px;background:var(--lime);color:#0b
 .hide{display:none!important}
 .more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;border-radius:14px;background:#17171a;border:1px solid #26262a;font-family:var(--h);font-weight:800;font-size:14.5px;color:#fff;margin-bottom:6px}.more b{color:var(--red)}
 .upd{font-size:11.5px;color:#6e6e76;text-align:center;margin:4px 0 0}
+
+/* 8.3.0 #526 (Philip 18 Dec 16:41, Style 1): Live is red: the Live tab and the LIVE pill, solid red with white words */
+.tabs .lv{color:#FF453A}.tabs .lv:before{background:#FF453A}.tabs button.lv.on{background:#FF3B30;color:#fff}.tabs button.on.lv:before{background:#fff}.g5 .s5.lv{background:#FF3B30;color:#fff}
+/* 8.3.0 #527 (Style 1): JOIN VIP solid lime with a glow */
+.vip{background:#DFFB51;color:#0b0b0c;box-shadow:0 0 18px rgba(223,251,81,.35)}.vip svg{color:#0b0b0c;fill:#0b0b0c}
+/* 8.3.0 #528: the match card = the apps' card (copied from the members app 4.33 .mvx) */
+@font-face{font-family:'MVX Black';src:url('https://kwabenaphill.github.io/matchvision-app/media/fonts/InterDisplay-Black.woff2') format('woff2');font-weight:900;font-display:swap}@font-face{font-family:'MVX BlackI';src:url('https://kwabenaphill.github.io/matchvision-app/media/fonts/InterDisplay-BlackItalic.woff2') format('woff2');font-weight:900;font-style:italic;font-display:swap}@font-face{font-family:'MVX Semi';src:url('https://kwabenaphill.github.io/matchvision-app/media/fonts/Inter-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+.mvx{container-type:inline-size;width:100%;margin:0 0 12px;border-radius:18px;overflow:hidden}
+.mvx .in{--u:calc(100cqw/1280);position:relative;width:100cqw;height:calc(var(--u)*720);
+ background:radial-gradient(calc(var(--u)*900) calc(var(--u)*520) at 50% 38%,#1d2016 0,#101110 55%,#060606 100%);color:#fff;font-family:'MVX Black',Inter,sans-serif;font-weight:900}
+.mvx .ab{position:absolute}
+.mvx .lgi{left:calc(var(--u)*77);top:calc(var(--u)*41);width:calc(var(--u)*78);height:calc(var(--u)*78);border-radius:calc(var(--u)*16);background:#fff;display:grid;place-items:center;overflow:hidden}
+.mvx .lgi img{width:78%;height:78%;object-fit:contain}
+.mvx .lgn{left:calc(var(--u)*170);top:calc(var(--u)*36);font-size:calc(var(--u)*43);line-height:1.2;text-transform:uppercase;white-space:nowrap;max-width:calc(var(--u)*760);overflow:hidden;text-overflow:ellipsis}
+.mvx .ko{left:calc(var(--u)*172);top:calc(var(--u)*88);font:600 calc(var(--u)*23)/1.2 'MVX Semi',Inter,sans-serif;color:#FACC15}
+.mvx.nolg .lgn{left:calc(var(--u)*77)}
+.mvx.nolg .ko{left:calc(var(--u)*79)}
+.mvx .mv{right:calc(var(--u)*74);top:calc(var(--u)*45);width:calc(var(--u)*80);height:calc(var(--u)*44)}
+.mvx .mv img{display:block;width:100%;height:100%;object-fit:contain;object-position:right center}
+.mvx .mn{right:calc(var(--u)*76);top:calc(var(--u)*99);font:900 italic calc(var(--u)*25)/1.2 'MVX BlackI',Inter,sans-serif;white-space:nowrap}
+.mvx .mn em{color:#DFFB51;font-style:inherit}
+.mvx .csl{left:0;right:0;top:calc(var(--u)*128);text-align:center;font-size:calc(var(--u)*19);color:#C9C9CC;letter-spacing:calc(var(--u)*.5)}
+.mvx .sc{left:0;right:0;top:calc(var(--u)*154);text-align:center;font-size:calc(var(--u)*145);line-height:1.15;color:#FAD24B;white-space:nowrap}
+.mvx .lvp{left:50%;transform:translateX(-50%);top:calc(var(--u)*312);padding:calc(var(--u)*8) calc(var(--u)*24);border-radius:999px;font-size:calc(var(--u)*31);line-height:1.15;white-space:nowrap;background:#E5322D;color:#fff}
+.mvx .lvp.ft{background:#fff;color:#000}
+.mvx .lvp.ht{background:#F59E0B;color:#000}
+.mvx .cr{top:calc(var(--u)*134);width:calc(var(--u)*140);height:calc(var(--u)*134);display:grid;place-items:center;transform:translateX(-50%)}
+.mvx .cr img{width:calc(var(--u)*140);height:calc(var(--u)*134);max-width:none;max-height:none;object-fit:contain;filter:drop-shadow(0 calc(var(--u)*6) calc(var(--u)*14) rgba(0,0,0,.55))}
+.mvx .cr .ini{width:calc(var(--u)*110);height:calc(var(--u)*110);border-radius:50%;background:#1C1C1F;border:1px solid #2A2A2E;display:grid;place-items:center;font-size:calc(var(--u)*36)}
+.mvx .tn{top:calc(var(--u)*296);width:calc(var(--u)*440);transform:translateX(-50%);text-align:center;font-size:calc(var(--u)*40);line-height:1.2;text-transform:uppercase;white-space:nowrap}
+.mvx .to{top:calc(var(--u)*342);width:calc(var(--u)*200);transform:translateX(-50%);text-align:center;font:600 calc(var(--u)*27)/1.2 'MVX Semi',Inter,sans-serif;color:#FACC15}
+.mvx .rw{left:calc(var(--u)*77);width:calc(var(--u)*1126);height:calc(var(--u)*92);border-radius:calc(var(--u)*14);background:#0f1012;border:1px solid #1d1e21;box-sizing:border-box}
+.mvx .rw.r1{border:calc(var(--u)*2.5) solid #22C55E}
+.mvx .rw.r2,.mvx .rw.r3{border-left:calc(var(--u)*5) solid #FACC15}
+.mvx .nb{left:calc(var(--u)*24);top:50%;transform:translateY(-50%);width:calc(var(--u)*42);height:calc(var(--u)*42);border-radius:50%;background:#FACC15;color:#000;display:grid;place-items:center;font-size:calc(var(--u)*22)}
+.mvx .r1 .nb{background:#22C55E}
+.mvx .rw.r1{border:1px solid #1d1e21;border-left:calc(var(--u)*5) solid #22C55E}
+.mvx .r1 .nb{left:calc(var(--u)*19)}
+.mvx .r1 .lb,.mvx .r1 .px{left:calc(var(--u)*79)}
+.mvx .r2 .nb,.mvx .r3 .nb{left:calc(var(--u)*19)}
+.mvx .r2 .lb,.mvx .r3 .lb,.mvx .r2 .px,.mvx .r3 .px{left:calc(var(--u)*79)}
+.mvx .lb{left:calc(var(--u)*82);top:calc(var(--u)*9);display:flex;align-items:center;gap:calc(var(--u)*12);font-size:calc(var(--u)*21.5);line-height:1.2;color:#FACC15;white-space:nowrap}
+.mvx .r1 .lb{color:#22C55E}
+.mvx .lb i{font-style:normal;border:calc(var(--u)*1.8) solid currentColor;border-radius:999px;padding:0 calc(var(--u)*7);font-size:calc(var(--u)*15.5);line-height:1.15}
+.mvx .px{left:calc(var(--u)*82);top:calc(var(--u)*42);font-size:calc(var(--u)*37);line-height:1;text-transform:uppercase;white-space:nowrap}
+.mvx .rt{right:calc(var(--u)*20);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:calc(var(--u)*16)}
+.mvx .od{font:600 calc(var(--u)*34)/1 'MVX Semi',Inter,sans-serif;color:#D6D6DA}
+.mvx .mk{width:calc(var(--u)*46);height:calc(var(--u)*46);border-radius:50%;background:rgba(255,255,255,.09);display:grid;place-items:center;font-size:calc(var(--u)*24);line-height:1}
+.mvx .mk svg{width:62%;height:62%}
+.mvx .ck{width:calc(var(--u)*48);height:calc(var(--u)*48);border-radius:50%;display:grid;place-items:center;background:#2a2a2e;color:#8e8e93;font-size:calc(var(--u)*24)}
+.mvx .ck.w,.mvx .ck.up{background:#16A34A;color:#fff}
+.mvx .ck.l,.mvx .ck.dn{background:#3A3A3E;color:#AEAEB2}
+.mvx .ck.v{background:#8B6B3E;color:#fff}
+.mvx .ck svg{width:56%;height:56%}
+.mvx{height:calc(720px*var(--s,.27))!important;position:relative}
+.mvx .in{--u:1px!important;width:1280px!important;height:720px!important;transform:scale(var(--s,.27));transform-origin:0 0}
+.minicard .mvx{margin:0!important;border-radius:10px!important}
+.mvx .lb .lbt{display:inline-block;font:inherit;color:inherit}
+html body #sheet.mvfs #sheetBox .mvx{width:340px!important;margin:0!important;box-shadow:none!important}
+html body .mvx .cr{background:none!important;border-color:transparent!important;color:inherit!important;box-shadow:none!important}
+.mcs .m8w{width:100%;max-width:480px;padding:0 10px 18px}.mcs .mvx .in{max-width:none;padding:0;border:0;border-radius:0}.mcs .m8w .mvx{margin:0;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.mcs .m8w .cl{display:block;width:100%;margin-top:12px;padding:15px;border-radius:16px;background:#1c1c1e;color:#fff;font:700 16px var(--b,inherit);border:0}
+/* 8.3.0 #529 (Style 1): one page per tab; Results = fully won slips first; Premium = all covered */
+.sec.off{display:none}.wonc{margin:0 0 6px}.wonc img{width:100%;display:block;border-radius:16px}.wonc p{color:#8A8A8A;font-size:13px;margin:6px 4px 14px}
+#roBox .roh{display:flex;justify-content:space-between;align-items:center;background:#DFFB51;color:#0b0b0c;padding:12px 16px;font-family:var(--h);font-weight:800;font-size:16px}
+#roBox .ror{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid #1d1d20}#roBox .ror b{width:22px;height:22px;border-radius:50%;background:#DFFB51;color:#0b0b0c;font-weight:900;font-size:12px;display:grid;place-items:center}
+#roBox .ror s,#roBox .rot s{flex:1;filter:blur(6px);color:#fff;font-weight:800;text-decoration:none}#roBox .ror u,#roBox .rot u{filter:blur(6px);color:#DFFB51;font-weight:800;text-decoration:none}
+#roBox .rot{display:flex;justify-content:space-between;padding:12px 14px;border-top:1px solid #1d1d20;color:#8A8A8A;font-weight:700;font-size:13px}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -195,6 +263,10 @@ footer .top{display:inline-flex;margin-top:14px;background:var(--lime);color:#0b
     <div class="vu rv"><div class="r"><div><h3>Today's VIP Slips</h3><p>Our safest slips, ready before kick-off</p></div><div class="pr">$19<small>a month</small></div></div>
       <a class="jb lime shine" href="vip/"><svg><use href="#i-cr"/></svg>Join Vision Premium<svg><use href="#i-ar"/></svg></a></div>
     <div class="gap"></div>
+    <div class="vc rv" id="roBox" style="background:#131315;border:1px solid #232327"><img id="roImg" alt="Today's Rollover, picks hidden" style="display:none"><div id="roHtml"><div class="roh"><span>&#8635; ROLLOVER</span><span id="roDay"></span></div><div class="ror"><b>1</b><s>Team name to win or draw</s><u>1.21</u></div><div class="ror"><b>2</b><s>Team name to win or draw</s><u>1.22</u></div><div class="rot"><span>TOTAL · 2 PICKS</span><u>1.49</u></div></div><div class="fade" style="top:22%"></div></div>
+    <div class="vu rv"><h3>Rollover</h3><p>Two picks a day, five days in a row, in Vision Premium</p>
+      <a class="jb dk shine" href="vip/"><svg><use href="#i-lk"/></svg>Unlock The Rollover<svg><use href="#i-ar"/></svg></a></div>
+    <div class="gap"></div>
     <div class="vc rv"><img id="t10Img" src="media/t10-today.jpg" alt="Today's Top 10 picks, hidden"><div class="fade"></div></div>
     <div class="vu rv"><h3>Top 10 Most Confident</h3><p>Today's 10 safest picks, in Vision Premium</p>
       <a class="jb dk shine" href="vip/"><svg><use href="#i-lk"/></svg>Unlock The Top 10<svg><use href="#i-ar"/></svg></a></div>
@@ -203,6 +275,7 @@ footer .top{display:inline-flex;margin-top:14px;background:var(--lime);color:#0b
   <section class="sec" id="s-results">
     <div class="sh rv">Results</div>
     <div class="chips" id="rChips"><button class="on" data-r="0">Today</button><button data-r="1">Yesterday</button></div>
+    <div id="wonBox"></div>
     <div id="resBox"></div>
   </section>
   <p class="upd" id="upd"></p>
@@ -223,13 +296,13 @@ footer .top{display:inline-flex;margin-top:14px;background:var(--lime);color:#0b
   <a class="lg" href="#"><img src="icons/icon-192.png" alt="Match Vision"></a>
   <nav><a href="vip/#terms">Terms</a><a href="vip/#terms">Refunds</a><a href="vip/#terms">Responsible Play</a><a href="vip/#terms">Privacy</a><a href="vip/#faq">FAQ</a></nav>
   <div class="age"><b>18+</b><span>18+ only. Predictions are based on data and analysis. No outcome is guaranteed.</span></div>
-  <div class="cp2">© 2026 Match Vision · Home 8.2.0</div>
+  <div class="cp2">© 2026 Match Vision · Home 8.3.0</div>
   <a class="top" href="#">Back to top ↑</a>
 </footer>
 </div>
 
 <script>
-const PAGE_VERSION='8.1.0';   // 8.1.0 (#196): reads the small site file + today's softened cards from the bot
+const PAGE_VERSION='8.3.0';   // 8.1.0 (#196): reads the small site file + today's softened cards from the bot
 const APP='https://kwabenaphill.github.io/matchvision-app/';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -320,12 +393,45 @@ function card(d,m){const L=liveOf(d,m);const st=L&&L.st;const live=st==='LIVE',h
   return `<div class="g5 rv"><div class="h">${m.lc?`<span class="lg">${crest(m.lc)}</span>`:''}<div><b>${esc(m.league||'')}</b><small>Match ${m.n} · ${esc(localTime(m.date||d.date,m.kickoff))}</small></div></div><span class="s5 ${lv?'lv':fin?'ft':''}">${lab}</span>
    <div class="w5"><button class="c5" data-card="${esc(key)}" aria-label="The match card"><i>${crest(m.hc)}</i><b>${esc(m.home)}</b></button><span class="m5 ${lv?'lv':''}"><b class="${changed?'fl':''}">${sc||esc(localTime(m.date||d.date,m.kickoff))}</b>${m.score?`<em>Predicted ${esc(m.score)}${ok?'<i>✓</i>':''}</em>`:''}</span><button class="c5" data-card="${esc(key)}" aria-label="The match card"><i>${crest(m.ac)}</i><b>${esc(m.away)}</b></button></div>
    ${rows}</div>`;}
-function cardSheet(d,m){const L=liveOf(d,m);const st=L&&L.st;const lv=st==='LIVE'||st==='HT';const sc=L&&L.gh!=null?`${L.gh}-${L.ga}`:'';
-  const tag=st==='LIVE'?`LIVE ${L.min?L.min+"'":''} ${sc}`:st==='HT'?`HT ${sc}`:st==='FT'?`FT ${sc}`:'';
-  const el=document.createElement('div');el.className='mcs';el.innerHTML=`<div class="in"><div class="cd"><div class="hd">${m.lc?`<span class="lg">${crest(m.lc)}</span>`:''}<div><b>${esc(m.league||'')}</b><small>Kick-off ${esc(localTime(m.date||d.date,m.kickoff))}</small></div><span class="mv">MV.</span></div>
-   <div class="tm"><div class="t">${crest(m.hc)}<b>${esc(m.home)}</b></div><div class="s"><small>CORRECT SCORE</small><b>${esc(m.score||'')}</b>${tag?`<u>${tag}</u>`:''}</div><div class="t">${crest(m.ac)}<b>${esc(m.away)}</b></div></div>
-   ${(m.picks||[]).slice(0,3).map((p,i)=>`<div class="p"><span class="n">${i+1}</span><b>${esc(p.text)}</b>${p.odds?`<span>${Number(p.odds).toFixed(2)}</span>`:''}</div>`).join('')}</div><button class="cl">Close</button></div>`;
-  el.addEventListener('click',e=>{if(e.target===el||e.target.closest('.cl'))el.remove();});document.body.appendChild(el);}
+function cardSheet(d,m){const el=document.createElement('div');el.className='mcs';
+  el.innerHTML=`<div class="m8w">${mvCard(m,d,(d.matches||[]).length,true)}<button class="cl">Close</button></div>`;
+  el.addEventListener('click',e=>{if(e.target===el||e.target.closest('.cl'))el.remove();});document.body.appendChild(el);
+  const fit=()=>{const c=el.querySelector('.mvx');if(c&&c.clientWidth)c.style.setProperty('--s',c.clientWidth/1280);};fit();addEventListener('resize',fit);}   /* the app's card at its real size, scaled (members app #297) */
+
+/* 8.3.0 #528 (Philip 18 Dec 16:42 "when I click ... the correct Match Vision card comes ... the website ... should come exact"):
+   the members app's own card (mvCard, word for word) in the same sheet: the card and Close. */
+function mvxFit(t,base,maxc){const n=String(t||'').length;return n<=maxc?base:Math.max(base*0.62,base*maxc/n);}
+function mvxLg(m){const nm=String(m.league||'').trim();return nm?APP+'media/leagues/'+encodeURIComponent(nm.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''))+'.png':'';}
+function koT(k,ds){const t=String(k||'').match(/^(\d{1,2}):(\d{2})$/);if(!t||!ds)return k||'';const p=String(ds).split('-');const x=new Date(Date.UTC(+p[0],+p[1]-1,+p[2],+t[1],+t[2]));const hm=String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0');const lk=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');return lk===String(ds).slice(0,10)?hm:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][x.getDay()]+' '+hm;}
+function koZ(){return new Date().getTimezoneOffset()?'your time':'GMT';}
+function evalRule(r,L){if(!r||!L||L.gh==null||L.ga==null||['NS','PST','CANC'].includes(L.st))return null;const fin=L.st==='FT',h=L.gh,a=L.ga,tot=h+a;
+  const out=(now,sureW,sureL)=>sureW?'w':sureL?'l':fin?(now?'w':'l'):(now?'up':'dn');
+  switch(r.t){case 'g':return r.o==='o'?out(tot>r.v,tot>r.v,false):out(tot<r.v,false,tot>r.v);
+    case 'g1':{if(L.hh==null||L.ha==null)return null;const t1=L.hh+L.ha,done=fin||L.st==='HT'||(L.st==='LIVE'&&(L.min||0)>45);const now=r.o==='o'?t1>r.v:t1<r.v;return done?(now?'w':'l'):(now?'up':'dn');}
+    case 'win':return out(r.s==='h'?h>a:a>h,false,false);case 'dc':return out(r.s==='h'?h>=a:a>=h,false,false);case 'draw':return out(h===a,false,false);
+    case 'btts':return r.y?out(h>0&&a>0,h>0&&a>0,false):out(!(h>0&&a>0),false,h>0&&a>0);
+    case 'ts':{const g=r.s==='h'?h:a;return out(g>r.v,g>r.v,false);}case 'hc':{const g=r.s==='h'?h:a,o=r.s==='h'?a:h;return out(g+r.v>o,false,false);}default:return null;}}
+function crestHTML(path,name){const ini=words(name).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';return path?`<img src="${APP+esc(path)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;ini&quot;>${esc(ini)}</span>'">`:`<span class="ini">${esc(ini)}</span>`;}
+function marketOf(p,i){if(i===0)return 'Safest pick';const r=p.rule||{};if(r.t==='stat')return /card/i.test(p.text)?'Cards':'Corners';return KIND[r.t]||'Prediction';}
+function cardState(p,i,m,d,L){const r=resOf(d,m);const rp=r&&r.picks&&r.picks[i];if(rp){if(rp.void)return 'v';if(rp.won===true)return 'w';if(rp.won===false)return 'l';}
+  const e=evalRule(p.rule,L);if(e)return e;if(L&&L.st==='FT'&&L.gh!=null)return settleAny(p.text,m.home,m.away,L);return null;}
+function mvCard(m,d,total,mini){const L=liveOf(d,m);const live=L&&['LIVE','HT'].includes(L.st),fin=L&&L.st==='FT';const o=m.odds||[];
+  const u=x=>`calc(var(--u)*${x})`;const lg=mvxLg(m);
+  const ko=(typeof koT==='function')?`${koT(m.kickoff,m.date||d.date)} ${koZ()}`:`${esc(m.kickoff||'--:--')} GMT`;
+  const lv=live?`<div class="ab lvp ${L.st==='HT'?'ht':''}">${L.st==='HT'?'HT':'LIVE '+(L.min?L.min+"'":'')} ${L.gh}-${L.ga}</div>`:fin?`<div class="ab lvp ft">FT ${L.gh}-${L.ga}</div>`:'';
+  const sc=String(m.score||'').match(/\d+/g);const scs=sc&&sc.length>=2?`${sc[0]} - ${sc[1]}`:esc(m.score||'-');
+  const tick=s=>s==='w'||s==='v'?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':s==='l'?'<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>':s==='up'?'↑':s==='dn'?'↓':'<span style="width:22%;height:22%;border-radius:50%;background:currentColor;display:block"></span>';
+  const team=(nm,c,x,od)=>{const t=String(nm||'').toUpperCase();return `<div class="ab cr" style="left:${u(x)}">${crestHTML(c,nm)}</div><div class="ab tn" style="left:${u(x)};font-size:${u(mvxFit(t,40,18))}">${esc(t)}</div>${od?`<div class="ab to" style="left:${u(x)}">${Number(od).toFixed(2)}</div>`:''}`;};
+  const LB=['SAFEST PICK','SECOND PICK','THIRD PICK'];
+  const rows=(m.picks||[]).slice(0,3).map((p,i)=>{const s=cardState(p,i,m,d,L)||'wait';const t=String(p.text||'').toUpperCase();const ch=p.chance!=null?Math.round(p.chance*100):p.p!=null?Math.round(p.p*100):null;
+    return `<div class="ab rw r${i+1}" style="top:${u(381+i*105)}"><span class="ab nb">${i+1}</span><span class="ab lb"><b class="lbt">${esc(String(i===0?(KIND[(p.rule||{}).t]||'Prediction'):marketOf(p,i)).toUpperCase())}</b>${ch!=null?`<i>${ch}%</i>`:''}</span>
+      <span class="ab px" style="font-size:${u(mvxFit(t,37,34))}">${esc(t)}</span><span class="ab rt">${p.odds?`<span class="od">${Number(p.odds).toFixed(2)}</span>`:''}<span class="ck ${s}">${tick(s)}</span></span></div>`;}).join('');
+  return `<div class="mvx mvc-x${lg?'':' nolg'}" ${mini?'':`data-m="${m.n}" data-dk="${d.date}"`}><div class="in">
+    ${lg?`<div class="ab lgi"><img src="${esc(lg)}" alt="" onerror="this.closest('.mvx').classList.add('nolg');this.parentNode.remove()"></div>`:''}
+    <div class="ab lgn">${esc(m.league||'')}</div><div class="ab ko">${(typeof L!=='undefined'&&L&&L.st==='PST')?'POSTPONED (void)':'Kick-off '+ko}</div>
+    <div class="ab mv"><img src="${APP}media/mv-mark.webp" alt="MV."></div><div class="ab mn">MATCH <em>${m.n}/${total}</em></div>
+    <div class="ab csl">CORRECT SCORE</div><div class="ab sc">${scs}</div>${lv}
+    ${team(m.home,m.hc,312,o[0])}${team(m.away,m.ac,966,o[2])}${rows}</div></div>`;}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-card]');if(!t||!feed)return;const [dt,n]=String(t.dataset.card).split(/-(?=[^-]+$)/);
   const d=(feed.days||[]).find(x=>x.date===dt);const m=d&&(d.matches||[]).find(x=>String(x.n)===n);if(m)cardSheet(d,m);});
 function renderLive(d){const ms=(d.matches||[]).filter(m=>{const L=m.live;return L&&['LIVE','HT'].includes(L.st);})
@@ -356,15 +462,24 @@ function render(){const days=feed.days||[];const today=new Date();const iso=toda
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.08}):null;
 function reveal(){document.querySelectorAll('.rv:not(.in)').forEach((el,i)=>{el.style.animationDelay=Math.min(i,6)*60+'ms';io?io.observe(el):el.classList.add('in');});}
 
-/* tabs scroll to their part */
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
-  const el=$('s-'+b.dataset.t);window.scrollTo({top:el.getBoundingClientRect().top+scrollY-118,behavior:'smooth'});});
+/* 8.3.0 #529 (Philip 18 Dec 16:44-16:56, Style 1): each tab is its own page (Live first) */
+function showPage(t){['live','results','premium'].forEach(k=>$('s-'+k).classList.toggle('off',k!==t));document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));reveal();}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showPage(b.dataset.t);
+  const top=$('tabs').getBoundingClientRect().top+scrollY-59;if(scrollY>top)window.scrollTo({top,behavior:'auto'});});showPage('live');
+/* Results: only slips that FULLY won (every pick), newest first, from the last 7 days: the VIP slip, the Top 10 */
+async function wonSlips(){try{const j=await getJSON(APP+'join/vip.json');const lim=new Date(Date.now()-7*864e5).toISOString().slice(0,10);
+  const nice=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  const v=(j.days||[]).filter(x=>x.of&&x.won===x.of&&x.date>=lim).map(x=>({k:'Vision Premium won',d:x.date,img:x.sm||x.img,t:`${nice(x.date)} · ${x.of} of ${x.of} won${x.odds?' · total odds '+Number(x.odds).toFixed(2):''}`}));
+  const t=(j.t10||[]).filter(x=>x.of&&x.won===x.of&&x.date>=lim).map(x=>({k:'Top 10 won',d:x.date,img:x.img,t:`${nice(x.date)} · ${x.of} of ${x.of} won`}));
+  const all=v.concat(t).sort((a,b)=>a.d<b.d?1:-1).slice(0,4);
+  $('wonBox').innerHTML=all.map(x=>`<div class="sh rv"><svg width="14" height="14" style="color:var(--gold)"><use href="#i-cr"/></svg><span style="color:var(--gold)">${esc(x.k)}</span></div><div class="wonc rv"><img src="${APP+esc(x.img)}" alt="${esc(x.k)}" loading="lazy"><p>${esc(x.t)}</p></div>`).join('');reveal();}catch(e){}}
+wonSlips();
 document.addEventListener('click',e=>{if(e.target.closest('#moreLive')){allLive=!allLive;render();}});
 $('rChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rDay=+b.dataset.r;document.querySelectorAll('#rChips button').forEach(x=>x.classList.toggle('on',x===b));renderResults();});
 
 /* the bot's small site file first (fast), the full app feed if it is not there */
 async function getJSON(u){const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json();}
-function cards(){const t=Date.now()-Date.now()%600000;[['vipImg','vip'],['t10Img','t10']].forEach(([id,k])=>{const im=$(id);if(im.dataset.on)return;im.dataset.on=1;
+function cards(){const t=Date.now()-Date.now()%600000;{const ri=$('roImg');if(!ri.dataset.on){ri.dataset.on=1;ri.onload=()=>{ri.style.display='block';ri.style.width='100%';$('roHtml').style.display='none';$('roBox').style.background='none';$('roBox').style.border='0';};ri.onerror=()=>{ri.remove();};ri.src=APP+'site/rollover.jpg?v='+t;}}[['vipImg','vip'],['t10Img','t10']].forEach(([id,k])=>{const im=$(id);if(im.dataset.on)return;im.dataset.on=1;
   im.onerror=()=>{im.onerror=null;im.src='media/'+k+'-today.jpg';};im.src=APP+'site/'+k+'.jpg?v='+t;});}
 async function load(){cards();try{try{feed=await getJSON(APP+'site/today.json');}catch(e){feed=await getJSON(APP+'feed.json');}render();liveTick(!LGAT);}
   catch(e){if(!feed){$('liveBox').innerHTML='<div class="empty"><b>Could not load the games</b><p>Check your internet and pull down to refresh.</p></div>';}}}
