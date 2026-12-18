@@ -11,4 +11,5 @@ var A="https://kwabenaphill.github.io/matchvision-app/members.html",done=false;
 function put(h){if(done)return;done=true;document.open();document.write(h);document.close();}
 function get(u,ms){return new Promise(function(ok,no){var c=window.AbortController?new AbortController():null,t=setTimeout(function(){if(c)c.abort();no('time');},ms);
  fetch(u,{cache:'no-store',signal:c?c.signal:undefined}).then(function(r){clearTimeout(t);return r.ok?r.text():Promise.reject(r.status);}).then(function(h){h.indexOf('mvGate')>0?ok(h):no('bad');}).catch(function(e){clearTimeout(t);no(e);});});}
-function go(){get(A+'?v='+Date.now(),25000).then(put).catch(function(){get('app.html?v='+Date.now(),25000).then(put).catch(function(){setTimeout(go,4000);});});}go();})();</script></body></html>
+var R="https://raw.githubusercontent.com/KwabenaPhill/matchvision-app/main/members.html";/* 5.1.0 (P5): a second live copy of the NEWEST app before the old app.html */
+function go(){get(A+'?v='+Date.now(),25000).then(put).catch(function(){get(R+'?v='+Date.now(),25000).then(put).catch(function(){get('app.html?v='+Date.now(),25000).then(put).catch(function(){setTimeout(go,4000);});});});}go();})();</script></body></html>
