@@ -58,6 +58,34 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .kick span{display:flex;align-items:center;gap:8px}
 
 /* the app's match card */
+/* 8.2.0 #519 (Philip 18 Dec 03:36-03:38): the top = today's thumbnail right under the bar, no background, then Watch today + Telegram */
+.hero.hz{background:none!important;padding:12px 14px 4px!important;text-align:left}.hero.hz .th{display:block;border-radius:20px;overflow:hidden;border:1px solid #262626;background:#0b0b0b;aspect-ratio:16/9}.hero.hz .th img{display:block;width:100%;height:100%;object-fit:cover}.hero.hz .btns{margin-top:12px}
+/* 8.2.0 #519 + #518: every live game (and every result) in the members app's card: a crest each side with the names, the score big;
+   LIVE / HALF TIME red (the minute too), score lime; FULL TIME ash; a tap on a crest or a prediction opens the match card */
+.g5{position:relative;background:#141414;border:1px solid #262626;border-radius:20px;padding:14px 14px 4px;margin-bottom:12px}
+.g5 .h{display:flex;align-items:center;gap:10px;padding-right:112px}.g5 .h .lg{width:34px;height:34px;border-radius:8px;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none}.g5 .h .lg img{width:28px;height:28px;object-fit:contain}
+.g5 .h b{display:block;font-weight:800;font-size:16px;color:var(--lime);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.g5 .h small{display:block;font-weight:500;font-size:13px;color:#8A8A8A}
+.g5 .s5{position:absolute;top:14px;right:14px;background:#2a2a2c;border-radius:99px;padding:5px 11px;font-weight:800;font-size:11.5px;letter-spacing:.06em;color:#d0d0d4;white-space:nowrap}.g5 .s5.lv{color:#FF453A}.g5 .s5.ft{background:#3A3A3C;color:#E5E5EA}
+.g5 .w5{display:flex;align-items:center;margin:14px 0 2px;padding-bottom:4px}.g5 .c5{all:unset;cursor:pointer;width:clamp(86px,27vw,104px);flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;-webkit-tap-highlight-color:transparent}
+.g5 .c5 i{width:58px;height:58px;display:grid;place-items:center}.g5 .c5 img{width:58px;height:58px;object-fit:contain}.g5 .c5 b{font-weight:800;font-size:13.5px;color:#fff;max-width:clamp(86px,27vw,104px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g5 .m5{flex:1;min-width:0;text-align:center}.g5 .m5 b{display:block;font-family:var(--h);font-weight:800;font-size:38px;line-height:1.05;color:#fff;white-space:nowrap}.g5 .m5.lv b{color:var(--lime)}.g5 .m5 b.fl{animation:flash .8s}
+.g5 .m5 em{display:block;white-space:nowrap;font-style:normal;font-weight:700;font-size:10px;letter-spacing:.1em;color:#8A8A8A;margin-top:4px;text-transform:uppercase}.g5 .m5 em i{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;background:#16A34A;color:#fff;font-style:normal;font-size:9px;margin-left:5px;vertical-align:1px}
+.g5 .r5{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #1f1f1f;cursor:pointer}.g5 .r5 .n{width:22px;height:22px;border-radius:50%;background:var(--lime);color:#111;font-weight:800;font-size:12px;display:grid;place-items:center;flex:none}
+.g5 .r5 .t{flex:1;min-width:0}.g5 .r5 .t b{display:block;font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.g5 .r5 .t small{display:flex;align-items:center;gap:8px;margin-top:4px}
+.g5 .r5 .c{font-weight:700;font-size:12px;border-radius:99px;padding:1px 8px;border:1px solid #5b6b1c;color:var(--lime);background:rgba(223,251,81,.1)}.g5 .r5 .c.y{color:#FACC15;border-color:#6b5a14;background:rgba(250,204,21,.08)}.g5 .r5 .c.g{color:#22C55E;border-color:rgba(34,197,94,.45);background:rgba(34,197,94,.14)}
+.g5 .r5 .o{font-weight:700;font-size:16px;color:#bdbdc4;flex:none}.g5 .r5 .k{width:22px;height:22px;flex:none;display:grid;place-items:center}.g5 .r5 .k i{width:6px;height:6px;border-radius:50%;background:#555}
+.g5 .r5 .k.w{border-radius:50%;background:#16A34A}.g5 .r5 .k.w:after{content:"";width:9px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.g5 .r5 .k.l{background:center/19px 19px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 6l12 12M18 6L6 18' stroke='%23636366' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.g5 .r5.lost .t b,.g5 .r5.lost .o{color:#9a9aa2}
+/* the match card sheet (members app style) */
+.mcs{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center}.mcs .in{width:100%;max-width:480px;background:#0e0e10;border-radius:22px 22px 0 0;padding:16px 14px 18px;border-top:1px solid #26262a}
+.mcs .cd{background:radial-gradient(120% 70% at 50% 10%,rgba(255,255,255,.07),rgba(0,0,0,0) 55%),linear-gradient(180deg,#0A0B0A,#111311);border:1px solid #232327;border-radius:18px;padding:14px}
+.mcs .hd{display:flex;align-items:center;gap:8px}.mcs .hd .lg{width:30px;height:30px;border-radius:7px;background:#fff;display:grid;place-items:center;overflow:hidden}.mcs .hd .lg img{width:26px;height:26px;object-fit:contain}.mcs .hd b{font-family:var(--h);font-weight:800;font-size:16px;text-transform:uppercase}.mcs .hd small{display:block;font-size:11px;color:var(--lime);font-weight:700}.mcs .hd .mv{margin-left:auto;font-family:var(--h);font-weight:800;color:var(--lime);font-size:18px}
+.mcs .tm{display:flex;align-items:center;margin:12px 0}.mcs .tm .t{width:110px;text-align:center}.mcs .tm .t img{width:56px;height:56px;object-fit:contain}.mcs .tm .t b{display:block;font-family:var(--h);font-weight:800;font-size:13px;text-transform:uppercase;margin-top:6px}
+.mcs .tm .s{flex:1;text-align:center}.mcs .tm .s small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.12em;color:#bdbdc4}.mcs .tm .s b{display:block;font-family:var(--h);font-weight:800;font-size:44px;color:var(--gold,#FACC15);line-height:1.05}.mcs .tm .s u{display:inline-block;text-decoration:none;background:#e5342b;color:#fff;font-weight:800;font-size:12px;border-radius:99px;padding:3px 10px;margin-top:4px}
+.mcs .p{display:flex;align-items:center;gap:10px;background:#141416;border-left:3px solid var(--lime);border-radius:10px;padding:9px 10px;margin-top:7px}.mcs .p .n{width:20px;height:20px;border-radius:50%;background:var(--lime);color:#111;font-size:11px;font-weight:900;display:grid;place-items:center;flex:none}.mcs .p b{flex:1;font-family:var(--h);font-weight:800;font-size:13.5px;text-transform:uppercase}.mcs .p span{font-weight:700;font-size:14px}
+.mcs .cl{display:block;width:100%;margin-top:12px;background:#1b1b1e;border-radius:14px;padding:13px;font-weight:700;font-size:15px;color:#fff;text-align:center}
+
 .mc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px}
 .mh{display:flex;align-items:flex-start;gap:8px}.mh .sn{flex:1;min-width:0}.mh .sn b{display:block;font-size:16px;font-weight:700;color:var(--lime)}.mh .sn span{display:block;font-size:12.5px;color:var(--dim);font-weight:500;margin-top:2px}
 .st{flex:none;font-size:12.5px;font-weight:800;letter-spacing:.6px;border-radius:99px;padding:6px 12px;background:#1f1f22;color:#fff}
@@ -104,9 +132,9 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 
 /* follow + footer (the VIP page's own) */
 .follow{padding:26px 16px 22px}.follow h2{font-family:var(--h);font-weight:800;font-size:22px;margin-bottom:14px}
-.soc{display:flex;gap:10px;flex-wrap:wrap}.soc a{width:50px;height:50px;border-radius:50%;background:#16161a;border:1px solid #26262a;display:grid;place-items:center;transition:transform .15s}.soc a:active{transform:scale(.92)}.soc svg{width:22px;height:22px}
+.soc{display:flex;gap:0;flex-wrap:nowrap;justify-content:space-between}.soc a{width:calc((100% - 40px)/6);max-width:50px;height:auto;aspect-ratio:1;border-radius:50%;background:#16161a;border:1px solid #26262a;display:grid;place-items:center;transition:transform .15s}.soc a:active{transform:scale(.92)}.soc svg{width:22px;height:22px}
 footer{background:#111;border-radius:26px 26px 0 0;padding:26px 18px 30px;text-align:center;margin-top:8px}
-footer .lg{display:inline-grid;place-items:center;width:62px;height:38px;border-radius:12px;background:#1b1b1d;margin-bottom:14px}footer .lg img{width:42px}
+footer .lg{display:inline-block;width:64px;height:64px;margin-bottom:14px}footer .lg img{width:64px;height:64px;border-radius:16px;display:block}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-weight:600;font-size:14px;margin-bottom:12px}
 footer .age{display:flex;align-items:flex-start;justify-content:center;gap:8px;font-size:13px;color:#9a9aa2;line-height:1.5;max-width:380px;margin:0 auto 12px}footer .age b{flex:none;background:var(--loss);color:#fff;border-radius:50%;width:24px;height:24px;font-size:10px;display:grid;place-items:center}
 footer .cp2{font-size:12.5px;color:#7a7a82}
@@ -134,12 +162,9 @@ footer .top{display:inline-flex;margin-top:14px;background:var(--lime);color:#0b
   <a class="vip" href="vip/"><svg><use href="#i-cr"/></svg>JOIN VIP</a>
 </header>
 
-<section class="hero">
-  <span class="pill rv" id="datePill">TODAY</span>
-  <div class="big rv" id="nGames">–</div>
-  <div class="sub rv">MATCHES PREDICTED</div>
-  <div class="livebadge hide rv" id="liveBadge"><i></i><span id="liveN">0</span> LIVE NOW</div>
-  <div class="btns rv">
+<section class="hero hz">
+  <a class="th" id="thumbA" href="https://www.youtube.com/@MatchVision707" target="_blank" rel="noopener"><img id="thumbImg" alt="Today's Match Vision video" src="media/vip-today.jpg"></a>
+  <div class="btns">
     <a class="yt" id="watchBtn" href="https://www.youtube.com/@MatchVision707" target="_blank" rel="noopener"><svg style="color:#fff;--ytp:#FF0000"><use href="#i-yt"/></svg>Watch today</a>
     <a class="tgb" href="https://t.me/matchvision707" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Telegram</a>
   </div>
@@ -198,7 +223,7 @@ footer .top{display:inline-flex;margin-top:14px;background:var(--lime);color:#0b
   <a class="lg" href="#"><img src="icons/icon-192.png" alt="Match Vision"></a>
   <nav><a href="vip/#terms">Terms</a><a href="vip/#terms">Refunds</a><a href="vip/#terms">Responsible Play</a><a href="vip/#terms">Privacy</a><a href="vip/#faq">FAQ</a></nav>
   <div class="age"><b>18+</b><span>18+ only. Predictions are based on data and analysis. No outcome is guaranteed.</span></div>
-  <div class="cp2">© 2026 Match Vision · Home 8.1.0</div>
+  <div class="cp2">© 2026 Match Vision · Home 8.2.0</div>
   <a class="top" href="#">Back to top ↑</a>
 </footer>
 </div>
@@ -210,6 +235,28 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KIND={g:'Goals',g1:'First half',win:'Result',dc:'Win or draw',draw:'Result',btts:'BTTS',ts:'Team goals',stat:'Corners and cards'};
 let feed=null,rDay=0,prevScore={},allLive=false;const LIVE_SHOW=6;
+/* 8.2.0 #519 (Philip 18 Dec 03:32-03:38 "the live score ... wasn't showing ... connect my API ... exactly like the members app"):
+   the live scores come from the members worker (his API-Football key + ESPN, the same 5-30 s answer as both apps), every 30 s,
+   laptop on or off, matched to our games by the team names the way the apps do it. Only games that have started are shown. */
+const LIVE_API='https://mv-vip.matchvision707.workers.dev/api/pub/live';let LG=[],LGAT=0,FTG={};
+const STOP=new Set(['fc','cf','afc','sc','ac','as','club','de','the','cd','sd','ss','us','fk','sk','bk','if','ssc','calcio','football','sporting','al','el','la','le','1']);
+const ALIAS={cologne:'koln',internazionale:'inter','paris saint germain':'psg','paris sg':'psg','bayern munchen':'bayern munich','stade brestois 29':'brest','stade brestois':'brest'};
+function words(n){return String(n||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w&&!STOP.has(w));}
+function sameTeam(a,b){const al=x=>{const w=words(x).join(' ');return ALIAS[w]||w;};const A=al(a).split(' ').filter(Boolean),B=al(b).split(' ').filter(Boolean);if(!A.length||!B.length)return 0;if(A.join(' ')===B.join(' '))return 1;let hit=0;for(const w of A){if(B.some(x=>x===w||(w.length>3&&x.length>3&&(x.startsWith(w)||w.startsWith(x)))))hit++;}return hit/Math.min(A.length,B.length);}
+const YOUTH=/\b(u ?1[3-9]|u ?2[0-3]|under ?(1[3-9]|2[0-3])|youth|juniors?|reserves?|women|womens|ladies|feminine|frauen|primavera)\b/i,YTEAM=/\b(ii|b team)\b|\s(b|w|ii)$/i;
+function isYouth(h,a,lg){const t=x=>String(x||'').toLowerCase().trim();return [h,a].some(x=>YOUTH.test(t(x))||YTEAM.test(t(x)))||YOUTH.test(t(lg));}
+function koOf(d,m){const t=String(m.kickoff||'').match(/(\d{1,2}):(\d{2})/);if(!t)return null;const p=String(m.date||d.date).split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2],+t[1],+t[2]));}
+function findGame(d,m,games){let best=null,sc=0;const ourY=isYouth(m.home,m.away,m.league);const ko=koOf(d,m);
+  for(const g of games){if(!ourY&&isYouth(g.home,g.away,g.lg))continue;if(ko&&g.ko){const t=new Date(g.ko);if(!isNaN(t)&&Math.abs(t-ko)>150*60e3)continue;}
+    const s1=sameTeam(m.home,g.home),s2=sameTeam(m.away,g.away),s=Math.min(s1,s2)*.6+Math.max(s1,s2)*.4;if(Math.min(s1,s2)<0.5)continue;if(s>sc){sc=s;best=g;}}return sc>=0.72?best:null;}
+function inWindow(d){const now=Date.now();return (d.matches||[]).some(m=>{const k=koOf(d,m);return k&&now>=k-10*60e3&&now<=k+150*60e3;});}
+async function liveTick(force){try{if(!feed)return;const d=todayDay();if(!d||(!force&&!inWindow(d)&&!LG.some(g=>g.st==='LIVE'||g.st==='HT')))return;
+  const r=await fetch(LIVE_API,{cache:'no-store'});if(!r.ok)return;const j=await r.json();const games=(j.games||[]).slice();
+  const gone=[];for(const m of d.matches||[]){const old=m.live;if(old&&old.id&&(old.st==='LIVE'||old.st==='HT')&&!games.some(x=>x.id===old.id)&&!FTG[old.id])gone.push(old.id);}
+  if(gone.length){try{const r2=await fetch(LIVE_API+'?ids='+gone.slice(0,20).join('-'),{cache:'no-store'});const j2=await r2.json();for(const g of (j2.done||[])){if(g.st==='FT')FTG[g.id]=g;else games.push(g);}}catch(e){}}
+  LG=games.concat(Object.values(FTG));LGAT=Date.now();mergeLive(d);renderLive(d);renderResults();}catch(e){}}
+function mergeLive(d){if(!LG.length)return;for(const m of d.matches||[]){const g=findGame(d,m,LG);if(!g)continue;if(m.live&&m.live.src==='you')continue;m.live=Object.assign({},g);}}
+function todayDay(){const days=(feed&&feed.days)||[];const iso=new Date().toISOString().slice(0,10);return days.find(x=>x.date===iso)||days[0]||null;}
 
 /* kick-off times are Ghana time = GMT: shown in each visitor's own time */
 function localTime(dateIso,hm){const t=String(hm||'').match(/^(\d{1,2}):(\d{2})$/);if(!t)return hm||'';
@@ -264,18 +311,26 @@ function pickRow(d,m,p,i,L,fin){const s=fin?pickState(d,m,p,i,L):null;
   const ic=s==='w'?'<svg class="ic"><use href="#i-ok"/></svg>':s==='l'?'<svg class="ic"><use href="#i-no"/></svg>':s==='v'?'<svg class="ic"><use href="#i-vd"/></svg>':'<span class="ic"><i></i></span>';
   const ch=p.chance?`<span class="cp">${Math.round(p.chance*100)}%</span>`:'';
   return `<div class="pk ${s==='l'?'lost':''}"><span class="pn">${i+1}</span><div class="gm"><b>${i===0?'<span class="tag">SAFEST</span>':''}${esc(p.text)}${ch}</b><small>${esc(subOf(p,i))}</small></div>${p.odds?`<span class="od">${Number(p.odds).toFixed(2)}</span>`:''}${ic}</div>`;}
-function card(d,m){const L=liveOf(d,m);const live=L&&['LIVE','HT'].includes(L.st);const fin=L&&L.st==='FT';
-  const st=live?`<span class="st live">${L.st==='HT'?'HT':'LIVE '+(L.min?L.min+"'":'')}</span>`:fin?'<span class="st">FT</span>':'';
-  const ht=L&&L.hh!=null&&L.st!=='NS'?` · HT ${L.hh}-${L.ha}`:'';
-  const key=d.date+'-'+m.n,sc=L&&L.gh!=null?`${L.gh} - ${L.ga}`:'';const changed=prevScore[key]&&prevScore[key]!==sc;prevScore[key]=sc;
-  return `<div class="mc rv"><div class="mh"><div class="sn"><b>${esc(m.league||'')}</b><span>Match ${m.n} · ${esc(localTime(m.date||d.date,m.kickoff))}${ht}</span></div>${st}</div>
-   <div class="mr"><div class="crs">${crest(m.hc)}${crest(m.ac)}</div><div class="tm"><b>${esc(m.home)} <i>vs</i> ${esc(m.away)}</b></div>
-   <div class="sc"><b class="${live?'live':''} ${changed?'fl':''}">${sc}</b>${m.score?`<small>Predicted ${esc(m.score)}</small>`:''}</div></div>
-   ${(m.picks||[]).slice(0,3).map((p,i)=>pickRow(d,m,p,i,L,fin)).join('')}</div>`;}
-
+function card(d,m){const L=liveOf(d,m);const st=L&&L.st;const live=st==='LIVE',ht=st==='HT',lv=live||ht;const fin=st==='FT';
+  const key=d.date+'-'+m.n,sc=L&&L.gh!=null?`${L.gh}-${L.ga}`:'';const changed=prevScore[key]&&prevScore[key]!==sc;prevScore[key]=sc;
+  const lab=live?`● LIVE ${L.min?L.min+"'":''}`:ht?'● HALF TIME':fin?'FULL TIME':'KICK-OFF';
+  const ok=fin&&m.score&&sc===String(m.score).replace(/\s/g,'');
+  const rows=(m.picks||[]).slice(0,3).map((p,i)=>{const s=fin?pickState(d,m,p,i,L):null;const cv=p.chance?Math.round(p.chance*100):0;const k=cv>=80?'g':cv>=70?'':'y';
+    return `<div class="r5 ${s==='l'?'lost':''}" data-card="${esc(key)}"><span class="n">${i+1}</span><div class="t"><b>${esc(p.text)}</b><small>${cv?`<span class="c ${k}">${cv}%</span>`:''}</small></div>${p.odds?`<span class="o">${Number(p.odds).toFixed(2)}</span>`:''}<span class="k ${s==='w'||s==='v'?'w':s==='l'?'l':''}">${s?'':'<i></i>'}</span></div>`;}).join('');
+  return `<div class="g5 rv"><div class="h">${m.lc?`<span class="lg">${crest(m.lc)}</span>`:''}<div><b>${esc(m.league||'')}</b><small>Match ${m.n} · ${esc(localTime(m.date||d.date,m.kickoff))}</small></div></div><span class="s5 ${lv?'lv':fin?'ft':''}">${lab}</span>
+   <div class="w5"><button class="c5" data-card="${esc(key)}" aria-label="The match card"><i>${crest(m.hc)}</i><b>${esc(m.home)}</b></button><span class="m5 ${lv?'lv':''}"><b class="${changed?'fl':''}">${sc||esc(localTime(m.date||d.date,m.kickoff))}</b>${m.score?`<em>Predicted ${esc(m.score)}${ok?'<i>✓</i>':''}</em>`:''}</span><button class="c5" data-card="${esc(key)}" aria-label="The match card"><i>${crest(m.ac)}</i><b>${esc(m.away)}</b></button></div>
+   ${rows}</div>`;}
+function cardSheet(d,m){const L=liveOf(d,m);const st=L&&L.st;const lv=st==='LIVE'||st==='HT';const sc=L&&L.gh!=null?`${L.gh}-${L.ga}`:'';
+  const tag=st==='LIVE'?`LIVE ${L.min?L.min+"'":''} ${sc}`:st==='HT'?`HT ${sc}`:st==='FT'?`FT ${sc}`:'';
+  const el=document.createElement('div');el.className='mcs';el.innerHTML=`<div class="in"><div class="cd"><div class="hd">${m.lc?`<span class="lg">${crest(m.lc)}</span>`:''}<div><b>${esc(m.league||'')}</b><small>Kick-off ${esc(localTime(m.date||d.date,m.kickoff))}</small></div><span class="mv">MV.</span></div>
+   <div class="tm"><div class="t">${crest(m.hc)}<b>${esc(m.home)}</b></div><div class="s"><small>CORRECT SCORE</small><b>${esc(m.score||'')}</b>${tag?`<u>${tag}</u>`:''}</div><div class="t">${crest(m.ac)}<b>${esc(m.away)}</b></div></div>
+   ${(m.picks||[]).slice(0,3).map((p,i)=>`<div class="p"><span class="n">${i+1}</span><b>${esc(p.text)}</b>${p.odds?`<span>${Number(p.odds).toFixed(2)}</span>`:''}</div>`).join('')}</div><button class="cl">Close</button></div>`;
+  el.addEventListener('click',e=>{if(e.target===el||e.target.closest('.cl'))el.remove();});document.body.appendChild(el);}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-card]');if(!t||!feed)return;const [dt,n]=String(t.dataset.card).split(/-(?=[^-]+$)/);
+  const d=(feed.days||[]).find(x=>x.date===dt);const m=d&&(d.matches||[]).find(x=>String(x.n)===n);if(m)cardSheet(d,m);});
 function renderLive(d){const ms=(d.matches||[]).filter(m=>{const L=m.live;return L&&['LIVE','HT'].includes(L.st);})
    .sort((a,b)=>(b.live.st==='HT'?45.5:+b.live.min||0)-(a.live.st==='HT'?45.5:+a.live.min||0));
-  $('liveN').textContent=ms.length;$('tabLive').textContent=ms.length||'';$('liveBadge').classList.toggle('hide',!ms.length);
+  $('tabLive').textContent=ms.length||'';
   if(ms.length){$('liveBox').innerHTML=`<div class="kick rv"><span><svg width="22" height="22"><use href="#i-ball"/></svg>${ms.length} match${ms.length>1?'es':''} live now</span></div>`+(allLive?ms:ms.slice(0,LIVE_SHOW)).map(m=>card(d,m)).join('')+(ms.length>LIVE_SHOW?`<button class="more" id="moreLive">${allLive?'Show fewer':`Show all <b>${ms.length}</b> live games`}</button>`:'');}
   else{const up=(d.matches||[]).filter(m=>!m.live||m.live.st==='NS').map(m=>m.kickoff).filter(Boolean).sort()[0];
     $('liveBox').innerHTML=`<div class="empty rv"><b>No game is live right now</b><p>${up?`Next kick-off at <b style="display:inline;font-size:inherit">${esc(localTime(d.date,up))}</b> (your time). `:''}Today's predictions are in our video.</p><a href="${esc(d.video_link||'https://www.youtube.com/@MatchVision707')}" target="_blank" rel="noopener"><svg style="color:#fff;--ytp:#FF0000"><use href="#i-yt"/></svg>Watch today's predictions</a></div>`;}}
@@ -289,8 +344,10 @@ function renderResults(){if(!feed)return;const d=(feed.days||[])[rDay];const box
 function render(){const days=feed.days||[];const today=new Date();const iso=today.toISOString().slice(0,10);
   const d=days.find(x=>x.date===iso)||days[0];if(!d)return;
   const dt=new Date(d.date+'T12:00:00Z');$('dateLong').textContent=dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
-  $('datePill').textContent=dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'}).toUpperCase();
-  $('nGames').textContent=(d.matches||[]).length;if(d.video_link)$('watchBtn').href=d.video_link;
+    if(d.video_link){$('watchBtn').href=d.video_link;$('thumbA').href=d.video_link;}
+  {const id=(String(d.video_link||'').match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/)||[])[1];const im=$('thumbImg');const want=d.thumb?APP+d.thumb:(id?`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`:'');
+   if(want&&im.dataset.src!==want){im.dataset.src=want;im.onerror=()=>{im.onerror=null;if(id)im.src=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;};im.src=want;}}
+  mergeLive(d);
   renderLive(d);renderBonus(d);renderResults();
   if(feed.updated){$('upd').textContent='Updated '+new Date(feed.updated+'Z').toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' (your time)';}
   reveal();}
@@ -309,9 +366,9 @@ $('rChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 async function getJSON(u){const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json();}
 function cards(){const t=Date.now()-Date.now()%600000;[['vipImg','vip'],['t10Img','t10']].forEach(([id,k])=>{const im=$(id);if(im.dataset.on)return;im.dataset.on=1;
   im.onerror=()=>{im.onerror=null;im.src='media/'+k+'-today.jpg';};im.src=APP+'site/'+k+'.jpg?v='+t;});}
-async function load(){cards();try{try{feed=await getJSON(APP+'site/today.json');}catch(e){feed=await getJSON(APP+'feed.json');}render();}
+async function load(){cards();try{try{feed=await getJSON(APP+'site/today.json');}catch(e){feed=await getJSON(APP+'feed.json');}render();liveTick(!LGAT);}
   catch(e){if(!feed){$('liveBox').innerHTML='<div class="empty"><b>Could not load the games</b><p>Check your internet and pull down to refresh.</p></div>';}}}
 reveal();load();
-setInterval(()=>{if(!document.hidden)load();},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
+setInterval(()=>{if(!document.hidden)load();},60000);setInterval(()=>{if(!document.hidden)liveTick(false);},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
 </script>
 </body></html>
