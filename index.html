@@ -303,13 +303,13 @@ html body .tabs button.on.lv:before{background:#FF453A!important}
   <a class="lg" href="#"><img src="icons/icon-192.png" alt="Match Vision"></a>
   <nav><a href="vip/#terms">Terms</a><a href="vip/#terms">Refunds</a><a href="vip/#terms">Responsible Play</a><a href="vip/#terms">Privacy</a><a href="vip/#faq">FAQ</a></nav>
   <div class="age"><b>18+</b><span>18+ only. Predictions are based on data and analysis. No outcome is guaranteed.</span></div>
-  <div class="cp2">© 2026 Match Vision · Home 8.3.2</div>
+  <div class="cp2">© 2026 Match Vision · Home 8.3.3</div>
   <a class="top" href="#">Back to top ↑</a>
 </footer>
 </div>
 
 <script>
-const PAGE_VERSION='8.3.2';   // 8.1.0 (#196): reads the small site file + today's softened cards from the bot
+const PAGE_VERSION='8.3.3';   // 8.1.0 (#196): reads the small site file + today's softened cards from the bot
 const APP='https://kwabenaphill.github.io/matchvision-app/';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -386,7 +386,7 @@ function liveOf(d,m){const L=m.live;if(L&&L.gh!=null)return L;const r=resOf(d,m)
 function pickState(d,m,p,i,L){const r=resOf(d,m);const rp=r&&r.picks&&r.picks[i];if(rp){if(rp.void)return 'v';if(rp.won===true)return 'w';if(rp.won===false)return 'l';}
   if(L&&L.st==='FT'&&L.gh!=null)return settleAny(p.text,m.home,m.away,L);return null;}
 function subOf(p,i){const r=p.rule||{};if(r.t==='stat')return /card/i.test(p.text)?'Cards':'Corners';return KIND[r.t]||'Prediction';}
-function crest(src){return src?`<img src="${APP+esc(src)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:'<img alt="">';}
+function crest(src){if(!src)return '<img alt="">';const sm=crestSm(src);return `<img src="${APP+esc(sm)}"${sm!==src?` data-big="${APP+esc(src)}"`:''} alt="" decoding="async" onerror="if(this.dataset.big){var b=this.dataset.big;this.removeAttribute('data-big');this.src=b;}else{this.style.visibility='hidden'}">`;}   /* 8.3.3 #539 the live and results cards: the small crest first too */
 function pickRow(d,m,p,i,L,fin){const s=fin?pickState(d,m,p,i,L):null;
   const ic=s==='w'?'<svg class="ic"><use href="#i-ok"/></svg>':s==='l'?'<svg class="ic"><use href="#i-no"/></svg>':s==='v'?'<svg class="ic"><use href="#i-vd"/></svg>':'<span class="ic"><i></i></span>';
   const ch=p.chance?`<span class="cp">${Math.round(p.chance*100)}%</span>`:'';
