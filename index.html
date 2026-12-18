@@ -210,6 +210,13 @@ html body .mvx .cr{background:none!important;border-color:transparent!important;
 #roBox .ror{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid #1d1d20}#roBox .ror b{width:22px;height:22px;border-radius:50%;background:#DFFB51;color:#0b0b0c;font-weight:900;font-size:12px;display:grid;place-items:center}
 #roBox .ror s,#roBox .rot s{flex:1;filter:blur(6px);color:#fff;font-weight:800;text-decoration:none}#roBox .ror u,#roBox .rot u{filter:blur(6px);color:#DFFB51;font-weight:800;text-decoration:none}
 #roBox .rot{display:flex;justify-content:space-between;padding:12px 14px;border-top:1px solid #1d1d20;color:#8A8A8A;font-weight:700;font-size:13px}
+/* 8.3.1 #542 (Philip 18 Dec 21:31 / 22:44 "the live is covering the league ... make it exactly like my Match Vision app,
+   dot dot dot"): the league name keeps its size, runs up to just before the LIVE pill (a small gap) and ends with ... */
+.g5 .h>div{min-width:0;flex:1 1 auto}
+/* 8.3.1 #543 (Philip 18 Dec 22:44 "I want the dark plus red"): the open Live tab is dark with a red ring and red words,
+   so it no longer looks like the red Watch today button above it */
+html body .tabs button.lv.on{background:#17171a!important;color:#FF453A!important;box-shadow:inset 0 0 0 2px #FF3B30!important}
+html body .tabs button.on.lv:before{background:#FF453A!important}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -296,13 +303,13 @@ html body .mvx .cr{background:none!important;border-color:transparent!important;
   <a class="lg" href="#"><img src="icons/icon-192.png" alt="Match Vision"></a>
   <nav><a href="vip/#terms">Terms</a><a href="vip/#terms">Refunds</a><a href="vip/#terms">Responsible Play</a><a href="vip/#terms">Privacy</a><a href="vip/#faq">FAQ</a></nav>
   <div class="age"><b>18+</b><span>18+ only. Predictions are based on data and analysis. No outcome is guaranteed.</span></div>
-  <div class="cp2">© 2026 Match Vision · Home 8.3.0</div>
+  <div class="cp2">© 2026 Match Vision · Home 8.3.1</div>
   <a class="top" href="#">Back to top ↑</a>
 </footer>
 </div>
 
 <script>
-const PAGE_VERSION='8.3.0';   // 8.1.0 (#196): reads the small site file + today's softened cards from the bot
+const PAGE_VERSION='8.3.1';   // 8.1.0 (#196): reads the small site file + today's softened cards from the bot
 const APP='https://kwabenaphill.github.io/matchvision-app/';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -467,15 +474,25 @@ function showPage(t){['live','results','premium'].forEach(k=>$('s-'+k).classList
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showPage(b.dataset.t);
   const top=$('tabs').getBoundingClientRect().top+scrollY-59;if(scrollY>top)window.scrollTo({top,behavior:'auto'});});showPage('live');
 /* Results: only slips that FULLY won (every pick), newest first, from the last 7 days: the VIP slip, the Top 10 */
-async function wonSlips(){try{const j=await getJSON(APP+'join/vip.json');const lim=new Date(Date.now()-7*864e5).toISOString().slice(0,10);
+/* 8.3.1 #541 (Philip 18 Dec 21:31 "If you go to result, you have to show today's result ... if you lost, you don't have
+   to post anything there. If you win, that's when you show the win"): only the slips that fully won on the day the
+   Today / Yesterday chip shows; a day with no full win shows none. */
+let WONJ=null;
+function wonDay(){const d=(typeof feed!=='undefined'&&feed&&(feed.days||[])[rDay])||null;return d&&d.date?d.date:new Date(Date.now()-rDay*864e5).toISOString().slice(0,10);}
+async function wonSlips(){try{WONJ=await getJSON(APP+'join/vip.json');}catch(e){WONJ=null;}renderWon();}
+function renderWon(){try{const j=WONJ||{};const lim=wonDay();
   const nice=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-  const v=(j.days||[]).filter(x=>x.of&&x.won===x.of&&x.date>=lim).map(x=>({k:'Vision Premium won',d:x.date,img:x.sm||x.img,t:`${nice(x.date)} · ${x.of} of ${x.of} won${x.odds?' · total odds '+Number(x.odds).toFixed(2):''}`}));
-  const t=(j.t10||[]).filter(x=>x.of&&x.won===x.of&&x.date>=lim).map(x=>({k:'Top 10 won',d:x.date,img:x.img,t:`${nice(x.date)} · ${x.of} of ${x.of} won`}));
+  const v=(j.days||[]).filter(x=>x.of&&x.won===x.of&&x.date===lim).map(x=>({k:'Vision Premium won',d:x.date,img:x.sm||x.img,t:`${nice(x.date)} · ${x.of} of ${x.of} won${x.odds?' · total odds '+Number(x.odds).toFixed(2):''}`}));
+  const t=(j.t10||[]).filter(x=>x.of&&x.won===x.of&&x.date===lim).map(x=>({k:'Top 10 won',d:x.date,img:x.img,t:`${nice(x.date)} · ${x.of} of ${x.of} won`}));
   const all=v.concat(t).sort((a,b)=>a.d<b.d?1:-1).slice(0,4);
   $('wonBox').innerHTML=all.map(x=>`<div class="sh rv"><svg width="14" height="14" style="color:var(--gold)"><use href="#i-cr"/></svg><span style="color:var(--gold)">${esc(x.k)}</span></div><div class="wonc rv"><img src="${APP+esc(x.img)}" alt="${esc(x.k)}" loading="lazy"><p>${esc(x.t)}</p></div>`).join('');reveal();}catch(e){}}
 wonSlips();
+(function(){function room(){document.querySelectorAll('.g5').forEach(c=>{const h=c.querySelector('.h'),p=c.querySelector('.s5');if(!h||!p||!p.offsetWidth)return;
+    h.style.paddingRight='';const pr=Math.ceil(h.getBoundingClientRect().right-p.getBoundingClientRect().left+10);h.style.paddingRight=Math.max(pr,0)+'px';});}
+  ['liveBox','resBox'].forEach(id=>{const el=$(id);if(el&&'MutationObserver' in window)new MutationObserver(()=>requestAnimationFrame(room)).observe(el,{childList:true,subtree:true});});
+  window.addEventListener('resize',room);setTimeout(room,600);})();   /* 8.3.1 #542 the name runs up to the pill, then ... */
 document.addEventListener('click',e=>{if(e.target.closest('#moreLive')){allLive=!allLive;render();}});
-$('rChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rDay=+b.dataset.r;document.querySelectorAll('#rChips button').forEach(x=>x.classList.toggle('on',x===b));renderResults();});
+$('rChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rDay=+b.dataset.r;document.querySelectorAll('#rChips button').forEach(x=>x.classList.toggle('on',x===b));renderResults();renderWon();});
 
 /* the bot's small site file first (fast), the full app feed if it is not there */
 async function getJSON(u){const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json();}
