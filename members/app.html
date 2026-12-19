@@ -1352,8 +1352,12 @@ html body .vt2 .vft em{font-size:12.88px!important;padding:4px 11.5px!important}
 </style>
 <style>/* 4.37 #556 (Philip 19 Dec 13:53 "No glitch, everything should run smoothly and fast"): the app opens with everything
    already in place: no fade or slide on open (the tap moves stay) */
-@keyframes pageIn{from{opacity:1}to{opacity:1}}@keyframes cardIn{from{opacity:1}to{opacity:1}}</style>
-<script>window.MV_VER="4.37";</script>
+@keyframes pageIn{from{opacity:1}to{opacity:1}}@keyframes cardIn{from{opacity:1}to{opacity:1}}
+/* 4.38 #564 (Philip 19 Dec 17:45 "the website one was correct. We arranged them accordingly ... 80 something is green, lime coming
+   down"): the chance pill coloured like the website: 80% and up green, 70-79% lime, under 70% yellow */
+html body .cpill.cg,html body .mg5 .cpill.cg{background:rgba(34,197,94,.14)!important;color:#22C55E!important;border-color:rgba(34,197,94,.45)!important}
+html body .cpill.cy,html body .mg5 .cpill.cy{background:rgba(250,204,21,.08)!important;color:#FACC15!important;border-color:#6b5a14!important}</style>
+<script>window.MV_VER="4.38";</script>
 <script>/* 4.37 #556: every picture keeps its space while it loads (its shape is remembered on the phone the first time it shows) */
 (function(){var R={};try{R=JSON.parse(localStorage.getItem('mvPicR')||'{}')||{};}catch(e){}var key=function(s){return String(s||'').split('?')[0].slice(-160);};
 function put(im){try{var r=R[key(im.getAttribute('src'))];if(r&&!im.style.aspectRatio)im.style.aspectRatio=r;}catch(e){}}var sv=0;
@@ -1546,7 +1550,7 @@ new MutationObserver(go).observe(document.documentElement,{childList:true,subtre
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.37';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.37' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.38';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.38' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -2051,7 +2055,7 @@ function premBlock(td,done){return `<div class="sechd" style="margin:0 0 8px"><s
 const shortPk=(t,m)=>{t=String(t||'');if(m){for(const k of ['home','away'])if(m[k]&&shortTeam(m[k])!==m[k])t=t.split(m[k]).join(shortTeam(m[k]));}return t;};
 // 3.72 (Philip 2 Dec): OUR CONFIDENCE on every pick, the same % as the video card and the posts (feed: pick p / chance)
 const cPct=p=>{p=Number(p);if(!(p>0))return null;const v=Math.round(p<=1?p*100:p);return v>0&&v<=100?v:null;};
-const cPill=p=>{const v=cPct(p);return (v&&SET.showChance!==false)?`<span class="cpill">${v}%</span>`:'';};
+const cPill=p=>{const v=cPct(p);return (v&&SET.showChance!==false)?`<span class="cpill${v>=80?' cg':v>=70?'':' cy'}">${v}%</span>`:'';};   /* 4.38 #564: the website's colours */
 const cfOf=(d,m,text)=>{const p=(((m||{}).picks)||[]).find(x=>x&&x.text===text);return p?p.chance:null;};
 function pinRow(d,m,text,odds,s,sg,cf){const gr=sg&&(s==='l'||(s==='v'&&SET.voidWon===false));   // 3.57 (Philip, 14 Nov): sg = Singles card: lost grey, postponed last
   const L=m&&m.n?liveOf(m,d):null;   // 3.40 (Philip): every row = 2 short lines, no wasted space
