@@ -1359,7 +1359,7 @@ html body .mg5 .cpill.cf-g,html body .cpill.cf-g{color:#22C55E!important;border-
 html body .mg5 .cpill.cf-l,html body .cpill.cf-l{color:#DFFB51!important;border-color:rgba(223,251,81,.55)!important;background:rgba(223,251,81,.12)!important}
 html body .mg5 .cpill.cf-y,html body .cpill.cf-y{color:#FACC15!important;border-color:rgba(250,204,21,.5)!important;background:rgba(250,204,21,.12)!important}
 html body .mg5 .cpill.cf-r,html body .cpill.cf-r{color:#F97316!important;border-color:rgba(249,115,22,.55)!important;background:rgba(249,115,22,.12)!important}</style>
-<script>window.MV_VER="4.39";</script>
+<script>window.MV_VER="4.40";</script>
 <script>/* 4.37 #556: every picture keeps its space while it loads (its shape is remembered on the phone the first time it shows) */
 (function(){var R={};try{R=JSON.parse(localStorage.getItem('mvPicR')||'{}')||{};}catch(e){}var key=function(s){return String(s||'').split('?')[0].slice(-160);};
 function put(im){try{var r=R[key(im.getAttribute('src'))];if(r&&!im.style.aspectRatio)im.style.aspectRatio=r;}catch(e){}}var sv=0;
@@ -1552,7 +1552,7 @@ new MutationObserver(go).observe(document.documentElement,{childList:true,subtre
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.39';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.39' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.40';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.40' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -2057,6 +2057,7 @@ function premBlock(td,done){return `<div class="sechd" style="margin:0 0 8px"><s
 const shortPk=(t,m)=>{t=String(t||'');if(m){for(const k of ['home','away'])if(m[k]&&shortTeam(m[k])!==m[k])t=t.split(m[k]).join(shortTeam(m[k]));}return t;};
 // 3.72 (Philip 2 Dec): OUR CONFIDENCE on every pick, the same % as the video card and the posts (feed: pick p / chance)
 const cPct=p=>{p=Number(p);if(!(p>0))return null;const v=Math.round(p<=1?p*100:p);return v>0&&v<=100?v:null;};
+window.cfK=v=>{v=+v;return v>=80?'cf-g':v>=70?'cf-l':v>=60?'cf-y':'cf-r';};   /* 4.40 #565: his #396 colour class for any confidence % */
 const cPill=p=>{const v=cPct(p);return (v&&SET.showChance!==false)?`<span class="cpill ${v>=80?'cf-g':v>=70?'cf-l':v>=60?'cf-y':'cf-r'}">${v}%</span>`:'';};   /* 4.39 #564: his #396 colour from the first frame */
 const cfOf=(d,m,text)=>{const p=(((m||{}).picks)||[]).find(x=>x&&x.text===text);return p?p.chance:null;};
 function pinRow(d,m,text,odds,s,sg,cf){const gr=sg&&(s==='l'||(s==='v'&&SET.voidWon===false));   // 3.57 (Philip, 14 Nov): sg = Singles card: lost grey, postponed last
@@ -2116,7 +2117,7 @@ function top10Block(td,done){const rows=(td&&td.top10)||[];if(!rows.length||SET.
   const body=rows.map(g=>{const m=d?findM(d,g):null;const s=g.void&&SET.voidWon!==false?'v':g.won===true?'w':g.won===false?'l':(d?premState(g,d):null);
     if(s==='w'||s==='l'||s==='v'){n++;if(s!=='l')w++;}return pinRow(d,m,g.text,g.odds,s,false,g.p);}).join('');
   const all=n>0&&w===n;const av=(()=>{const v=rows.map(g=>cPct(g.p)).filter(Boolean);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null;})();
-  return `<div class="sechd" style="margin:0 0 8px"><span class="sect goldc" style="margin:0">👑 Top 10 most confident · ${done?'finished':'pinned'}</span></div><div class="bkcard ${all&&n===rows.length?'won':''}"><div class="bkh col"><b style="white-space:nowrap">👑 TOP 10 MOST CONFIDENT</b><span class="pill ${all&&n===rows.length?'won':'wait'}">${n?`${w}/${n} WON`:`${rows.length} PICKS`}</span></div>${body}${av?`<div class="t10f">AVERAGE CONFIDENCE ${av}%</div>`:''}</div><div style="height:12px"></div>`;}
+  return `<div class="sechd" style="margin:0 0 8px"><span class="sect goldc" style="margin:0">👑 Top 10 most confident · ${done?'finished':'pinned'}</span></div><div class="bkcard ${all&&n===rows.length?'won':''}"><div class="bkh col"><b style="white-space:nowrap">👑 TOP 10 MOST CONFIDENT</b><span class="pill ${all&&n===rows.length?'won':'wait'}">${n?`${w}/${n} WON`:`${rows.length} PICKS`}</span></div>${body}${av?`<div class="t10f">AVERAGE CONFIDENCE <span class="${cfK(av)}">${av}%</span></div>`:''}</div><div style="height:12px"></div>`;}
 function premLive(td){const d=dayOf(td.date);if(!d)return '';let w=0;
   const P=td.picks||[];
   if(P.some(g=>g.slip)){return premSlips(td,d);}   // 3.78 (Philip 9 Dec): the VIP is THREE slips
@@ -2340,7 +2341,7 @@ function mvCard(m,d,total,mini){const L=liveOf(m,d);const live=L&&['LIVE','HT'].
   const team=(nm,c,x,od)=>{const t=String(nm||'').toUpperCase();return `<div class="ab cr" style="left:${u(x)}">${crestHTML(c,nm)}</div><div class="ab tn" style="left:${u(x)};font-size:${u(mvxFit(t,40,18))}">${esc(t)}</div>${od?`<div class="ab to" style="left:${u(x)}">${Number(od).toFixed(2)}</div>`:''}`;};
   const LB=['SAFEST PICK','SECOND PICK','THIRD PICK'];
   const rows=(m.picks||[]).slice(0,3).map((p,i)=>{const s=pickState(p,i,m,d,L)||'wait';const t=String(p.text||'').toUpperCase();const ch=p.chance!=null?Math.round(p.chance*100):p.p!=null?Math.round(p.p*100):null;
-    return `<div class="ab rw r${i+1}" style="top:${u(381+i*105)}"><span class="ab nb">${i+1}</span><span class="ab lb"><b class="lbt">${esc(String(i===0?(KIND[(p.rule||{}).t]||'Prediction'):marketOf(p,i)).toUpperCase())}</b>${ch!=null?`<i>${ch}%</i>`:''}</span>
+    return `<div class="ab rw r${i+1}" style="top:${u(381+i*105)}"><span class="ab nb">${i+1}</span><span class="ab lb"><b class="lbt">${esc(String(i===0?(KIND[(p.rule||{}).t]||'Prediction'):marketOf(p,i)).toUpperCase())}</b>${ch!=null?`<i class="${cfK(ch)}">${ch}%</i>`:''}</span>
       <span class="ab px" style="font-size:${u(mvxFit(t,37,34))}">${esc(t)}</span><span class="ab rt">${pkMark(d,m,p)}${p.odds?`<span class="od">${Number(p.odds).toFixed(2)}</span>`:''}<span class="ck ${s}">${tick(s)}</span></span></div>`;}).join('');
   return `<div class="mvx mvc-x${lg?'':' nolg'}" ${mini?'':`data-m="${m.n}" data-dk="${d.date}"`}><div class="in">
     ${lg?`<div class="ab lgi"><img src="${esc(lg)}" alt="" onerror="this.closest('.mvx').classList.add('nolg');this.parentNode.remove()"></div>`:''}
@@ -3289,7 +3290,7 @@ function mvTicket(td){const d=dayOf(td.date);const P=td.picks||[];const G={};P.f
    const num=s==='w'||s==='v'?'<span class="tn tw">✔</span>':s==='l'?'<span class="tn tl">✕</span>':`<span class="tn ${live?'tlv':''}">${no}</span>`;
    return `<div class="trw ${s==='w'||s==='v'?'rw':s==='l'?'rl':''}"${m?` data-m="${m.n}" data-dk="${d.date}"`:''} data-vip="${esc(g.text)}">${num}<span class="tcr">${m?crestHTML(m.hc,m.home)+crestHTML(m.ac,m.away):crestHTML('',g.home)+crestHTML('',g.away)}</span><span class="ttx"><b class="tpk">${esc(g.text)}</b><small><span class="tst ${live?'lv':''}">${live?'● ':''}${stt}</span> · ${esc(g.home)} vs ${esc(g.away)}</small></span><span class="tod">${g.odds?Number(g.odds).toFixed(2):''}</span></div>`;}).join('');
   if(!lost&&fin)won++;if(lost||fin)done++;const cf=cfs.length?Math.round(cfs.reduce((a,b)=>a+b,0)/cfs.length*100):null;
-  return `<div class="tsh"><b>SLIP ${k}</b>${cf?`<i>${cf}%</i>`:''}${lost?'<em class="sl">LOST</em>':fin?'<em class="sw">WON</em>':''}<span>${odds.toFixed(2)} ODDS</span></div>${rows}`;}).join('');
+  return `<div class="tsh"><b>SLIP ${k}</b>${cf?`<i class="${cfK(cf)}">${cf}%</i>`:''}${lost?'<em class="sl">LOST</em>':fin?'<em class="sw">WON</em>':''}<span>${odds.toFixed(2)} ODDS</span></div>${rows}`;}).join('');
  const allDone=ks.length&&done===ks.length;
  return `<div class="vt2"><div class="vh"><span class="vc"><svg viewBox="0 0 30 26"><path fill="#111" d="M1 6l7 7 7-12 7 12 7-7-3 18H4z"/></svg>VISION PREMIUM</span><b>${dt.getDate()} ${MONTHS[dt.getMonth()].slice(0,3).toUpperCase()}</b></div>
   <div class="vb"><div class="vsub"><span>${sub}</span>${(()=>{/* 4.24 #446 (Philip 15 Dec 20:40 "remove the ODDS ... make it like waiting, like the banker style ... if you win, change it to the WON we did"): the ticket's status in the top line, banker style */const vs=!allDone?'WAITING':won===ks.length?'WON':won===0?'\u2716 LOST':won+'/'+ks.length+' WON';return `<span class="pill ${!allDone?'wait':won===0?'lost':'won'} vst">${vs}</span>`;})()}</div>${slips}
