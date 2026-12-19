@@ -232,6 +232,13 @@ html body .tabs button.on.lv:before{background:#FF453A!important}
 .cdb .t{font:800 26px var(--h),Inter,sans-serif;color:#fff;letter-spacing:.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* 8.4.0 #555 #556 (Philip 19 Dec 13:48-13:53): everything is already there when the page opens or scrolls: no slide-in, no fade-in */
 .rv,.rv.in{opacity:1!important;animation:none!important;transform:none!important}
+/* 8.4.1 #562 (Philip 19 Dec 16:31 "Just make it like the Vision Premium members app ... Don't be shrinking"): each pick row like the
+   members app: the pick on its own line across the whole card (over the odds), the chance, Why this pick, the odds and the mark on the line under it */
+.g5 .r5{display:grid!important;grid-template-columns:22px minmax(0,1fr) auto 22px;column-gap:12px;row-gap:4px;align-items:center}
+.g5 .r5 .n{grid-column:1;grid-row:1/3}.g5 .r5 .t{display:contents}
+.g5 .r5 .t b.gcp{grid-column:2/5;grid-row:1;font-size:17px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g5 .r5 .t small{grid-column:2;grid-row:2;margin-top:0}.g5 .r5 .o{grid-column:3;grid-row:2}.g5 .r5 .k{grid-column:4;grid-row:2}
+.g5 .r5 .mvr{grid-column:2/5;grid-row:3}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -318,7 +325,7 @@ html body .tabs button.on.lv:before{background:#FF453A!important}
   <a class="lg" href="#"><img src="icons/icon-192.png" alt="Match Vision"></a>
   <nav><a href="vip/#terms">Terms</a><a href="vip/#terms">Refunds</a><a href="vip/#terms">Responsible Play</a><a href="vip/#terms">Privacy</a><a href="vip/#faq">FAQ</a></nav>
   <div class="age"><b>18+</b><span>18+ only. Predictions are based on data and analysis. No outcome is guaranteed.</span></div>
-  <div class="cp2">© 2026 Match Vision · Home 8.4.0</div>
+  <div class="cp2">© 2026 Match Vision · Home 8.4.1</div>
   <a class="top" href="#">Back to top ↑</a>
 </footer>
 </div>
@@ -329,7 +336,7 @@ const APP='https://kwabenaphill.github.io/matchvision-app/';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KIND={g:'Goals',g1:'First half',win:'Result',dc:'Win or draw',draw:'Result',btts:'BTTS',ts:'Team goals',stat:'Corners and cards'};
-let feed=null,rDay=0,prevScore={},allLive=false;const LIVE_SHOW=6;
+let feed=null,rDay=0,prevScore={},allLive=false;const LIVE_SHOW=9999;   /* 8.4.1 #562 (Philip 19 Dec 16:31 "don't hide anything"): every live game shows, no Show all button */
 /* 8.2.0 #519 (Philip 18 Dec 03:32-03:38 "the live score ... wasn't showing ... connect my API ... exactly like the members app"):
    the live scores come from the members worker (his API-Football key + ESPN, the same 5-30 s answer as both apps), every 30 s,
    laptop on or off, matched to our games by the team names the way the apps do it. Only games that have started are shown. */
@@ -420,12 +427,13 @@ function card(d,m){const L=liveOf(d,m);const st=L&&L.st;const live=st==='LIVE',h
   const lab=live?`● LIVE ${L.min?L.min+"'":''}`:ht?'● HALF TIME':fin?'FULL TIME':'KICK-OFF';
   const ok=fin&&m.score&&sc===String(m.score).replace(/\s/g,'');
   const rows=(m.picks||[]).slice(0,3).map((p,i)=>{const s=(fin||lv)?pickState(d,m,p,i,L):null;const cv=p.chance?Math.round(p.chance*100):0;const k=cv>=80?'g':cv>=70?'':'y';
-    return `<div class="r5 ${s==='l'?'lost':''}" data-card="${esc(key)}"><span class="n">${i+1}</span><div class="t"><b class="gcp">${esc(p.text)}</b><small>${cv?`<span class="c ${k}">${cv}%</span>`:''}${p.why?`<span class="whyl" data-why="${esc(key)}-${i}">Why this pick<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`:''}</small>${p.why&&openWhy[key+'-'+i]?`<div class="mvr" data-why="${esc(key)}-${i}"><div class="tt">WHY THIS PICK</div><p>${esc(p.why)}</p></div>`:''}</div>${p.odds?`<span class="o">${Number(p.odds).toFixed(2)}</span>`:''}<span class="k ${s==='w'||s==='v'?'w':s==='l'?'l':s==='up'?'up':s==='dn'?'dn':''}">${s==='up'?'↑':s==='dn'?'↓':s?'':'<i></i>'}</span></div>`;}).join('');
+    return `<div class="r5 ${s==='l'?'lost':''}" data-card="${esc(key)}"><span class="n">${i+1}</span><div class="t"><b class="gcp">${esc(shortPk(p.text,m))}</b><small>${cv?`<span class="c ${k}">${cv}%</span>`:''}${p.why?`<span class="whyl" data-why="${esc(key)}-${i}">Why this pick<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`:''}</small>${p.why&&openWhy[key+'-'+i]?`<div class="mvr" data-why="${esc(key)}-${i}"><div class="tt">WHY THIS PICK</div><p>${esc(p.why)}</p></div>`:''}</div>${p.odds?`<span class="o">${Number(p.odds).toFixed(2)}</span>`:''}<span class="k ${s==='w'||s==='v'?'w':s==='l'?'l':s==='up'?'up':s==='dn'?'dn':''}">${s==='up'?'↑':s==='dn'?'↓':s?'':'<i></i>'}</span></div>`;}).join('');
   return `<div class="g5 rv${ok?' csw':''}"><div class="h">${m.lc?`<span class="lg">${crest(m.lc)}</span>`:''}<div><b>${esc(m.league||'')}</b><small>Match ${m.n} · ${esc(localTime(m.date||d.date,m.kickoff))}</small></div></div><span class="s5 ${lv?'lv':fin?'ft':''}">${lab}</span>
    <div class="w5"><button class="c5" data-card="${esc(key)}" aria-label="The match card"><i>${crest(m.hc)}</i><b>${esc(shortTeam(m.home))}</b></button><span class="m5 ${lv?'lv':''}"><b class="${changed?'fl':''}">${sc||esc(localTime(m.date||d.date,m.kickoff))}</b>${m.score?`<em>Predicted ${esc(m.score)}${ok?'<i>✓</i>':''}</em>`:''}</span><button class="c5" data-card="${esc(key)}" aria-label="The match card"><i>${crest(m.ac)}</i><b>${esc(shortTeam(m.away))}</b></button></div>
    ${rows}</div>`;}
 /* 8.4.0 #552: the apps' short team names (feed short_names, only names over 14 letters, like shortTeam in both apps) */
 function shortTeam(n){const t=(feed&&feed.short_names)||{};if(String(n||'').length<=14)return n;return t[n]||n;}
+const shortPk=(t,m)=>{t=String(t||'');if(m){for(const k of ['home','away'])if(m[k]&&shortTeam(m[k])!==m[k])t=t.split(m[k]).join(shortTeam(m[k]));}return t;};   /* 8.4.1 #562: the members app's pick words (Man City to win & Over 1.5 goals) */
 const openWhy={};
 function cardSheet(d,m){const el=document.createElement('div');el.className='mcs';
   el.innerHTML=`<div class="m8w">${mvCard(m,d,(d.matches||[]).length,true)}<button class="cl">Close</button></div>`;
@@ -531,7 +539,8 @@ wonSlips();
   window.addEventListener('resize',room);setTimeout(room,600);})();   /* 8.3.1 #542 the name runs up to the pill, then ... */
 document.addEventListener('click',e=>{if(e.target.closest('#moreLive')){allLive=!allLive;render();}});
 document.addEventListener('click',e=>{const w=e.target.closest('.whyl,.mvr');if(!w)return;e.stopPropagation();e.preventDefault();const k=w.dataset.why;openWhy[k]=!openWhy[k];if(feed)render();},true);   /* 8.4.0 #552 tap = the reason opens under the pick, tap again = closes */
-(function(){function fit(){const cv=document.createElement('canvas').getContext('2d');document.querySelectorAll('.g5 .gcp').forEach(t=>{const cw=t.clientWidth;if(!cw)return;t.style.fontSize='';const cs=getComputedStyle(t);const w=()=>{cv.font=`${cs.fontWeight} ${t.style.fontSize||cs.fontSize} ${cs.fontFamily}`;return cv.measureText(t.textContent).width;};let f=17;while(w()>cw-2&&f>11){f-=.5;t.style.fontSize=f+'px';}});}
+(function(){function fit(){return;   /* 8.4.1 #562: no shrinking (his word), the members app layout instead */
+  const cv=document.createElement('canvas').getContext('2d');document.querySelectorAll('.g5 .gcp').forEach(t=>{const cw=t.clientWidth;if(!cw)return;t.style.fontSize='';const cs=getComputedStyle(t);const w=()=>{cv.font=`${cs.fontWeight} ${t.style.fontSize||cs.fontSize} ${cs.fontFamily}`;return cv.measureText(t.textContent).width;};let f=17;while(w()>cw-2&&f>11){f-=.5;t.style.fontSize=f+'px';}});}
   ['liveBox','resBox'].forEach(id=>{const el=$(id);if(el&&'MutationObserver' in window)new MutationObserver(()=>requestAnimationFrame(fit)).observe(el,{childList:true,subtree:true});});window.addEventListener('resize',fit);document.addEventListener('click',()=>setTimeout(fit,30));})();   /* 8.4.0 #552: a long pick gets smaller instead of being cut, like the apps */
 $('rChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rDay=+b.dataset.r;document.querySelectorAll('#rChips button').forEach(x=>x.classList.toggle('on',x===b));renderResults();renderWon();});
 
