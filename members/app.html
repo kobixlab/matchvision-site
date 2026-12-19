@@ -1359,7 +1359,7 @@ html body .mg5 .cpill.cf-g,html body .cpill.cf-g{color:#22C55E!important;border-
 html body .mg5 .cpill.cf-l,html body .cpill.cf-l{color:#DFFB51!important;border-color:rgba(223,251,81,.55)!important;background:rgba(223,251,81,.12)!important}
 html body .mg5 .cpill.cf-y,html body .cpill.cf-y{color:#FACC15!important;border-color:rgba(250,204,21,.5)!important;background:rgba(250,204,21,.12)!important}
 html body .mg5 .cpill.cf-r,html body .cpill.cf-r{color:#F97316!important;border-color:rgba(249,115,22,.55)!important;background:rgba(249,115,22,.12)!important}</style>
-<script>window.MV_VER="4.40";</script>
+<script>window.MV_VER="4.41";</script>
 <script>/* 4.37 #556: every picture keeps its space while it loads (its shape is remembered on the phone the first time it shows) */
 (function(){var R={};try{R=JSON.parse(localStorage.getItem('mvPicR')||'{}')||{};}catch(e){}var key=function(s){return String(s||'').split('?')[0].slice(-160);};
 function put(im){try{var r=R[key(im.getAttribute('src'))];if(r&&!im.style.aspectRatio)im.style.aspectRatio=r;}catch(e){}}var sv=0;
@@ -1552,7 +1552,7 @@ new MutationObserver(go).observe(document.documentElement,{childList:true,subtre
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.40';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.40' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.41';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.41' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -2057,6 +2057,10 @@ function premBlock(td,done){return `<div class="sechd" style="margin:0 0 8px"><s
 const shortPk=(t,m)=>{t=String(t||'');if(m){for(const k of ['home','away'])if(m[k]&&shortTeam(m[k])!==m[k])t=t.split(m[k]).join(shortTeam(m[k]));}return t;};
 // 3.72 (Philip 2 Dec): OUR CONFIDENCE on every pick, the same % as the video card and the posts (feed: pick p / chance)
 const cPct=p=>{p=Number(p);if(!(p>0))return null;const v=Math.round(p<=1?p*100:p);return v>0&&v<=100?v:null;};
+/* 4.41 #566 (Philip 19 Dec 19:49 "the correct score win ... at the top ... then first and second pick win ... the one that didn't win nothing ... highest to top"):
+   finished games: correct score win first, then the most picks won, fewer lost, pick 1 won, pick 2 won, then kick-off */
+window.mvRank=(m,d)=>{try{const L=liveOf(m,d);const st=(m.picks||[]).slice(0,3).map((p,i)=>pickState(p,i,m,d,L));const ok=x=>x==='w'||x==='v';const cs=!!(m.score&&L&&L.gh!=null&&String(m.score).replace(/\s/g,'')===`${L.gh}-${L.ga}`);return [cs?0:1,-st.filter(ok).length,st.filter(x=>x==='l').length,ok(st[0])?0:1,ok(st[1])?0:1];}catch(e){return [1,0,0,1,1];}};
+window.mvRankCmp=(a,b,d)=>{const x=mvRank(a,d),y=mvRank(b,d);for(let i=0;i<x.length;i++)if(x[i]!==y[i])return x[i]-y[i];return 0;};
 window.cfK=v=>{v=+v;return v>=80?'cf-g':v>=70?'cf-l':v>=60?'cf-y':'cf-r';};   /* 4.40 #565: his #396 colour class for any confidence % */
 const cPill=p=>{const v=cPct(p);return (v&&SET.showChance!==false)?`<span class="cpill ${v>=80?'cf-g':v>=70?'cf-l':v>=60?'cf-y':'cf-r'}">${v}%</span>`:'';};   /* 4.39 #564: his #396 colour from the first frame */
 const cfOf=(d,m,text)=>{const p=(((m||{}).picks)||[]).find(x=>x&&x.text===text);return p?p.chance:null;};
@@ -3388,7 +3392,7 @@ renderHome=function(){const el=$('p-home');if(!feed){el.innerHTML=M8L;return;}co
 /* Games: every game card, live first */
 renderVideo=function(){const el=$('p-video');if(!feed){el.innerHTML=M8L;return;}const d=pickDay();if(!d){el.innerHTML=M8L;return;}
   const n=d.matches.length,ord={live:0,up:1,fin:2};const fr=m=>{if(stOf(m,d)!=='fin')return 0;try{const L=liveOf(m,d);if(m.score&&L&&L.gh!=null&&m.score===`${L.gh}-${L.ga}`)return 0;const st=(m.picks||[]).slice(0,3).map((p,i)=>pickState(p,i,m,d,L));const w=st.filter(x=>x==='w'||x==='v').length,l=st.filter(x=>x==='l').length;return !l&&w?1:w?2:3;}catch(e){return 2;}};   /* 4.22 #437 (Philip 15 Dec): finished = correct score win, all won, the rest, losses last */
-  const ms=d.matches.slice().sort((a,b)=>ord[stOf(a,d)]-ord[stOf(b,d)]||fr(a)-fr(b)||String(a.kickoff).localeCompare(String(b.kickoff)));
+  const ms=d.matches.slice().sort((a,b)=>ord[stOf(a,d)]-ord[stOf(b,d)]||(stOf(a,d)==='fin'&&stOf(b,d)==='fin'?mvRankCmp(a,b,d):0)||fr(a)-fr(b)||String(a.kickoff).localeCompare(String(b.kickoff)));   /* 4.41 #566 */
   const c=k=>ms.filter(m=>stOf(m,d)===k).length;const list=gmF==='all'?ms:ms.filter(m=>stOf(m,d)===gmF);
   let h=`<div class="m8chips">${[['all','All',n],['live','● Live',c('live')],['up','Upcoming',c('up')],['fin','Finished',c('fin')]].map(([k,l,x])=>`<button data-gf="${k}" class="${gmF===k?'on':''}${k==='live'?' lv':''}">${l}<i>${x}</i></button>`).join('')}</div>`;
   let last='';h+=list.map(m=>{const s=stOf(m,d);const g=s==='live'?'● LIVE NOW':s==='fin'?'FINISHED':'UPCOMING';const t=g!==last?`<div class="m8gh ${s==='live'?'r':''}">${g}</div>`:'';last=g;return t+matchCard(m,d);}).join('')||'<div class="card"><p class="empty">No games here.</p></div>';

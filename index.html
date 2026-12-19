@@ -336,7 +336,7 @@ html body .tabs button.on.lv:before{background:#FF453A!important}
   <a class="lg" href="#"><img src="icons/icon-192.png" alt="Match Vision"></a>
   <nav><a href="vip/#terms">Terms</a><a href="vip/#terms">Refunds</a><a href="vip/#terms">Responsible Play</a><a href="vip/#terms">Privacy</a><a href="vip/#faq">FAQ</a></nav>
   <div class="age"><b>18+</b><span>18+ only. Predictions are based on data and analysis. No outcome is guaranteed.</span></div>
-  <div class="cp2">© 2026 Match Vision · Home 8.4.5</div>
+  <div class="cp2">© 2026 Match Vision · Home 8.4.6</div>
   <a class="top" href="#">Back to top ↑</a>
 </footer>
 </div>
@@ -510,7 +510,9 @@ function renderBonus(d){const b=d.bonus;const n=b?(b.n||(b.picks||[]).length):0;
 function renderResults(){if(!feed)return;const d=(feed.days||[])[rDay];const box=$('resBox');if(!d){box.innerHTML='<div class="empty"><b>No results yet</b></div>';return;}
   const ms=(d.matches||[]).filter(m=>{const L=liveOf(d,m);return L&&L.st==='FT';});
   const fr=m=>{const L=liveOf(d,m);if(m.score&&L&&L.gh!=null&&String(m.score).replace(/\s/g,'')===`${L.gh}-${L.ga}`)return 0;const st=(m.picks||[]).slice(0,3).map((p,i)=>pickState(d,m,p,i,L));const w=st.filter(x=>x==='w'||x==='v').length,l=st.filter(x=>x==='l').length;return !l&&w?1:w?2:3;};   /* 8.4.0 #557: the members app order: correct score win, all won, some won, all lost, then kick-off */
-  setHTML(box,ms.length?ms.slice().sort((a,b)=>fr(a)-fr(b)||String(a.kickoff).localeCompare(String(b.kickoff))||a.n-b.n).map(m=>card(d,m)).join(''):`<div class="empty rv"><b>No finished games yet</b><p>Results show here as soon as each game ends.</p></div>`);reveal();}
+  const rk=m=>{const L=liveOf(d,m);const st=(m.picks||[]).slice(0,3).map((p,i)=>pickState(d,m,p,i,L));const ok=x=>x==='w'||x==='v';return [fr(m)===0?0:1,-st.filter(ok).length,st.filter(x=>x==='l').length,ok(st[0])?0:1,ok(st[1])?0:1];};
+  const rc=(a,b)=>{const x=rk(a),y=rk(b);for(let i=0;i<x.length;i++)if(x[i]!==y[i])return x[i]-y[i];return 0;};   /* 8.4.6 #566 (Philip 19 Dec 19:49): correct score win first, then the most picks won (pick 1, pick 2), nothing won last, like both apps */
+  setHTML(box,ms.length?ms.slice().sort((a,b)=>rc(a,b)||fr(a)-fr(b)||String(a.kickoff).localeCompare(String(b.kickoff))||a.n-b.n).map(m=>card(d,m)).join(''):`<div class="empty rv"><b>No finished games yet</b><p>Results show here as soon as each game ends.</p></div>`);reveal();}
 
 /* 8.4.0 #548 (Philip 19 Dec 01:38-01:45, his pick 1): before today's video is out, the real thumbnail with a countdown to
    the YouTube public time; the small line in each visitor's own time (any country); after that time with no link = DROPPING NOW */
