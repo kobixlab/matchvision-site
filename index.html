@@ -105,6 +105,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .pk.lost .gm b,.pk.lost .od{color:#9a9aa2}
 
 /* empty state */
+.sk5{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:12px}.sk5 i{display:block;height:14px;border-radius:7px;background:#232327;margin:8px 0}.sk5 i:nth-child(2){width:70%}.sk5 i:nth-child(3){width:45%}
 .empty{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 18px;text-align:center}
 .empty b{display:block;font-family:var(--h);font-weight:800;font-size:17px;margin-bottom:6px}.empty p{font-size:13.5px;color:#BDBDC4;line-height:1.45}
 .empty a{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#ff1f1f;border-radius:12px;padding:11px 16px;font-family:var(--h);font-weight:800;font-size:14px}
@@ -274,6 +275,8 @@ html body .tabs button.on.lv:before{background:#FF453A!important}
 .sl5 .s5r .wy{grid-column:2;grid-row:2}.sl5 .s5r .o{grid-column:3;grid-row:2;font:800 17px Inter,sans-serif;color:#E9C46E}
 .sl5 .s5r .k{grid-column:4;grid-row:2;width:22px;height:22px;display:grid;place-items:center}.sl5 .s5r .k svg{width:22px;height:22px}
 .sl5 .s5r .mvr{grid-column:2/5}
+/* 8.6.0 #575 (Philip 19 Dec 21:16): once decided, his tick / cross takes the % place (same size), nothing after the odds */
+.sl5 .s5r .k5{display:inline-grid;place-items:center;width:41px;height:22px}.sl5 .s5r .k5 svg{width:22px;height:22px}
 .sl5 .cl{margin:12px 0 2px;padding:11px;border-radius:14px;background:#1b1b1e;border:1px solid #2c2c31;text-align:center;font:900 13px Inter,sans-serif;letter-spacing:1.4px;color:#E9C46E}
 .sl5 .cl.w{color:#22C55E;background:#0f2416;border-color:#16A34A}.sl5 .cl.a{color:#8E8E93}
 </style></head>
@@ -313,9 +316,9 @@ html body .tabs button.on.lv:before{background:#FF453A!important}
 <main>
   <section class="sec" id="s-live">
     <div class="sh rv">Live now</div>
-    <div id="liveBox"></div>
-    <div class="sh rv" style="margin-top:22px">Telegram bonus</div>
-    <div class="bk rv" id="bonus">
+    <div id="liveBox"><div class="sk5"><i></i><i></i><i></i></div><div class="sk5"><i></i><i></i><i></i></div></div>
+    <div class="sh rv" id="bHead" style="margin-top:22px;display:none">Telegram bonus</div>
+    <div class="bk rv" id="bonus" style="display:none">
       <h3>TELEGRAM BONUS <span id="bTot"></span></h3>
       <div class="np" id="bN">PICKS</div>
       <div id="bRows"></div>
@@ -358,7 +361,7 @@ html body .tabs button.on.lv:before{background:#FF453A!important}
   <a class="lg" href="#"><img src="icons/icon-192.png" alt="Match Vision"></a>
   <nav><a href="vip/#terms">Terms</a><a href="vip/#terms">Refunds</a><a href="vip/#terms">Responsible Play</a><a href="vip/#terms">Privacy</a><a href="vip/#faq">FAQ</a></nav>
   <div class="age"><b>18+</b><span>18+ only. Predictions are based on data and analysis. No outcome is guaranteed.</span></div>
-  <div class="cp2">© 2026 Match Vision · Home 8.5.0</div>
+  <div class="cp2">© 2026 Match Vision · Home 8.6.0</div>
   <a class="top" href="#">Back to top ↑</a>
 </footer>
 </div>
@@ -544,8 +547,8 @@ function renderLive(d){const ms=(d.matches||[]).filter(m=>{const L=m.live;return
   if(ms.length){setHTML($('liveBox'),`<div class="kick rv"><span><svg width="22" height="22"><use href="#i-ball"/></svg>${ms.length} match${ms.length>1?'es':''} live now</span></div>`+(allLive?ms:ms.slice(0,LIVE_SHOW)).map(m=>card(d,m)).join('')+(ms.length>LIVE_SHOW?`<button class="more" id="moreLive">${allLive?'Show fewer':`Show all <b>${ms.length}</b> live games`}</button>`:''));}
   else{const up=(d.matches||[]).filter(m=>!m.live||m.live.st==='NS').map(m=>m.kickoff).filter(Boolean).sort()[0];
     setHTML($('liveBox'),`<div class="empty rv"><b>No game is live right now</b><p>${up?`Next kick-off at <b style="display:inline;font-size:inherit">${esc(localTime(d.date,up))}</b> (your time). `:''}Today's predictions are in our video.</p><a href="${esc(d.video_link||'https://www.youtube.com/@MatchVision707')}" target="_blank" rel="noopener"><svg style="color:#fff;--ytp:#FF0000"><use href="#i-yt"/></svg>Watch today's predictions</a></div>`);}}
-function renderBonus(d){const b=d.bonus;const n=b?(b.n||(b.picks||[]).length):0;if(!n){$('bonus').style.display='none';return;}
-  $('bonus').style.display='';$('bTot').textContent=b.total?Number(b.total).toFixed(2):'';$('bN').textContent=n+' PICKS';
+function renderBonus(d){const b=d.bonus;const n=b?(b.n||(b.picks||[]).length):0;if(!n){$('bonus').style.display='none';$('bHead').style.display='none';return;}
+  $('bonus').style.display='';$('bHead').style.display='';$('bTot').textContent=b.total?Number(b.total).toFixed(2):'';$('bN').textContent=n+' PICKS';
   $('bRows').innerHTML=Array.from({length:n},()=>'<div class="row"><i></i><i></i><s></s><u></u></div>').join('');}
 /* 8.5.0 #572 #573 (Philip 19 Dec, his picks): the day's finished slips first (Telegram Bonus, Single of the Day, Banker),
    then the predictions; every slip ends with its closing line: x OF y WON, green with a tick when every pick won, ash when not */
@@ -565,8 +568,8 @@ function slipCard(d,kind,s){const ms=d.matches||[];const IC={tg:'<svg viewBox="0
     let st=g.void?'v':g.won===true?'w':g.won===false?'l':(mp?pickState(d,m,mp,pi,L):null);if(st==='w'||st==='v')w++;else if(st==='l')l++;
     const cv=g.p!=null?g.p:(mp&&mp.chance?Math.round(mp.chance*100):0);const k=cv>=80?'g':cv>=70?'':cv>=60?'y':'r';const key=`${d.date}-${kind}${i}`;const why=mp&&mp.why;
     const ic=st==='w'||st==='v'?'<svg><use href="#i-ok"/></svg>':st==='l'?'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#8E8E93" stroke-width="3.4" stroke-linecap="round"/></svg>':'';
-    return `<div class="s5r"><div class="s5t"><span class="tm">${esc(shortTeam(m.home||''))}</span><b>${L&&L.gh!=null?`${L.gh}-${L.ga}`:'vs'}</b><span class="tm">${esc(shortTeam(m.away||''))}</span><span class="sp"></span>${L&&L.st==='FT'?'<span class="ft">FT</span>':''}${cv?`<span class="c ${k}">${cv}%</span>`:''}</div>
-     <div class="s5m"><span class="cr2">${crest(m.hc)}${crest(m.ac)}</span><span class="s5p">${esc(shortPk(g.text||'',m))}</span><span class="wy">${why?`<span class="whyl" data-why="${esc(key)}">Why this pick<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`:''}</span>${g.odds?`<span class="o">${Number(g.odds).toFixed(2)}</span>`:'<span></span>'}<span class="k">${ic}</span>${why&&openWhy[key]?`<div class="mvr" data-why="${esc(key)}"><div class="tt">WHY THIS PICK</div><p>${esc(why)}</p></div>`:''}</div></div>`;}).join('');
+    return `<div class="s5r"><div class="s5t"><span class="tm">${esc(shortTeam(m.home||''))}</span><b>${L&&L.gh!=null?`${L.gh}-${L.ga}`:'vs'}</b><span class="tm">${esc(shortTeam(m.away||''))}</span><span class="sp"></span>${L&&L.st==='FT'?'<span class="ft">FT</span>':''}${ic?`<span class="k5">${ic}</span>`:cv?`<span class="c ${k}">${cv}%</span>`:''}</div>
+     <div class="s5m"><span class="cr2">${crest(m.hc)}${crest(m.ac)}</span><span class="s5p">${esc(shortPk(g.text||'',m))}</span><span class="wy">${why?`<span class="whyl" data-why="${esc(key)}">Why this pick<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`:''}</span>${g.odds?`<span class="o">${Number(g.odds).toFixed(2)}</span>`:'<span></span>'}<span class="k"></span>${why&&openWhy[key]?`<div class="mvr" data-why="${esc(key)}"><div class="tt">WHY THIS PICK</div><p>${esc(why)}</p></div>`:''}</div></div>`;}).join('');
   const n=(s.picks||[]).length,all=n>0&&w===n,lost=l>0;const dt=new Date(d.date+'T12:00:00Z');
   const odds=kind==='tg'?'':Number(kind==='sg'?((s.picks||[])[0]||{}).odds:s.total||0).toFixed(2)+' ODDS';
   const title={tg:'TELEGRAM BONUS',sg:'SINGLE OF THE DAY',bk:'BANKER'}[kind];
@@ -591,7 +594,7 @@ function render(){const days=feed.days||[];const today=new Date();const iso=toda
   const d=days.find(x=>x.date===iso)||days[0];if(!d)return;
   const dt=new Date(d.date+'T12:00:00Z');$('dateLong').textContent=dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
     if(d.video_link){$('watchBtn').href=d.video_link;$('thumbA').href=d.video_link;}
-  {const id=(String(d.video_link||'').match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/)||[])[1];const im=$('thumbImg');const ct=feed.cards||{};const tb=!id&&ct.thumb===d.date?APP+'site/thumb.jpg?v='+encodeURIComponent(d.date+'|'+(ct.thumb_v||'')):'';const want=tb||(d.thumb?APP+d.thumb:(id?`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`:''));countdown(id?null:d);if(want)im.style.visibility='';
+  {const id=(String(d.video_link||'').match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/)||[])[1];const im=$('thumbImg');const ct=feed.cards||{};const tb=ct.thumb===d.date?APP+'site/thumb.jpg?v='+encodeURIComponent(d.date+'|'+(ct.thumb_v||'')):'';const want=tb||(d.thumb?APP+d.thumb:(id?`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`:''));countdown(id?null:d);if(want)im.style.visibility='';
    if(want&&im.dataset.src!==want){im.dataset.src=want;im.onerror=()=>{im.onerror=null;if(id)im.src=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;};im.src=want;}}
   mergeLive(d);
   renderLive(d);renderBonus(d);renderResults();
@@ -618,7 +621,9 @@ function renderWon(){try{const j=WONJ||{};const lim=wonDay();
   const nice=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
   const v=(j.days||[]).filter(x=>x.of&&x.date===lim&&x.img&&(x.mode==='singles'?x.fwd===true:x.won===x.of)).map(x=>({k:'Vision Premium won',d:x.date,img:x.sm||x.img,t:x.mode==='singles'?`${nice(x.date)} · VIP ${x.won} of ${x.of} won · ${x.units>0?'+':''}${Number(x.units||0).toFixed(2)} U`:`${nice(x.date)} · ${x.of} of ${x.of} won${x.odds?' · total odds '+Number(x.odds).toFixed(2):''}`}));
   const t=[].filter(x=>x).map(x=>({k:'Top 10 won',d:x.date,img:x.img,t:`${nice(x.date)} · ${x.of} of ${x.of} won`}));
-  const all=v.concat(t).sort((a,b)=>a.d<b.d?1:-1).slice(0,4);
+  /* 8.6.0 #567 (his pick 19 Dec): a Rollover day that won every pick, its own result card unchanged */
+  const ro=(j.ro||[]).filter(x=>x.of&&x.won===x.of&&x.date===lim&&x.img).map(x=>({k:'Rollover won',d:x.date,img:x.img,t:`${nice(x.date)} · Rollover${x.day?' day '+x.day:''} · ${x.won} of ${x.of} won`}));
+  const all=v.concat(t,ro).sort((a,b)=>a.d<b.d?1:-1).slice(0,4);
   $('wonBox').innerHTML=all.map(x=>`<div class="sh rv"><svg width="14" height="14" style="color:var(--gold)"><use href="#i-cr"/></svg><span style="color:var(--gold)">${esc(x.k)}</span></div><div class="wonc rv"><img src="${APP+esc(x.img)}" alt="${esc(x.k)}" loading="lazy"><p>${esc(x.t)}</p></div>`).join('');reveal();}catch(e){}}
 wonSlips();
 (function(){function room(){document.querySelectorAll('.g5').forEach(c=>{const h=c.querySelector('.h'),p=c.querySelector('.s5');if(!h||!p||!p.offsetWidth)return;
@@ -634,10 +639,14 @@ $('rChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 
 /* the bot's small site file first (fast), the full app feed if it is not there */
 async function getJSON(u){const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json();}
-function cards(){const t=Date.now()-Date.now()%600000;{const ri=$('roImg');const day0=(feed&&feed.days&&feed.days[0]||{}).date;const ok=!!(feed&&feed.cards&&day0&&feed.cards.rollover===day0);   /* 8.4.0 #549: only today's Rollover picture, never yesterday's (till then the covered card) */
-  if(ri&&ok&&!ri.dataset.on){ri.dataset.on=1;ri.onload=()=>{ri.style.display='block';ri.style.width='100%';$('roHtml').style.display='none';$('roBox').style.background='none';$('roBox').style.border='0';};ri.onerror=()=>{ri.remove();};ri.src=APP+'site/rollover.jpg?v='+t;}}[['vipImg','vip']].forEach(([id,k])=>{const im=$(id);if(!im||im.dataset.on)return;im.dataset.on=1;
+function cards(){const t=Date.now()-Date.now()%600000;const day0=(feed&&feed.days&&feed.days[0]||{}).date;{const ri=$('roImg');const ok=!!(feed&&feed.cards&&day0&&feed.cards.rollover===day0);   /* 8.4.0 #549: only today's Rollover picture, never yesterday's (till then the covered card) */
+  if(ri&&ok&&!ri.dataset.on){ri.dataset.on=1;ri.onload=()=>{ri.style.display='block';ri.style.width='100%';$('roHtml').style.display='none';$('roBox').style.background='none';$('roBox').style.border='0';};ri.onerror=()=>{ri.remove();};ri.src=APP+'site/rollover.jpg?v='+t;}}[['vipImg','vip']].forEach(([id,k])=>{const im=$(id);if(!im||im.dataset.on)return;if(!(feed&&feed.cards&&day0&&feed.cards[k]===day0))return;im.dataset.on=1;   /* 8.6.0 #560: only today's VIP picture, never yesterday's */
   im.onerror=()=>{im.onerror=null;im.src='media/'+k+'-today.jpg';};im.src=APP+'site/'+k+'.jpg?v='+t;});}
-async function load(){try{try{feed=await getJSON(APP+'site/today.json');}catch(e){feed=await getJSON(APP+'feed.json');}cards();render();liveTick(!LGAT);}
+/* 8.6.0 #570 (Philip 19 Dec 20:47 "when you refresh ... it glitches"): the last data is kept on the phone and drawn in the first
+   frame, then the new data comes in quietly; nothing empty while loading */
+let FIRST=true;
+async function load(){if(FIRST&&!feed){FIRST=false;try{const c=JSON.parse(localStorage.getItem('mvsite1')||'null');if(c&&c.days){feed=c;cards();render();}}catch(e){}}
+  try{try{feed=await getJSON(APP+'site/today.json');}catch(e){feed=await getJSON(APP+'feed.json');}try{if(feed&&feed.days&&JSON.stringify(feed).length<1500000)localStorage.setItem('mvsite1',JSON.stringify(feed));}catch(e){}cards();render();liveTick(!LGAT);}
   catch(e){if(!feed){$('liveBox').innerHTML='<div class="empty"><b>Could not load the games</b><p>Check your internet and pull down to refresh.</p></div>';}}}
 reveal();load();
 setInterval(()=>{if(!document.hidden)load();},60000);setInterval(()=>{if(!document.hidden)liveTick(false);},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
