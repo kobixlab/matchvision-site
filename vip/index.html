@@ -723,7 +723,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
     <div class="pc">
       <p class="p1">👑 <b>JOIN VISION PREMIUM TODAY</b></p>
       <p class="p2">✔ Bet Like You Did The Homework.</p>
-      <ul class="p3"><li>✅ Highly Researched Games</li><li>✅ Up To 5 VIP Singles Every Day</li><li>✅ Daily Rollover And Weekly Acca</li></ul>
+      <ul class="p3"><li>✅ Highly Researched Games</li><li>✅ Up To 5 VIP Singles Every Day</li><li>✅ Rollover Wednesday To Sunday</li><li>✅ Weekly Acca</li></ul>
       <p class="p4">$19 A Month</p>
       <a class="btn lime shine" href="#join">👉 Tap To Join</a>
     </div>
@@ -824,7 +824,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
       <details><summary>Can I Get A Refund?</summary><div class="body"><p>Yes, if you ask within 24 hours of paying and you have not joined the room yet. See the Refund Policy below.</p></div></details>
       <details class="more"><summary>How Long Does It Last?</summary><div class="body"><p>Your membership renews every month on the day you joined, until you cancel.</p></div></details>
       <details class="more"><summary>Is It A One-Time Payment?</summary><div class="body"><p>No. Vision Premium is $19 a month and renews by itself through Whop, so you never lose your place. Cancel any time in your Whop account and you keep the room until the end of the month you paid for. MoMo payments do not renew by themselves: we remind you before they end.</p></div></details>
-      <details class="more"><summary>What Do I Get Every Day?</summary><div class="body"><p>All Match Vision picks first, a reason for every pick, up to 5 VIP singles every day, the daily rollover and the weekly acca, posted in a private room only members can see (or by email, if you choose).</p></div></details>
+      <details class="more"><summary>What Do I Get Every Day?</summary><div class="body"><p>All Match Vision picks first, a reason for every pick, up to 5 VIP singles every day, the Rollover (Wednesday To Sunday) and the weekly acca, posted in a private room only members can see (or by email, if you choose).</p></div></details>
       <details class="more" data-recq><summary>Do You Show Losing Days?</summary><div class="body"><p>Yes. Every VIP day is in our record above, wins and losses. Tap any day to see its card.</p></div></details>
       <details class="more"><summary>Can I Join From Any Country?</summary><div class="body"><p>Yes. It is $19 a month for everyone and your card works from any country. Your bank changes it to your own money.</p></div></details>
       <details class="more"><summary>Is My Payment Safe?</summary><div class="body"><p>Yes. Every payment is recorded with its reference, and we never see or keep your card details.</p></div></details>
@@ -1067,7 +1067,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '8.7.0';   // 7.7.0 (S1.2, Philip 20 Dec): Other Ways To Pay (Binance) slides down under his pay buttons; Ghana MoMo button (switches from the bot).     // 7.6.0 (#462 #463, 16 Dec 03:00 night build): the VIP app section right under payment, pay badges, his small rows.   // 7.5.4 (#257, Philip 12 Dec 13:43 "this is an international thing"): pick times in each visitor's own time
+const PAGE_VERSION = '8.7.1';   // 7.7.0 (S1.2, Philip 20 Dec): Other Ways To Pay (Binance) slides down under his pay buttons; Ghana MoMo button (switches from the bot).     // 7.6.0 (#462 #463, 16 Dec 03:00 night build): the VIP app section right under payment, pay badges, his small rows.   // 7.5.4 (#257, Philip 12 Dec 13:43 "this is an international thing"): pick times in each visitor's own time
 // was 7.5.3:   // 7.5.3 (#247, Philip 12 Dec 12:37): the video music 20% lower
 //   // 7.5.2 (#242, Philip 12 Dec 05:29-05:32): the video without units (WE SHOW EVERY RESULT)
 // 7.5.1 (#160, Philip 9 Dec 23:03): the new full HD Vision Premium video
@@ -2025,7 +2025,7 @@ const KB = [
   { id: 'comeback', act: 'pay', w: ['come back', 'rejoin', 're-join', 'join again', 'my time ended', 'subscription ended', 'removed from the room', 'my membership ended', 'expired can i'],
     a: { en: "Yes. Tap Pay and you get a new link straight away." } },
   { id: 'whatget', act: 'pay', w: ['what do i get', 'what will i get', 'what is inside', 'what is in vip', 'what is vip', 'what is vision premium', 'benefits', 'what does it include', 'what do you offer', 'whats inside', 'wetin i go get'],
-    a: { en: "All Match Vision picks first, a reason for every pick, up to 5 VIP singles every day, the daily rollover and the weekly acca." } },
+    a: { en: "All Match Vision picks first, a reason for every pick, up to 5 VIP singles every day, the Rollover (Wednesday To Sunday) and the weekly acca." } },
   { id: 'vipslip', w: ['vip singles', 'vip single', 'what are the singles', 'vip slip', 'what is the slip', 'the slip', 'daily slip', 'vip ticket', 'how many games in the slip'],
     a: { en: "Up to 5 of our safest picks every day. Each one is played on its own with 1 unit." } },
   { id: 'top10', w: ['top 10', 'top ten', 'top10', 'most confident', 'confident picks'],
@@ -2041,7 +2041,7 @@ const KB = [
   { id: 'how', w: ['how do you choose', 'how do you pick', 'how do you select', 'your method', 'your strategy', 'how do you predict', 'how do you get your picks', 'analysis', 'research'],
     a: { en: "We research form, home and away record, head to head, injuries and line-ups." } },
   { id: 'freevs', w: ['difference', 'free channel vs', 'why pay when free', 'free and vip', 'free vs vip', 'different from the free'],
-    a: { en: "The free channel has our daily predictions. Vision Premium has up to 5 VIP singles every day, the daily rollover and the weekly acca." } },
+    a: { en: "The free channel has our daily predictions. Vision Premium has up to 5 VIP singles every day, the Rollover (Wednesday To Sunday) and the weekly acca." } },
   { id: 'free', w: ['free channel', 'free picks', 'free tips', 'free predictions', 'anything free', 'free games'],
     a: { en: "Yes. Our free predictions are on the Match Vision Telegram channel and YouTube." } },
   { id: 'single', w: ['single of the day', 'single', 'singles'],

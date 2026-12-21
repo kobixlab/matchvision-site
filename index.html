@@ -292,6 +292,7 @@ html body .tabs button.on.lv:before{background:#FF453A!important}
 .bk .lvs{display:inline-flex;align-items:center;gap:6px;background:#E5322D;color:#fff;border-radius:99px;padding:6px 11px;font-size:12px;font-weight:800;letter-spacing:1px;margin:10px 0 6px 6px}
 .bk.pvl{border-color:#DFFB51}.bk.pvl h3{color:#DFFB51}.bk.pvl .row{border-left-color:#DFFB51}
 .bk .go.yt{background:#E5322D;box-shadow:0 8px 22px rgba(229,50,45,.45)}
+.kick.nlv{justify-content:center;background:#151517;border-color:#26262A;color:#C7C7CC;font-size:13px;white-space:nowrap}.bk .go.lvg{font-size:14px;padding:13px 16px}
 .nsb{display:flex;margin:4px 0 14px}.nsb a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:13px 8px;font-family:var(--h);font-weight:800;font-size:14.5px;white-space:nowrap;background:#E5322D;color:#fff}.nsb svg{width:20px;height:20px}
 .nslk{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0 2px;padding:11px;border-radius:12px;background:#151517;border:1px dashed #333;color:#C7C7CC;font-weight:700;font-size:13px}
 </style></head>
@@ -348,7 +349,7 @@ html body .tabs button.on.lv:before{background:#FF453A!important}
       <a class="jb lime shine" href="vip/"><svg><use href="#i-cr"/></svg>Join Vision Premium<svg><use href="#i-ar"/></svg></a></div>
     <div class="gap"></div>
     <div class="vc rv" id="roBox" style="background:#131315;border:1px solid #232327"><img id="roImg" alt="Today's Rollover, picks hidden" style="display:none"><div id="roHtml"><div class="roh"><span>&#8635; ROLLOVER</span><span id="roDay"></span></div><div class="ror"><b>1</b><s>Team name to win or draw</s><u>1.21</u></div><div class="ror"><b>2</b><s>Team name to win or draw</s><u>1.22</u></div><div class="rot"><span>TOTAL · 2 PICKS</span><u>1.49</u></div></div><div class="fade" style="top:22%"></div></div>
-    <div class="vu rv"><h3>Rollover</h3><p>Two picks a day, five days in a row, in Vision Premium</p>
+    <div class="vu rv"><h3>Rollover</h3><p>Two picks a day, Wednesday To Sunday</p>
       <a class="jb dk shine" href="vip/"><svg><use href="#i-lk"/></svg>Unlock The Rollover<svg><use href="#i-ar"/></svg></a></div>
     <div id="wkWrap" style="display:none"><div class="gap"></div>
     <div class="vc rv" id="wkG"><img id="wkImg" alt="This week's VIP Weekly Acca, picks hidden"><div class="fade" style="top:22%"></div></div>
@@ -386,7 +387,7 @@ html body .tabs button.on.lv:before{background:#FF453A!important}
 </div>
 
 <script>
-const PAGE_VERSION='8.8.1';   // 8.1.0 (#196): reads the small site file + today's softened cards from the bot
+const PAGE_VERSION='8.9.0';   // 8.1.0 (#196): reads the small site file + today's softened cards from the bot
 const APP='https://kwabenaphill.github.io/matchvision-app/';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -568,12 +569,14 @@ function renderLive(d){const ms=(d.matches||[]).filter(m=>{const L=m.live;return
    .sort((a,b)=>(b.live.st==='HT'?45.5:+b.live.min||0)-(a.live.st==='HT'?45.5:+a.live.min||0));
   $('tabLive').textContent=ms.length||'';
   const ls=liveSlipsHTML(d);$('bonus').dataset.live=(d.live_slips||[]).includes('tg')?1:'';
-  if(ms.length){setHTML($('liveBox'),`<div class="kick rv"><span><svg width="22" height="22"><use href="#i-ball"/></svg>${ms.length} match${ms.length>1?'es':''} live now</span></div>`+ls+(allLive?ms:ms.slice(0,LIVE_SHOW)).map(m=>card(d,m)).join('')+(ms.length>LIVE_SHOW?`<button class="more" id="moreLive">${allLive?'Show fewer':`Show all <b>${ms.length}</b> live games`}</button>`:''));}
+  const ns=nsHTML(d);   /* 8.9.0 S4.1 (Philip 21 Dec "when you are done with the live, show the games that hasn't started ... exactly like you showed it as the result"): Not Started under the live games, the Results tab keeps its own */
+  if(ms.length){setHTML($('liveBox'),ls+`<div class="kick rv"><span><svg width="22" height="22"><use href="#i-ball"/></svg>${ms.length} match${ms.length>1?'es':''} live now</span></div>`+(allLive?ms:ms.slice(0,LIVE_SHOW)).map(m=>card(d,m)).join('')+(ms.length>LIVE_SHOW?`<button class="more" id="moreLive">${allLive?'Show fewer':`Show all <b>${ms.length}</b> live games`}</button>`:'')+ns);}
+  else if(ns){setHTML($('liveBox'),ls+`<div class="kick nlv rv"><span>No Games Live Right Now · Not Started Below</span></div>`+ns);}   /* S4.1 "no games live and not started will follow" */
   else{const up=(d.matches||[]).filter(m=>!m.live||m.live.st==='NS').map(m=>m.kickoff).filter(Boolean).sort()[0];
-    setHTML($('liveBox'),`<div class="empty rv"><b>No game is live right now</b><p>${up?`Next kick-off at <b style="display:inline;font-size:inherit">${esc(localTime(d.date,up))}</b> (your time). `:''}Today's predictions are in our video.</p><a href="${esc(d.video_link||'https://www.youtube.com/@MatchVision707')}" target="_blank" rel="noopener"><svg style="color:#fff;--ytp:#FF0000"><use href="#i-yt"/></svg>Watch today's predictions</a></div>`);}}
+    setHTML($('liveBox'),ls+`<div class="empty rv"><b>No game is live right now</b><p>${up?`Next kick-off at <b style="display:inline;font-size:inherit">${esc(localTime(d.date,up))}</b> (your time). `:''}Today's predictions are in our video.</p><a href="${esc(d.video_link||'https://www.youtube.com/@MatchVision707')}" target="_blank" rel="noopener"><svg style="color:#fff;--ytp:#FF0000"><use href="#i-yt"/></svg>Watch today's predictions</a></div>`);}}
 function liveSlipsHTML(d){const L=d.live_slips||[];const yt=esc(d.video_link||'https://www.youtube.com/@MatchVision707');const rows=n=>Array.from({length:n},()=>'<div class="row"><i></i><i></i><s></s><u></u></div>').join('');
   const Y=`<a class="go yt" href="${yt}" target="_blank" rel="noopener"><svg style="color:#fff;--ytp:#E5322D"><use href="#i-yt"/></svg>Watch On YouTube</a>`;const b=d.bonus||{},bk=d.banker_n||0;let h='';
-  if(L.includes('tg')&&b.n)h+=`<div class="bk rv" style="margin-bottom:12px"><h3>TELEGRAM BONUS ${b.total?Number(b.total).toFixed(2):''}</h3><div class="np">${b.n} PICKS</div><span class="lvs">&#9679; LIVE</span>${rows(b.n)}<a class="go shine" href="https://t.me/matchvision707" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Get It Free On Telegram</a></div>`;
+  if(L.includes('tg')&&b.n)h+=`<div class="bk rv" style="margin-bottom:12px"><h3>TELEGRAM BONUS ${b.total?Number(b.total).toFixed(2):''}</h3><div class="np">${b.n} PICKS</div><span class="lvs">&#9679; LIVE</span>${rows(b.n)}<a class="go shine lvg" href="https://t.me/matchvision707" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Live Now · Get It On Telegram</a></div>`;
   if(L.includes('bk'))h+=`<div class="bk pvl rv" style="margin-bottom:12px"><h3>BANKER ${d.banker_total?Number(d.banker_total).toFixed(2):''}</h3><div class="np">${bk||2} PICKS</div><span class="lvs">&#9679; LIVE</span>${rows(bk||2)}${Y}</div>`;
   if(L.includes('sg'))h+=`<div class="bk pvl rv" style="margin-bottom:12px"><h3>SINGLE OF THE DAY</h3><div class="np">1 PICK</div><span class="lvs">&#9679; LIVE</span>${rows(1)}${Y.replace('class="go yt"','class="go yt" style="top:72%"')}</div>`;
   return h;}
@@ -631,11 +634,12 @@ let cdTm=0;function countdown(d){clearInterval(cdTm);const b=$('cdBand');if(!d||
   const f=()=>{let ms=at-Date.now();if(ms<=0){b.querySelector('.l').firstChild.nodeValue='TODAY\'S VIDEO';$('cdT').textContent='DROPPING NOW';return;}const h=Math.floor(ms/3600000),m=Math.floor(ms/60000)%60,sec=Math.floor(ms/1000)%60;$('cdT').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');};f();cdTm=setInterval(f,1000);}
 function render(){const d=todayDay();if(!d)return;   /* 8.8.0 S2.18: the visitor's own day; the header = his today */
   $('dateLong').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  $('roDay').textContent=[1,2].includes(new Date().getDay())?'STARTS WEDNESDAY':'';   /* 8.9.0 S4.20 (WEB-6): the Rollover runs Wednesday to Sunday */
     if(d.video_link){$('watchBtn').href=d.video_link;$('thumbA').href=d.video_link;}
   {const id=(String(d.video_link||'').match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/)||[])[1];const im=$('thumbImg');const ct=feed.cards||{};const tb=ct.thumb===d.date?APP+'site/thumb.jpg?v='+encodeURIComponent(d.date+'|'+(ct.thumb_v||'')):'';const want=tb||(d.thumb?APP+d.thumb:(id?`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`:''));countdown(id?null:d);if(want)im.style.visibility='';
    if(want&&im.dataset.src!==want){im.dataset.src=want;im.onerror=()=>{im.onerror=null;if(id)im.src=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;};im.src=want;}if(want&&localStorage.getItem('mvThumb')!==want)fetch(want).then(r=>r.ok?r.blob():null).then(b=>{if(!b||b.size>400000)return;const fr=new FileReader();fr.onload=()=>{try{localStorage.setItem('mvThumbD',fr.result);localStorage.setItem('mvThumb',want);}catch(e){}};fr.readAsDataURL(b);}).catch(()=>{});}   /* 8.7.0 S1.11: the picture itself kept on the phone, so the next open shows it in the first frame with no wait */
   mergeLive(d);
-  renderLive(d);renderBonus(d);renderResults();
+  renderLive(d);renderResults();   /* 8.9.0 S4.1: renderBonus (the not-live Telegram Bonus teaser) is not drawn in Live any more; a live Bonus is at the top */
   if(feed.updated){$('upd').textContent='Updated '+new Date(feed.updated+'Z').toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' (your time)';}
   reveal();}
 
