@@ -685,7 +685,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
       <a class="btn dark shine" href="#join">Join Vision Premium <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn ghost" href="#record" data-recb="See Recent VIP Wins">See Our VIP Record</a>
     </div>
-    <div class="trust"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/></svg>Secure Payment</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Monthly Access</span><span><span class="dot"></span>Only 30 Seats</span></div>
+    <div class="trust"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/></svg>Secure Payment</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Monthly Access</span></div>
   </section>
 
   <!-- Hero B: dark card -->
@@ -806,10 +806,10 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
     <h2 class="title">Your Picks, Live, In One App</h2>
     <p class="lead">Members open the Vision Premium app from the pinned post in the VIP channel. Everything is in one place and updates by itself.</p>
     <div class="row4">
-      <figure><img src="app/home.webp" alt="Home tab" width="360" height="771" loading="lazy"><b>Home</b><span>All Match Vision slips today</span></figure>
-      <figure><img src="app/vip.webp" alt="VIP tab" width="360" height="771" loading="lazy"><b>VIP</b><span>Your VIP singles, rollover and weekly acca</span></figure>
-      <figure><img src="app/games.webp" alt="Games tab" width="360" height="771" loading="lazy"><b>Games</b><span>Every game with live scores</span></figure>
-      <figure><img src="app/rank.webp" alt="Ranked tab" width="360" height="771" loading="lazy"><b>Ranked</b><span>Our most confident picks, ranked</span></figure>
+      <figure><img src="app/home.webp?v=b6" alt="Home tab" width="360" height="771" loading="lazy"><b>Home</b><span>All Match Vision picks today</span></figure>
+      <figure><img src="app/vip.webp?v=b6" alt="VIP tab" width="360" height="771" loading="lazy"><b>VIP</b><span>Your VIP singles, rollover and weekly acca</span></figure>
+      <figure><img src="app/games.webp?v=b6" alt="Games tab" width="360" height="771" loading="lazy"><b>Games</b><span>Every game with live scores</span></figure>
+      <figure><img src="app/rank.webp?v=b6" alt="Ranked tab" width="360" height="771" loading="lazy"><b>Ranked</b><span>Our most confident picks, ranked</span></figure>
     </div>
   </section>
 
@@ -1034,7 +1034,7 @@ const HERO = 'b';                             // default hero style: 'a' light, 
 // Whop link (card, Google Pay, Apple Pay; 6.8, Philip's choice 1 Dec) or the Ghana MoMo way.
 // When Paystack / Flutterwave is ready, put the checkout link in "link" and set live: true.
 const METHODS = {
-  momo:  { name: 'Mobile Money',         sub: 'MTN MoMo, Telecel Cash, AirtelTigo Money', live: false, link: '', icon: 'phone' },   // 6.9.9: Whop only
+  momo:  { name: 'Mobile Money',         sub: 'MTN MoMo', live: false, link: '', icon: 'phone' },   // 6.9.9: Whop only
   mobile:{ name: 'Mobile Money',         sub: 'Your Mobile Money wallet',                live: false, link: '', icon: 'phone' },
   mpesa: { name: 'M-Pesa',               sub: 'Pay from your M-Pesa',                    live: false, link: '', icon: 'phone' },
   card:  { name: 'Debit Or Credit Card', sub: 'Visa, Mastercard',                        live: true,  link: '', icon: 'card' },
@@ -1068,7 +1068,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '8.9.0';   // 7.7.0 (S1.2, Philip 20 Dec): Other Ways To Pay (Binance) slides down under his pay buttons; Ghana MoMo button (switches from the bot).     // 7.6.0 (#462 #463, 16 Dec 03:00 night build): the VIP app section right under payment, pay badges, his small rows.   // 7.5.4 (#257, Philip 12 Dec 13:43 "this is an international thing"): pick times in each visitor's own time
+const PAGE_VERSION = '8.10.0';   // 7.7.0 (S1.2, Philip 20 Dec): Other Ways To Pay (Binance) slides down under his pay buttons; Ghana MoMo button (switches from the bot).     // 7.6.0 (#462 #463, 16 Dec 03:00 night build): the VIP app section right under payment, pay badges, his small rows.   // 7.5.4 (#257, Philip 12 Dec 13:43 "this is an international thing"): pick times in each visitor's own time
 // was 7.5.3:   // 7.5.3 (#247, Philip 12 Dec 12:37): the video music 20% lower
 //   // 7.5.2 (#242, Philip 12 Dec 05:29-05:32): the video without units (WE SHOW EVERY RESULT)
 // 7.5.1 (#160, Philip 9 Dec 23:03): the new full HD Vision Premium video
@@ -1682,6 +1682,7 @@ const LANGS = [['en', 'EN', 'English'], ['fr', 'FR', 'Français'], ['es', 'ES', 
   ['ar', 'AR', 'العربية'], ['sw', 'SW', 'Kiswahili'], ['ha', 'HA', 'Hausa'], ['yo', 'YO', 'Yorùbá'],
   ['ig', 'IG', 'Igbo'], ['pcm', 'PCM', 'Pidgin'], ['de', 'DE', 'Deutsch'], ['hi', 'HI', 'हिन्दी']];
 let lang = 'en', chatCC = null;
+const LANG_MENU = ['en', 'fr', 'es', 'pt', 'pcm'];   // S8.19 (WEB-14): the menu shows only the languages that are really translated
 try { const s = localStorage.getItem('vp-lang'); if (s && LANGS.some(function (l) { return l[0] === s; })) lang = s; } catch (e) {}
 
 // Time zones for the countries people ask about most (real zones, so summer time is handled).
@@ -1773,7 +1774,7 @@ const T = {   // every button and line of the chat, in each language
 // Every answer, by topic. {P} = the price in his money, {U} = 20, {T} = the pick time line.
 const KB = [
   { id: 'price', act: 'pay', w: ['price', 'cost', 'how much', 'fee', 'amount', 'charge', 'much is', 'pay how much', 'prix', 'combien', 'precio', 'cuanto', 'preco', 'quanto', 'سعر', 'كم', 'bei', 'kiasi', 'nawa', 'kudin', 'elo', 'ego ole', 'preis', 'kostet', 'कीमत', 'कितना', 'naira', 'cedi', 'shilling', 'rand', 'pound', 'euro', 'dollar'],
-    a: { en: 'Vision Premium is {P} a month (that is ${U} USD). One price for everyone, shown in your own money. It renews every month and you can cancel any time.',
+    a: { en: 'Vision Premium is ${U} a month, one price for everyone. It renews every month and you can cancel any time.',
       fr: 'Vision Premium coûte {P} par mois (soit {U} $ US). Un seul prix pour tous, dans votre monnaie. Renouvelé chaque mois, résiliable à tout moment.',
       es: 'Vision Premium cuesta {P} al mes (unos {U} $ USD). Un precio para todos, en tu propia moneda. Se renueva cada mes y puedes cancelar cuando quieras.',
       pt: 'O Vision Premium custa {P} por mês (cerca de {U} $ USD). Um preço para todos, na sua moeda. Renova todos os meses e pode cancelar quando quiser.',
@@ -1786,16 +1787,16 @@ const KB = [
       de: 'Vision Premium kostet {P} im Monat (rund {U} USD). Ein Preis für alle, in deiner Währung. Verlängert sich monatlich, jederzeit kündbar.',
       hi: 'Vision Premium हर महीने {P} है (लगभग {U} USD)। सबके लिए एक ही कीमत, आपकी मुद्रा में। हर महीने अपने आप रिन्यू होता है, कभी भी कैंसल करें।' } },
   { id: 'currency', w: ['currency', 'my money', 'change money', 'monnaie', 'moneda', 'moeda', 'عملة', 'sarafu', 'kudin kasata', 'währung', 'मुद्रा', 'switch currency', 'convert'],
-    a: { en: 'Tap the currency button next to the price and pick yours. The price stays the same, ${U} a month.',
-      fr: 'Touchez le bouton de devise à côté du prix et choisissez la vôtre. Le prix reste {U} $ par mois.',
-      es: 'Toca el botón de moneda junto al precio y elige la tuya. El precio sigue siendo {U} $ al mes.',
-      pt: 'Toque no botão de moeda ao lado do preço e escolha a sua. O preço continua {U} $ por mês.',
+    a: { en: 'Your bank changes it to your own money when you pay. The price is the same for everyone: ${U} a month.',
+      fr: 'Votre banque le convertit dans votre monnaie au paiement. Le prix est le même pour tout le monde : {U} $ par mois.',
+      es: 'Tu banco lo cambia a tu moneda al pagar. El precio es el mismo para todos: {U} $ al mes.',
+      pt: 'O seu banco converte para a sua moeda ao pagar. O preço é o mesmo para todos: {U} $ por mês.',
       ar: 'اضغط زر العملة بجانب السعر واختر عملتك. السعر يبقى {U} دولار شهريا.',
       sw: 'Bonyeza kitufe cha sarafu kando ya bei na uchague yako. Bei ni ile ile, dola {U} kwa mwezi.',
       ha: 'Danna maballin kudi kusa da farashin ka zabi naka. Kudin ya kasance dala {U} a wata.',
       yo: 'Tẹ bọtini owo nitosi idiyele ki o yan tirẹ. Owo naa ko yipada, {U} dọla fun oṣu kan.',
       ig: 'Pịa bọtịnụ ego dị n’akụkụ ọnụahịa ma họrọ nke gị. Ọnụahịa ka bụ dollar {U} kwa ọnwa.',
-      pcm: 'Tap the currency button near the price pick your own. The price still be ${U} every month.',
+      pcm: 'Your bank go change am to your own money when you pay. Na the same price for everybody: ${U} every month.',
       de: 'Tippe auf den Währungsknopf neben dem Preis und wähle deine. Der Preis bleibt {U} USD im Monat.',
       hi: 'कीमत के पास मुद्रा बटन दबाएं और अपनी चुनें। कीमत वही रहती है, {U} USD हर महीने।' } },
   { id: 'discount', w: ['discount', 'cheaper', 'promo', 'coupon', 'free trial', 'trial', 'reduction', 'descuento', 'desconto', 'خصم', 'punguzo', 'rangwame', 'ẹdinwo', 'mbelata', 'rabatt', 'छूट'],
@@ -2053,13 +2054,13 @@ const KB = [
   { id: 'top10', w: ['top 10', 'top ten', 'top10', 'most confident', 'confident picks'],
     a: { en: "We no longer post a Top 10. You now get up to 5 VIP singles every day." } },
   { id: 'weekly', w: ['weekly acca', 'weekly', 'week acca', 'acca', 'accumulator', 'weekly slip'],
-    a: { en: "The safest games of the whole week in one slip, posted every Monday." } },
+    a: { en: "The safest games of the whole week in one acca, posted every Monday." } },
   { id: 'beforeko', w: ['before the games', 'before kick off', 'before kickoff', 'before kick-off', 'before the match', 'early enough'],
     a: { en: "Yes. Always before kick-off." } },
   { id: 'timezone', w: ['time zone', 'timezone', 'gmt', 'which time'],
     a: { en: "The VIP singles come around " + localHM("05:00") + ", in your own time." } },
   { id: 'sports', w: ['which sports', 'what sports', 'basketball', 'tennis', 'other sports', 'only football', 'sports do you'],
-    a: { en: "Mainly football." } },
+    a: { en: "Football only." } },
   { id: 'how', w: ['how do you choose', 'how do you pick', 'how do you select', 'your method', 'your strategy', 'how do you predict', 'how do you get your picks', 'analysis', 'research'],
     a: { en: "We research form, home and away record, head to head, injuries and line-ups." } },
   { id: 'freevs', w: ['difference', 'free channel vs', 'why pay when free', 'free and vip', 'free vs vip', 'different from the free'],
@@ -2089,7 +2090,7 @@ const KB = [
   { id: 'cards', act: 'pay', w: ['which cards', 'visa', 'mastercard', 'master card', 'debit card', 'credit card', 'google pay', 'apple pay'],
     a: { en: "Visa and Mastercard, debit or credit, plus Google Pay and Apple Pay." } },
   { id: 'email', w: ['by email', 'email', 'gmail', 'send to my email'],
-    a: { en: "Yes. Choose Email in step 4 and your games come there." } },
+    a: { en: "Yes. Choose Email under Where You Get Your Games and your games come there." } },
   { id: 'weekend', w: ['weekend', 'weekends', 'saturday', 'sunday', 'every day'],
     a: { en: "Yes. The picks come every day, weekends too." } },
   { id: 'youtube', w: ['youtube', 'your channel on youtube', 'video'],
@@ -2097,11 +2098,22 @@ const KB = [
   { id: 'hello', w: ['hello', 'hi', 'hey', 'good morning', 'good afternoon', 'good evening', 'hy', 'hii', 'helo'],
     a: { en: "Hello. How can we help you? Ask about the price, paying, your link or the picks." } },
   { id: 'thanks', w: ['thank you', 'thanks', 'thank u', 'thx', 'appreciate'],
-    a: { en: "You are welcome. We are if you need anything else." } }
+    a: { en: "You are welcome. We are here if you need anything else." } }
 ];
 // 5.10.0 S2.12 (Philip 20 Dec: "the bot inside our website ... everywhere"): the ONE shared FAQ, site/faq.json, the same
 // answers and the same strict matching as the VIP bot, with the live prices and times. Not loaded = the answers above.
 let FAQR = null, OLDKB = [], faqAsked = false;
+// S8.19 (WEB-14): common questions the shared FAQ misses ("email", the Rollover time) or sends to the join answer (joining the free
+// Telegram channel). Exact question only, after faqNorm. The answers are the shared FAQ's own entries.
+const PAGE_ASK = [['when', ['what time is rollover', 'what time is the rollover', 'rollover time', 'rollover time please', 'what time does rollover come',
+    'what time does the rollover come', 'when does rollover come', 'when does the rollover come', 'when is rollover posted', 'rollover what time']],
+ ['email', ['email', 'e-mail', 'mail', 'by mail', 'email please', 'gmail please']],
+ ['freechannel', ['how do i join telegram', 'how do i join your telegram', 'how do i join the telegram', 'how to join telegram',
+    'how can i join telegram', 'how can i join your telegram', 'join telegram', 'join your telegram', 'how do i join the telegram channel',
+    'how do i join your telegram channel', 'how do i join the free channel', 'how to join the free channel', 'join free channel']]
+];
+function pageAsk(q) { const n = faqNorm(q).trim().replace(/[.]+$/, '');
+  const x = PAGE_ASK.find(function (x) { return x[1].some(function (s) { return faqNorm(s).trim() === n; }); }); return x ? x[0] : ''; }
 function loadFaq() { if (faqAsked) return; faqAsked = true;   // S7.20 WEB-19: only when the chat opens
 fetch(MVA + 'site/faq.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
   const e = (j && j.entries) || [];
@@ -2331,7 +2343,8 @@ function ask(text) {
     KB.forEach(function (k) { const n = hits(text, k.w); if (n > score) { second = score; score = n; best = k; } else if (n > second) second = n; });
     if (best && second && score - second < 1 && score < 2 * second) best = null;   // 7.4.0 (Philip 7 Dec): two meanings = the team answers, never a guess
     const q = cc ? restOf(text, cc) : text;       // S6.13 (WEB-2): the question without the country words
-    if (FAQR) { best = q ? faqPick(q) : null; score = best ? 9 : 0; }    // 5.10.0 S2.12: the shared FAQ, the bot's own matching
+    const pa = FAQR && q ? pageAsk(q) : '', pk = pa ? KB.find(function (k) { return k.id === pa; }) : null;
+    if (FAQR) { best = pk || (q ? faqPick(q) : null); score = best ? 9 : 0; }   // S8.19 WEB-14: the page's exact questions first    // 5.10.0 S2.12: the shared FAQ, the bot's own matching
     viaBot = false;
     // a country on its own (or a time question): just give the time there
     if (cc && (best ? best.id === 'when' : (!FAQR || !q))) {
@@ -2378,7 +2391,7 @@ $('cform').addEventListener('submit', function (e) { e.preventDefault(); ask($('
 $('langbtn').addEventListener('click', function () {
   const box = $('langbox');
   if (!box.innerHTML) {
-    box.innerHTML = LANGS.map(function (l) { return '<button type="button" data-l="' + l[0] + '">' + l[2] + '</button>'; }).join('');
+    box.innerHTML = LANGS.filter(function (l) { return LANG_MENU.indexOf(l[0]) >= 0; }).map(function (l) { return '<button type="button" data-l="' + l[0] + '">' + l[2] + '</button>'; }).join('');
   }
   box.hidden = !box.hidden;
 });
