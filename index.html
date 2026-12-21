@@ -279,6 +279,12 @@ html body .tabs button.on.lv:before{background:#FF453A!important}
 .sl5 .s5r .k5{display:inline-grid;place-items:center;width:41px;height:22px}.sl5 .s5r .k5 svg{width:22px;height:22px}
 .sl5 .cl{margin:12px 0 2px;padding:11px;border-radius:14px;background:#1b1b1e;border:1px solid #2c2c31;text-align:center;font:900 13px Inter,sans-serif;letter-spacing:1.4px;color:#E9C46E}
 .sl5 .cl.w{color:#22C55E;background:#0f2416;border-color:#16A34A}.sl5 .cl.a{color:#8E8E93}
+/* 8.8.0 S2.17 (Philip 20 Dec "one row style everywhere"): the slip rows like both apps (4.47 S1.8/S1.9): a green left edge only on WON rows,
+   the won tick 25 px, a lost row ash with the cross by the odds; S2.2 a refund = the ash tick, no green */
+.sl5 .s5r.w{border-left:4px solid #22C55E}
+.sl5 .s5r .k5 svg{width:25px;height:25px;margin:-2px 0}
+.sl5 .s5r.l .s5p,.sl5 .s5r.l .o{color:#8E8E93}
+.g5 .r5 .k.w.v{background:#6B6B72}
 /* 8.7.0 S1.9 (Philip 20 Dec): the small won tick 20% bigger, the card keeps its height */
 .r5 .k.w{width:26px;height:26px;margin:-2px 0}.r5 .k.w:after{width:11px;height:6px}
 /* 8.7.0 S1.12 (Philip 20 Dec, his picks v3): Weekly Acca card under glass, live slips first locked, Not started locked */
@@ -374,7 +380,7 @@ html body .tabs button.on.lv:before{background:#FF453A!important}
   <a class="lg" href="#"><img src="icons/icon-192.png" alt="Match Vision"></a>
   <nav><a href="vip/#terms">Terms</a><a href="vip/#terms">Refunds</a><a href="vip/#terms">Responsible Play</a><a href="vip/#terms">Privacy</a><a href="vip/#faq">FAQ</a></nav>
   <div class="age"><b>18+</b><span>18+ only. Predictions are based on data and analysis. No outcome is guaranteed.</span></div>
-  <div class="cp2">© 2026 Match Vision · Home 8.7.0</div>
+  <div class="cp2">© 2026 Match Vision · Home 8.8.0</div>
   <a class="top" href="#">Back to top ↑</a>
 </footer>
 </div>
@@ -406,8 +412,12 @@ async function liveTick(force){try{if(!feed)return;const d=todayDay();if(!d||(!f
   const gone=[];for(const m of d.matches||[]){const old=m.live;if(old&&old.id&&(old.st==='LIVE'||old.st==='HT')&&!games.some(x=>x.id===old.id)&&!FTG[old.id])gone.push(old.id);}
   if(gone.length){try{const r2=await fetch(LIVE_API+'?ids='+gone.slice(0,20).join('-'),{cache:'no-store'});const j2=await r2.json();for(const g of (j2.done||[])){if(g.st==='FT')FTG[g.id]=g;else games.push(g);}}catch(e){}}
   LG=games.concat(Object.values(FTG));LGAT=Date.now();mergeLive(d);renderLive(d);renderResults();}catch(e){}}
-function mergeLive(d){if(!LG.length)return;for(const m of d.matches||[]){const g=findGame(d,m,LG);if(!g)continue;if(m.live&&m.live.src==='you')continue;m.live=Object.assign({},g);}}
-function todayDay(){const days=(feed&&feed.days)||[];const iso=new Date().toISOString().slice(0,10);return days.find(x=>x.date===iso)||days[0]||null;}
+function mergeLive(d){if(!LG.length)return;for(const m of d.matches||[]){const g=findGame(d,m,LG);if(!g)continue;if(m.live&&m.live.src==='you')continue;const o=m.live;m.live=Object.assign({},g);if(m.live.st==='FT'&&m.live.hh==null&&o&&o.hh!=null){m.live.hh=o.hh;m.live.ha=o.ha;}}}   /* 8.8.0 S2.7: a finished game keeps the laptop's half time score when the live feed has none */
+/* 8.8.0 S2.18 (Philip 21 Dec "the time and everything will be in their time"): the day = the visitor's own date, not GMT */
+function lday(t){t=t||new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}
+function todayDay(){const days=(feed&&feed.days)||[];const iso=lday();return days.find(x=>x.date===iso)||days.find(x=>x.date<iso)||days[0]||null;}
+/* 8.8.0 S2.18: Results Today / Yesterday = the visitor's today / yesterday by date (never feed.days[0]); today stays till his midnight */
+function resDay(){const t=new Date();t.setDate(t.getDate()-rDay);const iso=lday(t);return ((feed&&feed.days)||[]).find(x=>x.date===iso)||null;}
 
 /* kick-off times are Ghana time = GMT: shown in each visitor's own time */
 function localTime(dateIso,hm){const t=String(hm||'').match(/^(\d{1,2}):(\d{2})$/);if(!t)return hm||'';
@@ -456,7 +466,7 @@ function settleAny(text,home,away,L){const gh=+L.gh,ga=+L.ga,hh=L.hh!=null?+L.hh
   const parts=(' '+q+' ').split(/\s(?:&|and|\+|with)\s/).map(x=>x.trim()).filter(Boolean);let r;
   if(parts.length>1&&!/win both halves/.test(q)){const rs=parts.map(x=>one(x,gh,ga,hh,ha));if(rs.includes('l'))return 'l';if(rs.includes(null))return null;return 'w';}
   if(/\bor\b/.test(q)&&!/(home or draw|draw or home|draw or away|away or draw|home or away|away or home)/.test(q)){const rs=q.split(/\bor\b/).filter(x=>x.trim()).map(x=>one(x,gh,ga,hh,ha));if(rs.includes('w'))return 'w';if(rs.length&&rs.every(x=>x==='l'))return 'l';return null;}
-  r=one(q,gh,ga,hh,ha);return r==='v'?'w':r;}
+  r=one(q,gh,ga,hh,ha);return r;}   /* 8.8.0 S2.2: a refund stays 'v' (the ash tick), still counted like a win */
 
 function resOf(d,m){return ((d.results&&d.results.matches)||[]).find(x=>x.n===m.n)||null;}
 function liveOf(d,m){const L=m.live;if(L&&L.gh!=null)return L;const r=resOf(d,m);if(r&&r.score){const s=String(r.score).match(/(\d+)\s*-\s*(\d+)/);if(s)return {st:'FT',gh:+s[1],ga:+s[2]};}return L||null;}
@@ -469,7 +479,7 @@ function evalRule(r,L){if(!r||!L||L.gh==null||L.ga==null||['NS','PST','CANC'].in
     case 'btts':return r.y?out(h>0&&a>0,h>0&&a>0,false):out(!(h>0&&a>0),false,h>0&&a>0);
     case 'ts':{const g=r.s==='h'?h:a;return out(g>r.v,g>r.v,false);}case 'hc':{const g=r.s==='h'?h:a,o=r.s==='h'?a:h;return out(g+r.v>o,false,false);}default:return null;}}
 function pickState(d,m,p,i,L){const r=resOf(d,m);const rp=r&&r.picks&&r.picks[i];if(rp){if(rp.void)return 'v';if(rp.won===true)return 'w';if(rp.won===false)return 'l';}
-  {const e=evalRule(p.rule,L);if(e)return e;}if(p.live===true)return 'w';if(p.live===false)return 'l';   /* 8.4.2 #563: the laptop's own mark, like the members app */
+  {const e=evalRule(p.rule,L);if(e&&!(L.st==='FT'&&(e==='up'||e==='dn')))return e;}/* 8.8.0 S2.7: a finished game never stays up/down, it is judged from the score */if(p.live===true)return 'w';if(p.live===false)return 'l';   /* 8.4.2 #563: the laptop's own mark, like the members app */
   if(L&&L.st==='FT'&&L.gh!=null)return settleAny(p.text,m.home,m.away,L);return null;}
 function subOf(p,i){const r=p.rule||{};if(r.t==='stat')return /card/i.test(p.text)?'Cards':'Corners';return KIND[r.t]||'Prediction';}
 function crest(src){if(!src)return '<img alt="">';const sm=crestSm(src);return `<img src="${APP+esc(sm)}"${sm!==src?` data-big="${APP+esc(src)}"`:''} alt="" decoding="async" onerror="if(this.dataset.big){var b=this.dataset.big;this.removeAttribute('data-big');this.src=b;}else{this.style.visibility='hidden'}">`;}   /* 8.3.3 #539 the live and results cards: the small crest first too */
@@ -482,7 +492,7 @@ function card(d,m){const L=liveOf(d,m);const st=L&&L.st;const live=st==='LIVE',h
   const lab=live?`● LIVE ${L.min?L.min+"'":''}`:ht?'● HALF TIME':fin?'FULL TIME':'KICK-OFF';
   const ok=fin&&m.score&&sc===String(m.score).replace(/\s/g,'');
   const rows=(m.picks||[]).slice(0,3).map((p,i)=>{const s=(fin||lv)?pickState(d,m,p,i,L):null;const cv=p.chance?Math.round(p.chance*100):0;const k=cv>=80?'g':cv>=70?'':cv>=60?'y':'r';   /* 8.4.4 #564: his #396 rule */
-    return `<div class="r5 ${s==='l'?'lost':''}" data-card="${esc(key)}"><span class="n">${i+1}</span><div class="t"><b class="gcp">${esc(shortPk(p.text,m))}</b><small>${cv?`<span class="c ${k}">${cv}%</span>`:''}${p.why?`<span class="whyl" data-why="${esc(key)}-${i}">Why this pick<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`:''}</small>${p.why&&openWhy[key+'-'+i]?`<div class="mvr" data-why="${esc(key)}-${i}"><div class="tt">WHY THIS PICK</div><p>${esc(p.why)}</p></div>`:''}</div>${p.odds?`<span class="o">${Number(p.odds).toFixed(2)}</span>`:''}<span class="k ${s==='w'||s==='v'?'w':s==='l'?'l':s==='up'?'up':s==='dn'?'dn':''}">${s==='up'?'↑':s==='dn'?'↓':s?'':'<i></i>'}</span></div>`;}).join('');
+    return `<div class="r5 ${s==='l'?'lost':''}" data-card="${esc(key)}"><span class="n">${i+1}</span><div class="t"><b class="gcp">${esc(shortPk(p.text,m))}</b><small>${cv?`<span class="c ${k}">${cv}%</span>`:''}${p.why?`<span class="whyl" data-why="${esc(key)}-${i}">Why this pick<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`:''}</small>${p.why&&openWhy[key+'-'+i]?`<div class="mvr" data-why="${esc(key)}-${i}"><div class="tt">WHY THIS PICK</div><p>${esc(p.why)}</p></div>`:''}</div>${p.odds?`<span class="o">${Number(p.odds).toFixed(2)}</span>`:''}<span class="k ${s==='w'?'w':s==='v'?'w v':s==='l'?'l':s==='up'?'up':s==='dn'?'dn':''}">${s==='up'?'↑':s==='dn'?'↓':s?'':'<i></i>'}</span></div>`;}).join('');
   return `<div class="g5 rv${ok?' csw':''}"><div class="h">${m.lc?`<span class="lg">${crest(m.lc)}</span>`:''}<div><b>${esc(m.league||'')}</b><small>Match ${m.n} · ${esc(localTime(m.date||d.date,m.kickoff))}</small></div></div><span class="s5 ${lv?'lv':fin?'ft':''}">${lab}</span>
    <div class="w5"><button class="c5" data-card="${esc(key)}" aria-label="The match card"><i>${crest(m.hc)}</i><b>${esc(shortTeam(m.home))}</b></button><span class="m5 ${lv?'lv':''}"><b class="${changed?'fl':''}">${sc||esc(localTime(m.date||d.date,m.kickoff))}</b>${m.score?`<em>Predicted ${esc(m.score)}${ok?'<i>✓</i>':''}</em>`:''}</span><button class="c5" data-card="${esc(key)}" aria-label="The match card"><i>${crest(m.ac)}</i><b>${esc(shortTeam(m.away))}</b></button></div>
    ${rows}</div>`;}
@@ -585,25 +595,29 @@ function slipCard(d,kind,s){const ms=d.matches||[];const IC={tg:'<svg viewBox="0
    sg:'<svg viewBox="0 0 24 24"><path d="M12 2.6l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17l-5.6 3 1.1-6.3L2.9 9.3l6.3-.9z" fill="#111"/></svg>',
    bk:'<svg viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" fill="#111"/><path d="M8.2 12.3l2.6 2.6 5-5.2" fill="none" stroke="#DFFF4F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
   let w=0,l=0;const rows=(s.picks||[]).map((g,i)=>{const m=ms.find(x=>x.n===g.n)||{};const L=m.n?liveOf(d,m):null;const pi=(m.picks||[]).findIndex(p=>p.text===g.text);const mp=pi>=0?m.picks[pi]:null;
-    let st=g.void?'v':g.won===true?'w':g.won===false?'l':(mp?pickState(d,m,mp,pi,L):null);if(st==='w'||st==='v')w++;else if(st==='l')l++;
+    let st=g.void?'v':g.won===true?'w':g.won===false?'l':(mp?pickState(d,m,mp,pi,L):null);if(!['w','l','v'].includes(st)&&L&&L.st==='FT'&&L.gh!=null)st=settleAny(g.text||'',m.home,m.away,L)||st;   /* 8.8.0 S2.7 (Philip 20 Dec "the banker ... should never happen"): a pick the bot has not marked yet is judged from the final score, so a won Banker always shows */
+   if(st==='w'||st==='v')w++;else if(st==='l')l++;
     const cv=g.p!=null?g.p:(mp&&mp.chance?Math.round(mp.chance*100):0);const k=cv>=80?'g':cv>=70?'':cv>=60?'y':'r';const key=`${d.date}-${kind}${i}`;const why=mp&&mp.why;
-    const ic=st==='w'||st==='v'?'<svg><use href="#i-ok"/></svg>':st==='l'?'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#8E8E93" stroke-width="3.4" stroke-linecap="round"/></svg>':'';
-    return `<div class="s5r"><div class="s5t"><span class="tm">${esc(shortTeam(m.home||''))}</span><b>${L&&L.gh!=null?`${L.gh}-${L.ga}`:'vs'}</b><span class="tm">${esc(shortTeam(m.away||''))}</span><span class="sp"></span>${L&&L.st==='FT'?'<span class="ft">FT</span>':''}${ic?`<span class="k5">${ic}</span>`:cv?`<span class="c ${k}">${cv}%</span>`:''}</div>
-     <div class="s5m"><span class="cr2">${crest(m.hc)}${crest(m.ac)}</span><span class="s5p">${esc(shortPk(g.text||'',m))}</span><span class="wy">${why?`<span class="whyl" data-why="${esc(key)}">Why this pick<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`:''}</span>${g.odds?`<span class="o">${Number(g.odds).toFixed(2)}</span>`:'<span></span>'}<span class="k"></span>${why&&openWhy[key]?`<div class="mvr" data-why="${esc(key)}"><div class="tt">WHY THIS PICK</div><p>${esc(why)}</p></div>`:''}</div></div>`;}).join('');
+    const ic=st==='w'?'<svg><use href="#i-ok"/></svg>':st==='v'?'<svg><use href="#i-vd"/></svg>':'';const xk=st==='l'?'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#8E8E93" stroke-width="3.4" stroke-linecap="round"/></svg>':'';   /* 8.8.0 S2.2 a refund = the ash tick; S2.17 the apps' row: lost keeps the %, the cross sits by the odds */
+    return `<div class="s5r${st==='w'?' w':st==='l'?' l':''}"><div class="s5t"><span class="tm">${esc(shortTeam(m.home||''))}</span><b>${L&&L.gh!=null?`${L.gh}-${L.ga}`:'vs'}</b><span class="tm">${esc(shortTeam(m.away||''))}</span><span class="sp"></span>${L&&L.st==='FT'?'<span class="ft">FT</span>':''}${ic?`<span class="k5">${ic}</span>`:cv?`<span class="c ${k}">${cv}%</span>`:''}</div>
+     <div class="s5m"><span class="cr2">${crest(m.hc)}${crest(m.ac)}</span><span class="s5p">${esc(shortPk(g.text||'',m))}</span><span class="wy">${why?`<span class="whyl" data-why="${esc(key)}">Why this pick<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`:''}</span>${g.odds?`<span class="o">${Number(g.odds).toFixed(2)}</span>`:'<span></span>'}<span class="k">${xk}</span>${why&&openWhy[key]?`<div class="mvr" data-why="${esc(key)}"><div class="tt">WHY THIS PICK</div><p>${esc(why)}</p></div>`:''}</div></div>`;}).join('');
   const n=(s.picks||[]).length,all=n>0&&w===n,lost=l>0;const dt=new Date(d.date+'T12:00:00Z');
   const odds=kind==='tg'?'':Number(kind==='sg'?((s.picks||[])[0]||{}).odds:s.total||0).toFixed(2)+' ODDS';
   const title={tg:'TELEGRAM BONUS',sg:'SINGLE OF THE DAY',bk:'BANKER'}[kind];
   const pill=all?'<span class="st w"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M7 12.4l3.2 3.2L17 8.8" fill="none" stroke="#22C55E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>WON</span>':lost?'<span class="st">&#10006; LOST</span>':'';
-  const close=kind==='sg'?'<div class="cl">PLAY IT ON ITS OWN</div>':`<div class="cl ${all?'w':'a'}">${all?'&#10003; ':''}${w} OF ${n} WON</div>`;
+  const close=kind==='sg'&&!all&&!lost?'<div class="cl">PLAY IT ON ITS OWN</div>':   /* 8.8.0 S2.3 (his pick 21 Dec): the Single = PLAY IT ON ITS OWN while it plays, green 1 OF 1 WON when won, ash 0 OF 1 WON when lost */
+   `<div class="cl ${all?'w':'a'}">${all?'&#10003; ':''}${w} OF ${n} WON</div>`;
   return `<div class="sl5 rv ${kind==='tg'?'tg':'lm'} ${all?'won':lost?'lost':''}"><div class="bd"><span>${IC[kind]}${title}</span>${odds?`<b>${odds}</b>`:''}</div><div class="dt"><span>${SLDY[dt.getUTCDay()]} · ${dt.getUTCDate()} ${SLMO[dt.getUTCMonth()]}</span>${pill}</div><div class="bx">${rows}${close}</div></div>`;}
-function slipsHTML(d){const s=slipsOf(d);if(!s)return '';const h=[s.bonus?slipCard(d,'tg',s.bonus):'',s.single?slipCard(d,'sg',s.single):'',s.banker?slipCard(d,'bk',s.banker):''].filter(x=>/class="sl5 rv \w+ won"/.test(x)).join('');   /* 8.7.0 S1.12 (Philip 20 Dec "only wins"): a slip shows only when it won */
+/* 8.8.0 S2.7: the order Banker, Single Of The Day, Telegram Bonus (his S1.12 order, Banker first) */
+function slipsHTML(d){const s=slipsOf(d);if(!s)return '';const h=[s.banker?slipCard(d,'bk',s.banker):'',s.single?slipCard(d,'sg',s.single):'',s.bonus?slipCard(d,'tg',s.bonus):''].filter(x=>/class="sl5 rv \w+ won"/.test(x)).join('');   /* 8.7.0 S1.12 (Philip 20 Dec "only wins"): a slip shows only when it won */
   return h?`<div class="sh rv">${rDay?'Yesterday\'s':'Today\'s'} slips</div>${h}<div class="sh rv" style="margin-top:20px">Predictions</div>`:'';}
 function nsHTML(d){const ns=(d.matches||[]).filter(m=>{const L=liveOf(d,m);return !L||L.st==='NS';}).sort((a,b)=>String(a.kickoff).localeCompare(String(b.kickoff))||a.n-b.n);if(!ns.length)return '';
   const yt=esc(d.video_link||'https://www.youtube.com/@MatchVision707');
   return `<div class="sh rv" style="margin-top:22px">Not started · ${ns.length}</div><div class="nsb rv"><a href="${yt}" target="_blank" rel="noopener"><svg style="color:#fff;--ytp:#E5322D"><use href="#i-yt"/></svg>Watch On YouTube</a></div>`+
    ns.map(m=>{const c=document.createElement('div');c.innerHTML=card(d,m);c.querySelectorAll('.r5,.whyx').forEach(r=>r.remove());const em=c.querySelector('.m5 em');if(em)em.remove();c.querySelectorAll('[data-card]').forEach(x=>x.removeAttribute('data-card'));
      const g=c.firstElementChild;if(g)g.insertAdjacentHTML('beforeend','<div class="nslk"><svg width="14" height="14"><use href="#i-lk"/></svg>3 picks in today\'s video on YouTube</div>');return c.innerHTML;}).join('');}
-function renderResults(){if(!feed)return;const d=(feed.days||[])[rDay];const box=$('resBox');if(!d){box.innerHTML='<div class="empty"><b>No results yet</b></div>';return;}
+function renderResults(){if(!feed)return;const d=resDay();   /* 8.8.0 S2.18 */
+ const box=$('resBox');if(!d){box.innerHTML='<div class="empty"><b>No results yet</b></div>';return;}
   const ms=(d.matches||[]).filter(m=>{const L=liveOf(d,m);return L&&L.st==='FT';});
   const fr=m=>{const L=liveOf(d,m);if(m.score&&L&&L.gh!=null&&String(m.score).replace(/\s/g,'')===`${L.gh}-${L.ga}`)return 0;const st=(m.picks||[]).slice(0,3).map((p,i)=>pickState(d,m,p,i,L));const w=st.filter(x=>x==='w'||x==='v').length,l=st.filter(x=>x==='l').length;return !l&&w?1:w?2:3;};   /* 8.4.0 #557: the members app order: correct score win, all won, some won, all lost, then kick-off */
   const rk=m=>{const L=liveOf(d,m);const st=(m.picks||[]).slice(0,3).map((p,i)=>pickState(d,m,p,i,L));const ok=x=>x==='w'||x==='v';return [fr(m)===0?0:1,-st.filter(ok).length,st.filter(x=>x==='l').length,ok(st[0])?0:1,ok(st[1])?0:1];};
@@ -615,9 +629,8 @@ function renderResults(){if(!feed)return;const d=(feed.days||[])[rDay];const box
 let cdTm=0;function countdown(d){clearInterval(cdTm);const b=$('cdBand');if(!d||!d.video_at){b.hidden=true;return;}const at=new Date(d.video_at);if(isNaN(at)){b.hidden=true;return;}
   b.hidden=false;$('cdWhen').textContent=at.toLocaleDateString([], {weekday:'long',day:'numeric',month:'short'})+' · '+at.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' your time';
   const f=()=>{let ms=at-Date.now();if(ms<=0){b.querySelector('.l').firstChild.nodeValue='TODAY\'S VIDEO';$('cdT').textContent='DROPPING NOW';return;}const h=Math.floor(ms/3600000),m=Math.floor(ms/60000)%60,sec=Math.floor(ms/1000)%60;$('cdT').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');};f();cdTm=setInterval(f,1000);}
-function render(){const days=feed.days||[];const today=new Date();const iso=today.toISOString().slice(0,10);
-  const d=days.find(x=>x.date===iso)||days[0];if(!d)return;
-  const dt=new Date(d.date+'T12:00:00Z');$('dateLong').textContent=dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+function render(){const d=todayDay();if(!d)return;   /* 8.8.0 S2.18: the visitor's own day; the header = his today */
+  $('dateLong').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
     if(d.video_link){$('watchBtn').href=d.video_link;$('thumbA').href=d.video_link;}
   {const id=(String(d.video_link||'').match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/)||[])[1];const im=$('thumbImg');const ct=feed.cards||{};const tb=ct.thumb===d.date?APP+'site/thumb.jpg?v='+encodeURIComponent(d.date+'|'+(ct.thumb_v||'')):'';const want=tb||(d.thumb?APP+d.thumb:(id?`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`:''));countdown(id?null:d);if(want)im.style.visibility='';
    if(want&&im.dataset.src!==want){im.dataset.src=want;im.onerror=()=>{im.onerror=null;if(id)im.src=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;};im.src=want;}if(want&&localStorage.getItem('mvThumb')!==want)fetch(want).then(r=>r.ok?r.blob():null).then(b=>{if(!b||b.size>400000)return;const fr=new FileReader();fr.onload=()=>{try{localStorage.setItem('mvThumbD',fr.result);localStorage.setItem('mvThumb',want);}catch(e){}};fr.readAsDataURL(b);}).catch(()=>{});}   /* 8.7.0 S1.11: the picture itself kept on the phone, so the next open shows it in the first frame with no wait */
@@ -640,7 +653,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
    to post anything there. If you win, that's when you show the win"): only the slips that fully won on the day the
    Today / Yesterday chip shows; a day with no full win shows none. */
 let WONJ=null;
-function wonDay(){const d=(typeof feed!=='undefined'&&feed&&(feed.days||[])[rDay])||null;return d&&d.date?d.date:new Date(Date.now()-rDay*864e5).toISOString().slice(0,10);}
+function wonDay(){const t=new Date();t.setDate(t.getDate()-rDay);return lday(t);}   /* 8.8.0 S2.18: the visitor's today / yesterday */
 async function wonSlips(){try{WONJ=await getJSON(APP+'join/vip.json');}catch(e){WONJ=null;}renderWon();}
 function renderWon(){try{const j=WONJ||{};const lim=wonDay();
   const nice=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
@@ -666,9 +679,9 @@ $('rChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 
 /* the bot's small site file first (fast), the full app feed if it is not there */
 async function getJSON(u){const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json();}
-function cards(){const t=Date.now()-Date.now()%600000;const day0=(feed&&feed.days&&feed.days[0]||{}).date;{const ri=$('roImg');const ok=!!(feed&&feed.cards&&day0&&feed.cards.rollover===day0);   /* 8.4.0 #549: only today's Rollover picture, never yesterday's (till then the covered card) */
-  if(ri&&ok&&!ri.dataset.on){ri.dataset.on=1;ri.onload=()=>{ri.style.display='block';ri.style.width='100%';$('roHtml').style.display='none';$('roBox').style.background='none';$('roBox').style.border='0';};ri.onerror=()=>{ri.remove();};ri.src=APP+'site/rollover.jpg?v='+t;}}[['vipImg','vip']].forEach(([id,k])=>{const im=$(id);if(!im||im.dataset.on)return;if(!(feed&&feed.cards&&day0&&feed.cards[k]===day0))return;im.dataset.on=1;   /* 8.6.0 #560: only today's VIP picture, never yesterday's */
-  im.onerror=()=>{im.onerror=null;im.src='media/'+k+'-today.jpg';};im.src=APP+'site/'+k+'.jpg?v='+t;});
+function cards(){const t=Date.now()-Date.now()%600000;const day0=((feed&&todayDay())||{}).date;   /* 8.8.0 S2.18: the visitor's day */{const ri=$('roImg');const ok=!!(feed&&feed.cards&&day0&&feed.cards.rollover===day0);   /* 8.4.0 #549: only today's Rollover picture, never yesterday's (till then the covered card) */
+  if(ri&&ok&&!ri.dataset.on){ri.dataset.on=1;ri.onload=()=>{ri.style.display='block';ri.style.width='100%';$('roHtml').style.display='none';$('roBox').style.background='none';$('roBox').style.border='0';};ri.onerror=()=>{ri.remove();};ri.src=APP+'site/rollover.jpg?v='+t;}}[['vipImg','vip']].forEach(([id,k])=>{const im=$(id);const cv=feed&&feed.cards&&feed.cards[k];if(!im||!cv||im.dataset.on===cv)return;im.dataset.on=cv;   /* 8.8.0 S2.19 (Philip 21 Dec "still showing the old card"): the bot's newest VIP picture (today's, else the last one it sent), never the old 12 Dec card */
+  im.onerror=()=>{im.onerror=null;im.src='media/'+k+'-today.jpg';};im.src=APP+'site/'+k+'.jpg?v='+encodeURIComponent(cv)+'-'+t;});
   {const wi=$('wkImg'),wv=feed&&feed.cards&&feed.cards.weekly;if(wi&&wv&&wi.dataset.v!==wv){wi.dataset.v=wv;wi.onload=()=>{$('wkWrap').style.display='';};wi.src=APP+'site/weekly.jpg?v='+encodeURIComponent(wv);}}}
 /* 8.6.0 #570 (Philip 19 Dec 20:47 "when you refresh ... it glitches"): the last data is kept on the phone and drawn in the first
    frame, then the new data comes in quietly; nothing empty while loading */
