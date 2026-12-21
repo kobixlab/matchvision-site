@@ -6,6 +6,9 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#F3F7E4">
 <link rel="icon" href="../icons/icon-192.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Match Vision"><meta property="og:title" content="Vision Premium · Match Vision">
+<meta property="og:description" content="Our safest football picks every morning, $19 a month. Every VIP result shown, wins and losses.">
+<meta property="og:image" content="https://matchvision707.com/vip/share.jpg?v=2"><meta name="twitter:card" content="summary_large_image">
 <title>Payment Received · Vision Premium</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,6 +46,9 @@ h1{font-family:var(--h);font-size:28px;line-height:1.1;margin:4px 0 0;letter-spa
 .ok{margin:0;background:#16A34A14;border:1px solid #16A34A55;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.5;color:var(--ink2)}
 .small{font-size:13px;color:var(--sub);text-align:center;line-height:1.5;margin:4px 0 0}
 .small a{color:var(--ink);font-weight:700}
+.mail{display:flex;flex-direction:column;gap:8px;margin:2px 0 0}.mail label{font-size:13px;font-weight:800;color:var(--sub)}
+.mail input{font:600 16px var(--f);padding:13px 14px;border:2px solid #0D0D0D2E;border-radius:14px;background:#fff;color:var(--ink);width:100%}
+.mail .btn{min-height:50px;font-size:15.5px;border:0;cursor:pointer;font-family:inherit}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -65,7 +71,11 @@ h1{font-family:var(--h);font-size:28px;line-height:1.1;margin:4px 0 0;letter-spa
     <a class="btn dark" href="https://t.me/MatchVision707Bot?start=whop_pm">💬 Telegram Private Message</a>
     <button class="btn ghost" type="button" id="emailBtn">✉️ Email</button>
     <p class="small" id="tgnote">Telegram opens our VIP bot: send it the email you just paid with and your access comes in seconds.</p>
-    <p class="ok" id="emailOk" hidden><b>✅ You Are All Set.</b> Your VIP games come to <b>the email you paid with</b>, every day before kick-off. The first day, check your spam folder and mark us as safe.</p>
+    <p class="ok" id="emailOk" hidden><b>✅ You Are All Set.</b> Your VIP games come to <b>the email you paid with</b>, every day before kick-off. The first ones come within <span class="eh">2 hours</span> at the latest. The first day, check your spam folder and mark us as safe.</p>
+    <form class="mail" id="mailForm" hidden novalidate><label for="mailIn">Faster: type the email you paid with</label>
+      <input id="mailIn" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="you@example.com" required>
+      <button class="btn dark" type="submit" id="mailBtn">Start My Games Now</button></form>
+    <p class="ok" id="mailOk" hidden><b>✅ Got It.</b> We start your VIP games at that email now.</p>
   </section>
 
   <!-- Telegram VIP Channel / Telegram private message -->
@@ -91,7 +101,7 @@ h1{font-family:var(--h);font-size:28px;line-height:1.1;margin:4px 0 0;letter-spa
   <section class="step" id="w-email" hidden>
     <span class="lbl">You Are All Set</span>
     <h2>Your Games Come By Email</h2>
-    <p>Your VIP games come to <b>the email you paid with</b>, every day before kick-off. The first day, check your spam folder and mark us as safe.</p>
+    <p>Your VIP games come to <b>the email you paid with</b>, every day before kick-off. The first ones come within <span class="eh">2 hours</span> at the latest. The first day, check your spam folder and mark us as safe.</p>
   </section>
 
   <!-- Telegram is our fastest (WhatsApp and Email buyers) -->
@@ -106,6 +116,11 @@ h1{font-family:var(--h);font-size:28px;line-height:1.1;margin:4px 0 0;letter-spa
 <script>
 // WhatsApp number with country code, digits only (the same one as the join page's WA).
 const WA = '';
+const CLAIM = 'https://mv-vip.matchvision707.workers.dev/api/pub/claim';   // S6.16: the members worker passes it to the bot (job B)
+fetch('https://kwabenaphill.github.io/matchvision-app/join/vip.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+  const h = +(j && j.email_hours);                 // WHOP_SITE_EMAIL_HOURS from the bot
+  if (h > 0 && h <= 72) document.querySelectorAll('.eh').forEach(function (e) { e.textContent = h === 1 ? '1 hour' : h + ' hours'; });
+}).catch(function () {});
 const way = (new URLSearchParams(location.search).get('way') || 'room').toLowerCase();
 const $ = function (id) { return document.getElementById(id); };
 if (way === 'wa' && WA) {
@@ -115,7 +130,17 @@ if (way === 'wa' && WA) {
     'Hi Match Vision, I just paid for Vision Premium on your website. Please send my VIP games to this WhatsApp number. The email I paid with: ');
 } else if (way === 'choose') {
   $('w-choose').hidden = false;
-  $('emailBtn').addEventListener('click', function () { $('emailOk').hidden = false; $('tgnote').hidden = true; this.hidden = true; });
+  $('emailBtn').addEventListener('click', function () { $('emailOk').hidden = false; $('mailForm').hidden = false; $('tgnote').hidden = true; this.hidden = true; });
+  $('mailForm').addEventListener('submit', function (e) {   // S6.16 (WEB-12): the Email choice goes to the bot with the email they paid with
+    e.preventDefault();
+    const em = $('mailIn').value.trim();
+    if (!/^[^\s@]{1,64}@[^\s@]{1,80}\.[^\s@]{2,}$/.test(em)) { $('mailIn').focus(); return; }
+    const ref = {}; new URLSearchParams(location.search).forEach(function (v, k) { if (/^(membership|receipt|payment|checkout|plan)_?id$|^session$/.test(k)) ref[k] = v.slice(0, 80); });
+    $('mailBtn').disabled = true;
+    fetch(CLAIM, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ way: 'email', email: em, ref: ref }) })
+      .then(function (r) { if (!r.ok) throw r.status; $('mailForm').hidden = true; $('mailOk').hidden = false; })
+      .catch(function () { $('mailForm').hidden = true; });   // not reached: the bot still sends the games within the hours above
+  });
 } else if (way === 'email') {
   $('w-email').hidden = false;
   $('fast').hidden = false;

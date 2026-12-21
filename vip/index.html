@@ -8,17 +8,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Match Vision">
 <meta property="og:title" content="Vision Premium · Match Vision">
-<meta property="og:description" content="Our safest picks every morning, $19 a month. Football, tennis, basketball and more. Every VIP result shown, wins and losses.">
+<meta property="og:description" content="Our safest football picks every morning, $19 a month. Every VIP result shown, wins and losses.">
 <meta property="og:url" content="https://matchvision707.com/vip/">
-<meta property="og:image" content="https://matchvision707.com/vip/share.jpg">
+<meta property="og:image" content="https://matchvision707.com/vip/share.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Vision Premium by Match Vision, $19 a month">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@matchvision707">
 <meta name="twitter:title" content="Vision Premium · Match Vision">
-<meta name="twitter:description" content="Our safest picks every morning, $19 a month. Every VIP result shown.">
-<meta name="twitter:image" content="https://matchvision707.com/vip/share.jpg">
+<meta name="twitter:description" content="Our safest football picks every morning, $19 a month. Every VIP result shown.">
+<meta name="twitter:image" content="https://matchvision707.com/vip/share.jpg?v=2">
 <meta name="theme-color" content="#F3F7E4">
 <link rel="icon" href="../icons/icon-192.png">
 <title>Vision Premium · Match Vision</title>
@@ -626,6 +626,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
 /* 7.6.0 (#463, Philip 16 Dec 02:08 style 3): pay badges + small rows for where the games come */
 .paywith{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 2px}
 .paywith button{font:700 13px Inter,system-ui,sans-serif;color:#555;border:1.5px solid #ddd;border-radius:999px;padding:6px 12px;background:#fff;cursor:pointer}
+@media (max-width:400px){.paywith{gap:6px;flex-wrap:nowrap}.paywith button{font-size:12px;padding:6px 9px;white-space:nowrap}footer .flinks{gap:8px 12px}footer .flinks button{font-size:12px;white-space:nowrap}}   /* S6.18 WEB-18: one row at 360 / 375 px */
 .paywith button.on{border:2px solid #111;background:#E2FB52;color:#111}
 .owp{margin:12px 0 2px;border:0;border-radius:14px;background:#141414;overflow:hidden}.owp[hidden],.owr[hidden]{display:none}
 .owh{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 14px;border:0;background:none;font:700 14px Inter,system-ui,sans-serif;color:#fff;cursor:pointer;justify-content:center;gap:8px;white-space:nowrap}
@@ -859,7 +860,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
     <span class="eyebrow">How It Works</span>
     <h2 class="title">From Payment To Your First Picks</h2>
     <ol class="flow">
-      <li><p><b>Pay Securely</b><span>Choose your country and the way you want to pay.</span></p></li>
+      <li><p><b>Pay Securely</b><span>Choose where you get your games, then tap Pay.</span></p></li>
       <li><p><b>Payment Confirmed</b><span>At once on Whop. Mobile Money usually within 30 minutes.</span></p></li>
       <li><p><b>Get Your Access</b><span>Telegram: your private join link. Email: you are all set.</span></p></li>
       <li><p><b>Get Picks Every Morning</b><span>Where you chose, before kick-off, every day.</span></p></li>
@@ -987,7 +988,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
 <script>
 /* ===== SETTINGS PHILIP CAN CHANGE ===== */
 const MVA = 'https://kwabenaphill.github.io/matchvision-app/';   // live data (results, pictures) comes from the Match Vision app site
-const USD_PRICE = 19;                        // the one price: 19 US dollars a month (7.3.0, was 28) (Whop, 6.8)
+let USD_PRICE = 19;                          // S6.14 WEB-24: join/vip.json price wins. The one price: 19 US dollars a month (7.3.0, was 28) (Whop, 6.8)
 // 5.2 (Philip 20 Nov): HIS OWN round price per currency. No live rate, no messy decimals. Change a number here
 // and the whole page follows it (big price, bar, Join button, chat answers). A currency that is NOT in this list
 // still follows today's rate and is rounded.
@@ -1067,10 +1068,11 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '8.7.1';   // 7.7.0 (S1.2, Philip 20 Dec): Other Ways To Pay (Binance) slides down under his pay buttons; Ghana MoMo button (switches from the bot).     // 7.6.0 (#462 #463, 16 Dec 03:00 night build): the VIP app section right under payment, pay badges, his small rows.   // 7.5.4 (#257, Philip 12 Dec 13:43 "this is an international thing"): pick times in each visitor's own time
+const PAGE_VERSION = '8.8.0';   // 7.7.0 (S1.2, Philip 20 Dec): Other Ways To Pay (Binance) slides down under his pay buttons; Ghana MoMo button (switches from the bot).     // 7.6.0 (#462 #463, 16 Dec 03:00 night build): the VIP app section right under payment, pay badges, his small rows.   // 7.5.4 (#257, Philip 12 Dec 13:43 "this is an international thing"): pick times in each visitor's own time
 // was 7.5.3:   // 7.5.3 (#247, Philip 12 Dec 12:37): the video music 20% lower
 //   // 7.5.2 (#242, Philip 12 Dec 05:29-05:32): the video without units (WE SHOW EVERY RESULT)
 // 7.5.1 (#160, Philip 9 Dec 23:03): the new full HD Vision Premium video
+let VIP_T = '05:00';   // S6.14 WEB-24: the VIP singles time, GMT (join/vip.json times.vip)
 function localHM(hm) { const t = String(hm).split(':'); const d = new Date(); d.setUTCHours(+t[0], +t[1], 0, 0);
   try { return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); } catch (e) { return hm + ' GMT'; } }
 document.querySelectorAll('time.lt').forEach(function (e) { e.textContent = localHM(e.dataset.gmt); });
@@ -1427,6 +1429,21 @@ function openTerm(id) {
   setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
 }
 document.addEventListener('click', function (e) { const b = e.target.closest('[data-goto]'); if (b) { e.preventDefault(); openTerm(b.dataset.goto); } });
+if (/^#t-(terms|refund|play|privacy)$/.test(location.hash)) openTerm(location.hash.slice(1));   // S6.17: Home's footer links open their own part
+// S6.18 (WEB-18): titles, questions and captions stay on ONE line at phone size: the font gets a little smaller only when
+// the line would wrap (never under the minimum; still too long = two lines as before, never cut). Wide screens: unchanged.
+const FIT = [['.title', 18], ['.acc summary', 12.5], ['.shot div', 12], ['.feat b', 13], ['#fine', 10.5], ['.step-h', 13]];
+function fitLines() {
+  FIT.forEach(function (f) { document.querySelectorAll(f[0]).forEach(function (el) {
+    if (!el.offsetWidth) return;
+    el.style.fontSize = ''; el.style.whiteSpace = 'nowrap';
+    let px = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > el.clientWidth + 1 && px > f[1]) { px -= 0.5; el.style.fontSize = px + 'px'; }
+    if (el.scrollWidth > el.clientWidth + 1) { el.style.whiteSpace = ''; el.style.fontSize = ''; }
+  }); });
+}
+fitLines(); addEventListener('resize', fitLines); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLines);
+$('faqMore').addEventListener('click', function () { setTimeout(fitLines, 30); });
 
 // ---------- Header line on scroll ----------
 const topbar = $('top');
@@ -1592,6 +1609,7 @@ function showRecord(list) {
   $('dots').innerHTML = wins.map(function (_, i) { return '<i data-i="' + i + '"></i>'; }).join('');
   setTimeout(function () { goCard(0, false); markCard(); startAuto(); }, 60);
   recDays = days;
+  setTimeout(fitLines, 0);   // S6.18: the Recent Wins captions on one line
   if (withImg[0]) { $('heroImg').dataset.full = MVA + withImg[0].img; $('heroImg').src = MVA + (withImg[0].sm || withImg[0].img); /* 6.9.2: the light phone copy first */ $('heroTag').textContent = 'Latest VIP Result · ' + withImg[0].won + '/' + withImg[0].of + ' Won'; }
 }
 // ---------- Every VIP day, in a list (from the numbers and the hero tiles) ----------
@@ -1682,7 +1700,7 @@ const TZ = { NG: 'Africa/Lagos', GH: 'Africa/Accra', KE: 'Africa/Nairobi', ZA: '
 
 function pickTime(code) {                              // 05:00 GMT shown in that country's own clock
   const tz = TZ[code]; if (!tz) return null;
-  const d = new Date(); d.setUTCHours(5, 0, 0, 0);
+  const d = new Date(), hm = VIP_T.split(':'); d.setUTCHours(+hm[0], +hm[1], 0, 0);   // S6.14 WEB-24: the bot's VIP time
   try { return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: tz, hour12: false }).format(d); }
   catch (e) { return null; }
 }
@@ -2079,43 +2097,129 @@ const KB = [
 ];
 // 5.10.0 S2.12 (Philip 20 Dec: "the bot inside our website ... everywhere"): the ONE shared FAQ, site/faq.json, the same
 // answers and the same strict matching as the VIP bot, with the live prices and times. Not loaded = the answers above.
-let FAQR = null;
+let FAQR = null, OLDKB = [];
 fetch(MVA + 'site/faq.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
   const e = (j && j.entries) || [];
   if (e.length >= 20 && j.rules && e.every(function (k) { return k.id && k.k && k.a && k.a.en; })) {
+    OLDKB = KB.slice();                            // S6.13 (08-17): the old answers stay for the languages faq.json has no words in yet
     FAQR = j.rules; KB.splice(0, KB.length); e.forEach(function (k) { KB.push(k); }); window.FAQ_SHARED = j.version || '1';
   }
 }).catch(function () {});
-function faqNorm(t) {
+// the bot's own word lists (mv_faqshared QW / FILL / SMALL_IDS); the ones in faq.json rules win when the bot sends them
+const FAQ_QW = ['how', 'what', 'whats', 'when', 'where', 'which', 'who', 'why', 'can', 'could', 'do', 'does', 'is', 'are', 'will',
+  'would', 'should', 'may', 'any', 'wetin', 'na', 'abeg', 'please', 'pls', 'comment', 'como', 'quand', 'combien', 'cuanto', 'quanto',
+  'est-ce', 'puis-je', 'pourquoi', 'ou'];
+const FAQ_FILL = ['please', 'the', 'a', 'an', 'my', 'your', 'me', 'you', 'sir', 'bro', 'boss', 'hi', 'hello', 'hey', 'now', 'again',
+  'and', 'is', 'it', 'no', 'yes', 'any', 'i', 'to', 'want', 'need', 'quiero', 'je', 'veux'];
+const FAQ_SMALL = ['hello', 'thanks', 'okay', 'bye', 'howareyou', 'praise'];
+function faqNorm(t) {                             // mv_faq50._norm
   t = String(t || '').toLowerCase().replace(/\u2019/g, "'").replace(/[^\p{L}\p{N}_\s%'.-]/gu, ' ');
-  return ' ' + t.split(/\s+/).filter(Boolean).map(function (w) { return FAQR.slang[w] || w; }).join(' ') + ' ';
+  return ' ' + t.split(/\s+/).filter(Boolean).map(function (w) { return FAQR.slang[w] || w; }).join(' ').split(/\s+/).filter(Boolean).join(' ') + ' ';
 }
-function faqPick(text) {                          // the VIP bot's pick (mv_faqshared.pick): unsure = null = the team answers
-  const t = faqNorm(text), ws = t.trim().split(' ');
-  if (FAQR.philip.some(function (rx) { try { return new RegExp(rx).test(t); } catch (e) { return false; } })) return null;
+function seqRatio(a, b) {                         // Python difflib.SequenceMatcher(None, a, b).ratio() (no junk: words are short)
+  if (!a.length && !b.length) return 1;
+  let m = 0; const q = [[0, a.length, 0, b.length]];
+  while (q.length) {
+    const r = q.pop(), alo = r[0], ahi = r[1], blo = r[2], bhi = r[3];
+    let bi = alo, bj = blo, bk = 0, j2 = {};
+    for (let i = alo; i < ahi; i++) {
+      const n2 = {};
+      for (let j = blo; j < bhi; j++) { if (a[i] !== b[j]) continue; const k = (j2[j - 1] || 0) + 1; n2[j] = k; if (k > bk) { bi = i - k + 1; bj = j - k + 1; bk = k; } }
+      j2 = n2;
+    }
+    if (bk) { m += bk; if (alo < bi && blo < bj) q.push([alo, bi, blo, bj]); if (bi + bk < ahi && bj + bk < bhi) q.push([bi + bk, ahi, bj + bk, bhi]); }
+  }
+  return 2 * m / (a.length + b.length);
+}
+function nearBot(w, k) {                          // mv_faq50._near: a typo in a word of 5+ letters, at most 2 letters off
+  return k.length >= 5 && Math.abs(w.length - k.length) <= 2 && seqRatio(w, k) >= 0.84;
+}
+function faqScores(t, ws) {                       // mv_faqshared.scores: [[score, entry]] best first
   const one = function (w) { const n = FAQR.df[w] || 0; return n <= 3 ? 2 : n <= 8 ? 1.5 : 1; };
-  const nr = function (x, y) { return x === y || near(x, y); };
-  let sc = [];
+  const sc = [];
   KB.forEach(function (k) {
     const got = [];
     k.k.forEach(function (kn) {
       const p = kn.split(' ');
       if (p.length > 1) {
         if (t.indexOf(' ' + kn + ' ') >= 0) got.push(3 + 0.1 * p.length);
-        else if (p.length <= 4 && p.every(function (y) { return ws.some(function (x) { return nr(x, y); }); })) got.push(2);
+        else if (p.length <= 4 && p.every(function (y) { return ws.some(function (x) { return x === y || nearBot(x, y); }); })) got.push(2);
       } else if (t.indexOf(' ' + kn + ' ') >= 0) got.push(one(kn));
-      else if (ws.some(function (x) { return near(x, kn); })) got.push(Math.min(1, one(kn)));
+      else if (ws.some(function (x) { return nearBot(x, kn); })) got.push(Math.min(1, one(kn)));
     });
-    if (got.length) { got.sort(function (a, b) { return b - a; }); sc.push([got[0] + 0.25 * ((got[1] || 0) + (got[2] || 0)), k]); }
+    if (got.length) { got.sort(function (a, b) { return b - a; }); sc.push([Math.round((got[0] + 0.25 * ((got[1] || 0) + (got[2] || 0))) * 100) / 100, k]); }
   });
   sc.sort(function (a, b) { return b[0] - a[0]; });
+  return sc;
+}
+function faqPick(text) {                          // mv_faqshared.pick: the entry, or null = not sure (the team answers, never a guess)
+  const t = faqNorm(text), ws = t.trim().split(' ').filter(Boolean);
+  if (FAQR.philip.some(function (rx) { try { return new RegExp(rx).test(t); } catch (e) { return false; } })) return null;
+  let sc = faqScores(t, ws);
   if (!sc.length) return null;
-  const cv = sc.length > 1 && FAQR.covers[[sc[0][1].id, sc[1][1].id].sort().join('|')];
-  if (cv) sc = [[Math.max(sc[0][0], sc[1][0]), cv === sc[0][1].id ? sc[0][1] : sc[1][1]]].concat(sc.slice(2));
-  if (sc.filter(function (x) { return x[0] >= 2; }).length >= 3 && sc[0][0] < 2 * sc[2][0]) return null;
-  const b = sc[0][0], n = sc.length > 1 ? sc[1][0] : 0;
-  if (b < 2 || (n && !(b - n >= 1.5 || b >= 1.6 * n))) return null;
-  return sc[0][1];
+  for (let cv; sc.length > 1 && (cv = FAQR.covers[[sc[0][1].id, sc[1][1].id].sort().join('|')]);) {   // one answer covers the other
+    sc = [[Math.max(sc[0][0], sc[1][0]), cv === sc[0][1].id ? sc[0][1] : sc[1][1]]].concat(sc.slice(2));
+  }
+  if (sc.filter(function (x) { return x[0] >= 2; }).length >= 3 && sc[0][0] < 2 * sc[2][0]) return null;   // a mixed question
+  let b = sc[0][0];
+  const k = sc[0][1], n = sc.length > 1 ? sc[1][0] : 0, sure = FAQR.sure !== false;
+  const QW = FAQR.qw || FAQ_QW, FILL = FAQR.fill || FAQ_FILL, SMALL = FAQR.small || FAQ_SMALL;
+  const short = ws.length <= 3 || (ws.length <= 7 && (String(text).replace(/https?:\/\/\S+/g, '').indexOf('?') >= 0 || QW.indexOf(ws[0]) >= 0));
+  if (sure && ws.length > 20) return null;                                        // a long message: the team reads it
+  if (sure && sc.length === 1 && b >= 1.5 && b < 2 && (ws.length <= 2 || short)) b = 2;   // "Price?", "Momo": ONE answer has the word
+  if (sure && ws.length <= 2 && b < 3) {                                          // a 1-2 word message: every word must be in this answer
+    const kw = {}; k.k.forEach(function (x) { x.split(' ').forEach(function (w) { kw[w] = 1; }); });
+    const all = ws.every(function (x) { const w = x.replace(/^[.'-]+|[.'-]+$/g, '');
+      return !w || FILL.indexOf(w) >= 0 || kw[w] || Object.keys(kw).some(function (y) { return nearBot(w, y); }); });
+    if (!all) return null;
+  }
+  if (b < 2) return null;
+  if (n && !(b - n >= 1.5 || b >= 1.6 * n)) return null;                         // two meanings
+  if (sure && b < 3 && !short) return null;                                       // one word only in a long message
+  if (sure && SMALL.indexOf(k.id) >= 0 && b < 3 && ws.length > 3) return null;    // "Hello, is it done?" is not just hello
+  return k;
+}
+// website words for answers written for the Telegram bot (WEB-9), the visitor's own clock (WEB-7), the old answers' languages (08-17)
+const BOTT = 't.me/MatchVision707Bot';
+let viaBot = false;
+function webify(s) {
+  const o = s;
+  if (/\/(start|proof|ask)\b/.test(s)) s = 'In our VIP bot ' + BOTT + ': ' + s.replace(/[^.]*\/(start|proof|ask)\b[^.]*\.\s*/g, '').trim();
+  s = s.replace(/ here (in|for) this chat/g, ' $1 our VIP bot ' + BOTT).replace(/ in this chat/g, ' in our VIP bot ' + BOTT)
+    .replace(/\b(reply|replies|answer|write to us|send us|send me|send it|send|ask us anything|ask us|check it for you)([^.?!:]*?) here\b/gi, '$1$2 in our VIP bot')
+    .replace(/ ici dans ce chat| dans ce chat| ici\b/g, ' dans notre VIP bot').replace(/ por aquí| aquí/g, ' en nuestro VIP bot').replace(/ aqui\b/g, ' no nosso VIP bot');
+  if (s !== o) viaBot = true;
+  return s;
+}
+function webTimes(s) {                            // "05:00 GMT" = the visitor's own clock, so "tell me your country" is not needed
+  if (!/\b\d{1,2}:\d{2} GMT\b/.test(s)) return s;
+  let first = true;
+  const yt = { fr: ' (votre heure)', es: ' (tu hora)', pt: ' (sua hora)' }[lang] || ' (your time)';
+  return s.replace(/\b(\d{1,2}:\d{2}) GMT\b/g, function (m, hm) { const r = localHM(hm) + (first ? yt : ''); first = false; return r; })
+    .replace(/\s*(Tell me your country|Dites-moi votre pays|Dime tu país|Diga-me o seu país)[^.!?]*[.!?]/g, '');
+}
+// the old page answer for an entry whose pay words are out of date (self-retiring: only while faq.json still has the old words)
+const WEBFIX = { localmoney: { old: /currency button/i, en: 'Your bank changes it to your own money when you pay. The price is the same for everyone: ${U} a month.',
+  fr: 'Votre banque le convertit dans votre monnaie au paiement. Le prix est le même pour tout le monde : ${U} par mois.' } };
+function answerText(k) {
+  let s = k.a[lang];
+  if (FAQR && lang !== 'en' && (!s || s === k.a.en) && k.id !== 'price') {   // 08-17: no words in this language yet = the old page words
+    const o = OLDKB.find(function (x) { return x.id === k.id && x.a[lang]; });
+    if (o) s = o.a[lang];
+  }
+  s = s || k.a.en;
+  const f = WEBFIX[k.id];
+  if (FAQR && f && f.old.test(k.a.en)) s = f[lang] || f.en;
+  return webTimes(webify(s));
+}
+// WEB-2: a country in the question is taken out before matching ("I am in Nigeria, how do I pay?" = "how do I pay?")
+function restOf(text, cc) {
+  const name = ((C.find(function (c) { return c[0] === cc; }) || [])[1]) || '';
+  const ws = (CC_WORDS[cc] || []).concat(name ? [name] : []).map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+  let t = ws.length ? String(text).replace(new RegExp('(^|[^\\p{L}])(' + ws.join('|') + ')(?![\\p{L}])', 'giu'), '$1 ') : String(text);
+  t = t.replace(/\b(i am|i'm|i’m|im|i live|i stay|i come|we are|am)\s+(in|from|at)\s*(?=[,.?!]|\s|$)/gi, ' ')
+    .replace(/^\s*(from|in)\b/i, ' ').replace(/\s*[,.]\s*(?=[,.?!])/g, '').replace(/^[\s,.]+/, '').replace(/\s+/g, ' ').trim();
+  return /[\p{L}\p{N}]/u.test(t) ? t : '';
 }
 
 function norm(t) {
@@ -2174,13 +2278,16 @@ function setLang(l) {
   $('cq').placeholder = T[l].ph;
   $('chips').innerHTML = T[l].chips.map(function (c) { return '<button type="button" data-q="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
 }
+const VIP_FROM = '2026-12-14';                    // S6.15 (WEB-15): the first VIP Singles day
+function vipRecord() {                            // only real VIP days: no old 3-slip day, no Top 10; a refund (void) is neither won nor lost
+  let W = 0, N = 0, D = 0;
+  recDays.forEach(function (r) { if (r.sof || String(r.date) < VIP_FROM) return; const v = Math.max(0, +r.void || 0); W += r.won - v; N += r.of - v; D++; });
+  return { W: W, N: N, D: D };
+}
 function fillText(s) {                            // 5.9: renamed, it was hiding the country list's own fill()
-  const p = priceOf(cur);
-  let W = 0, N = 0;
-  recDays.forEach(function (r) { W += r.won; N += r.of; });
-  if (window.MVR && window.MVR.of) { W = window.MVR.won; N = window.MVR.of; }   // 7.4.1 (Philip 7 Dec, N12): every premium pick
+  const p = priceOf(cur), r = vipRecord();
   return String(s).replace('{P}', p.text).replace(/\{U\}/g, USD_PRICE)
-    .replace('{W}', W).replace('{N}', N).replace('{R}', N ? Math.round(W * 100 / N) : 0).replace('{D}', recDays.length);
+    .replace('{W}', r.W).replace('{N}', r.N).replace('{R}', r.N ? Math.round(r.W * 100 / r.N) : 0).replace('{D}', r.D);
 }
 function action(kind) {
   const t = T[lang];
@@ -2218,12 +2325,14 @@ function ask(text) {
     let best = null, score = 0, second = 0;
     KB.forEach(function (k) { const n = hits(text, k.w); if (n > score) { second = score; score = n; best = k; } else if (n > second) second = n; });
     if (best && second && score - second < 1 && score < 2 * second) best = null;   // 7.4.0 (Philip 7 Dec): two meanings = the team answers, never a guess
-    if (FAQR) { best = faqPick(text); score = best ? 9 : 0; }    // 5.10.0 S2.12: the shared FAQ, the bot's own matching
-    // a country on its own, right after the "when" answer: just give the time there
-    if (cc && (!best || score < 1 || best.id === 'when')) {
+    const q = cc ? restOf(text, cc) : text;       // S6.13 (WEB-2): the question without the country words
+    if (FAQR) { best = q ? faqPick(q) : null; score = best ? 9 : 0; }    // 5.10.0 S2.12: the shared FAQ, the bot's own matching
+    viaBot = false;
+    // a country on its own (or a time question): just give the time there
+    if (cc && (best ? best.id === 'when' : (!FAQR || !q))) {
       const hm = pickTime(cc), name = (C.find(function (c) { return c[0] === cc; }) || [,''])[1] || '';
       if (hm) {
-        t.innerHTML = esc(fillText(KB.find(function (k) { return k.id === 'when'; }).a[lang])) +
+        t.innerHTML = esc(fillText(answerText(KB.find(function (k) { return k.id === 'when'; })))) +
           '<br><b>' + esc(hm + ' ' + (lang === 'fr' ? 'chez vous' : lang === 'es' ? 'en ' + name : lang === 'pt' ? 'em ' + name :
             lang === 'de' ? 'bei dir' : lang === 'sw' ? name : 'in ' + name)) + '</b>';
         $('msgs').scrollTop = 1e9;
@@ -2231,12 +2340,12 @@ function ask(text) {
       }
     }
     if (best && score >= 1) {
-      let a = fillText(best.a[lang] || best.a.en);
+      let a = fillText(answerText(best));
       if (best.id === 'when' && chatCC) {
         const hm = pickTime(chatCC);
         if (hm) a += ' — ' + hm + ' ' + ((C.find(function (c) { return c[0] === chatCC; }) || [,''])[1] || '');
       }
-      t.innerHTML = esc(a) + (best.act ? '<br>' + action(best.act) : '');
+      t.innerHTML = esc(a) + (best.act ? '<br>' + action(best.act) : viaBot ? '<br>' + action('talk') : '');   // S6.13: a bot step = the bot button
     } else {
       t.innerHTML = esc(T[lang].none) + '<br>' + action('talk');
     }
@@ -2285,12 +2394,28 @@ addEventListener('scroll', function () { fab.classList.toggle('show', scrollY > 
 // 5.4: the record FIRST from join/vip.json (2 KB), so the days, the cards and the numbers are there in a second
 // even on phone data. feed.json (about 700 KB) is only read afterwards, quietly, in case it is newer.
 function newest(d) { return (d && d.length) ? String(d[0].date || '') : ''; }
+// S6.14 (WEB-24): the price and the VIP time come from the bot's join/vip.json (price "$19", times.vip "05:00" GMT);
+// until the bot sends them, today's $19 and 05:00 stay.
+function applyFeed(j) {
+  j = j || {};
+  const pr = parseFloat(String(j.price || '').replace(/[^0-9.]/g, ''));
+  if (pr > 0 && pr < 10000 && pr !== USD_PRICE) {
+    const re = new RegExp('\\$' + USD_PRICE + '(?![0-9])', 'g'), wk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = wk.nextNode(); n; n = wk.nextNode()) { const v = n.nodeValue.replace(re, function () { return '$' + pr; }); if (v !== n.nodeValue) n.nodeValue = v; }
+    USD_PRICE = pr; PRICES.USD = pr; $('owAmt').textContent = '$' + USD_PRICE; render();
+  }
+  const t = String((j.times || {}).vip || '');
+  if (/^\d{1,2}:\d{2}$/.test(t) && t !== VIP_T) {
+    VIP_T = t; document.querySelectorAll('time.lt[data-gmt]').forEach(function (e) { e.dataset.gmt = t; e.textContent = localHM(t); });
+  }
+}
 let shown = '';
 fetch(MVA + 'join/vip.json', { cache: 'no-store' })
   .then(function (r) { return r.json(); })
   .then(function (j) {
     const d = (j && j.days) || [];
-    window.MVX = { t10: (j && j.t10) || [], weekly: (j && j.weekly) || [] };   // 7.2.0 (#104)
+    window.MVX = { t10: (j && j.top10_on === true && j.t10) || [], weekly: (j && j.weekly) || [] };   // 7.2.0 (#104); S6.12 (WEB-1, 10-2): Top 10 only while it is on
+    applyFeed(j);                                  // S6.14 (WEB-24)
     window.MVR = (j && j.record) || null;          // 7.4.1 (N12): VIP slip + Top 10 + weekly acca, voids out
     setPay(j && j.pay);                            // 7.7.0 (S1.2)
     if (!d.length) throw new Error('empty');
