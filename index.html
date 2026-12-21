@@ -394,7 +394,7 @@ html body .tabs button.on.lv:before{background:#FF453A!important}
 </div>
 
 <script>
-const PAGE_VERSION='9.1.0';   // 8.1.0 (#196): reads the small site file + today's softened cards from the bot
+const PAGE_VERSION='9.1.1';   // 8.1.0 (#196): reads the small site file + today's softened cards from the bot
 const APP='https://kwabenaphill.github.io/matchvision-app/';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -667,7 +667,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
    to post anything there. If you win, that's when you show the win"): only the slips that fully won on the day the
    Today / Yesterday chip shows; a day with no full win shows none. */
 let WONJ=null;
-function wonDay(){const t=vdate();t.setDate(t.getDate()-rDay);return lday(t);}   /* 8.8.0 S2.18: the visitor's today / yesterday */
+function wonDay(){const t=new Date();t.setDate(t.getDate()-rDay);return lday(t);}   /* 8.8.0 S2.18 + 9.1.1 (Philip 21 Dec 21:14 "yesterday vip win at the today's"): the visitor's real date, never the saved feed's newest day (an old copy from yesterday showed 20 Dec under Today) */
 async function wonSlips(){try{WONJ=await getJSON(APP+'join/vip.json');}catch(e){WONJ=null;}renderWon();
   try{const pr=String((WONJ&&WONJ.price)||'').trim().replace(/^\$/,'');if(/^\d{1,4}(\.\d{1,2})?$/.test(pr))$('hPrice').firstChild.nodeValue='$'+pr;}catch(e){}}   /* S6.14 WEB-24: the price from the bot's file */
 function renderWon(){try{const j=WONJ||{};const lim=wonDay();
