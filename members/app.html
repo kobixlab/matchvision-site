@@ -1364,7 +1364,7 @@ html body .mg5 .cpill.cf-g,html body .cpill.cf-g{color:#22C55E!important;border-
 html body .mg5 .cpill.cf-l,html body .cpill.cf-l{color:#DFFB51!important;border-color:rgba(223,251,81,.55)!important;background:rgba(223,251,81,.12)!important}
 html body .mg5 .cpill.cf-y,html body .cpill.cf-y{color:#FACC15!important;border-color:rgba(250,204,21,.5)!important;background:rgba(250,204,21,.12)!important}
 html body .mg5 .cpill.cf-r,html body .cpill.cf-r{color:#F97316!important;border-color:rgba(249,115,22,.55)!important;background:rgba(249,115,22,.12)!important}</style>
-<script>window.MV_VER="4.56";</script>
+<script>window.MV_VER="4.57";</script>
 <script>/* 4.37 #556: every picture keeps its space while it loads (its shape is remembered on the phone the first time it shows) */
 (function(){var R={};try{R=JSON.parse(localStorage.getItem('mvPicR')||'{}')||{};}catch(e){}var key=function(s){return String(s||'').split('?')[0].slice(-160);};
 function put(im){try{var r=R[key(im.getAttribute('src'))];if(r&&!im.style.aspectRatio)im.style.aspectRatio=r;}catch(e){}}var sv=0;
@@ -1519,13 +1519,13 @@ window.__mvTgP.then(function(){
   var g0=document.getElementById('mvGate'),uid='';try{uid=String(W.initDataUnsafe&&W.initDataUnsafe.user&&W.initDataUnsafe.user.id||'');}catch(e){}
   var mem=null;try{mem=JSON.parse(localStorage.getItem('mvMem')||'null');}catch(e){}
   if(g0&&uid&&mem&&String(mem.id)===uid&&Date.now()-(+mem.at||0)<7*864e5)g0.style.display='none';else if(g0)g0.style.display='';
-  var _shut=shut;shut=function(m,b){try{localStorage.removeItem('mvMem');localStorage.removeItem('mvPremS');}catch(e){}if(g0)g0.style.display='';_shut(m,b);};
+  var _shut=shut;shut=function(m,b){window.__mvShut=1;try{localStorage.removeItem('mvMem');localStorage.removeItem('mvPremS');}catch(e){}if(g0)g0.style.display='';_shut(m,b);};
   (function chk(){var _c=new AbortController();var _tm=setTimeout(function(){_c.abort();},12000);fetch(MV_API+'/api/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:W.initData}),cache:'no-store',signal:_c.signal})
     .finally(function(){clearTimeout(_tm);})
     .then(function(r){return r.json();}).then(function(j){
       if(j&&j.member){try{if(uid)localStorage.setItem('mvMem',JSON.stringify({id:uid,at:Date.now()}));}catch(e){}var g=document.getElementById('mvGate');if(g)g.parentNode.removeChild(g);
         var t=document.querySelector('.topr');if(t&&!document.querySelector('.vipbadge')){var b=document.createElement('span');b.className='vipbadge';b.textContent='👑 VIP MEMBER';t.appendChild(b);}
-      }else shut((j&&j.name?j.name+', y':'Y')+'our Vision Premium is not active. Join to get today\'s VIP slips, all predictions and live scores.',join);
+      }else shut((j&&j.name?j.name+', y':'Y')+'our Vision Premium is not active. Join to get today\'s VIP picks, all predictions and live scores.',join);
     }).catch(function(){window.__mvnf=(window.__mvnf||0)+1;if(window.__mvnf>=4&&document.getElementById('mvGate')){txt.textContent='Slow connection. Still trying…';bt.innerHTML='<a href="#" id="mvRetry">Try again</a>';var a=document.getElementById('mvRetry');if(a)a.onclick=function(e){e.preventDefault();txt.textContent='Loading…';bt.innerHTML='';chk();};}setTimeout(chk,1500);});})();   /* 4.28 (#473): asked again after 1.5 s. 13 Dec 12:07: a slow network keeps loading, no message */
   setInterval(function(){document.querySelectorAll('.card').forEach(function(c){var ct=c.querySelector('.ct');
     if(ct&&/Ready to send|To do now|Weekly results post|Connect|Laptop/.test(ct.textContent))c.style.display='none';});
@@ -1563,7 +1563,7 @@ try{if(!localStorage.getItem('mv_mem_moved')){for(const k of Object.keys(localSt
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.56';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.56' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.57';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.57' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -1613,7 +1613,7 @@ function mvSavedPrem(){try{const u=mvTgId();const m=JSON.parse(localStorage.getI
    every download now has a time limit, so one slow answer can never stop the next one (before: a stuck download held
    the live scores and the picks for as long as the phone waited); only one picks download at a time; the live banner
    says how fresh the scores are. */
-function fetchT(url,opt,ms){const c=new AbortController();const tm=setTimeout(()=>c.abort(),ms||20000);return fetch(url,Object.assign({},opt||{},{signal:c.signal})).finally(()=>clearTimeout(tm));}
+function fetchT(url,opt,ms){if(typeof url==='string'&&url.indexOf(MV_API+'/api/')===0&&!/\/api\/(check|pub)/.test(url)&&(!(MVH()||{})['X-Init-Data']||window.__mvShut))return Promise.resolve(new Response('{"ok":false,"member":false}',{status:403,headers:{'Content-Type':'application/json'}}));   /* S7.20 WEB-20 */const c=new AbortController();const tm=setTimeout(()=>c.abort(),ms||20000);return fetch(url,Object.assign({},opt||{},{signal:c.signal})).finally(()=>clearTimeout(tm));}
 let feedBusy=0,feedOkAt=0,afOkAt=0;
 async function loadFeed(quiet){
   if(feedBusy&&Date.now()-feedBusy<35000){if(!quiet)toast('Still loading, one moment…');return;}feedBusy=Date.now();let same=false;const _had=!!feed;
@@ -1771,7 +1771,7 @@ window.mvEvalRule=(r,L)=>evalRule(r,L);
 function pickState(p,i,m,d,L){const mk=markOf(d,m,i);if(mk)return mk;const res=(d.results&&d.results.matches||[]).find(x=>x.n===m.n);const off=res&&res.picks&&res.picks[i]&&res.picks[i].won;
   if(res&&res.picks&&res.picks[i]&&res.picks[i].void&&SET.voidWon!==false)return 'v';   // 3.76 (Philip 7 Dec, N1): money back = VOID, ash tick, never WON
   if(off===true)return 'w';if(off===false)return 'l';const e=evalRule(p.rule,L);if(e)return e;if(p.live===true)return 'w';if(p.live===false)return 'l';
-  if(L&&L.st==='FT'&&L.gh!=null){const j=settleAny(p.text,m.home,m.away,L);if(j)return j;}return null;}
+  if(L&&L.st==='FT'&&L.gh!=null){const j=settleAny(p.text,m.home,m.away,L);if(j)return j==='v'&&SET.voidWon===false?'w':j;}return null;}
 // 3.25 (Philip, 27 Oct): every kind of pick is read from its words, the same rules as the laptop (mv_settle.py):
 // "Benfica -1" (win by 2+ = won, by exactly 1 = money back, shown as won), draw no bet, combos, correct score, halves ...
 function settleAny(text,home,away,L){const gh=+L.gh,ga=+L.ga,hh=L.hh!=null?+L.hh:null,ha=L.ha!=null?+L.ha:null;
@@ -1815,11 +1815,11 @@ function settleAny(text,home,away,L){const gh=+L.gh,ga=+L.ga,hh=L.hh!=null?+L.hh
   const parts=(' '+q+' ').split(/\s(?:&|and|\+|with)\s/).map(x=>x.trim()).filter(Boolean);let r;
   if(parts.length>1&&!/win both halves/.test(q)){const rs=parts.map(x=>one(x,gh,ga,hh,ha));if(rs.includes('l'))return 'l';if(rs.includes(null))return null;return 'w';}
   if(/\bor\b/.test(q)&&!/(home or draw|draw or home|draw or away|away or draw|home or away|away or home)/.test(q)){const rs=q.split(/\bor\b/).filter(x=>x.trim()).map(x=>one(x,gh,ga,hh,ha));if(rs.includes('w'))return 'w';if(rs.length&&rs.every(x=>x==='l'))return 'l';return null;}
-  r=one(q,gh,ga,hh,ha);return r==='v'?'w':r;}
-function dayCount(d){let w=0,l=0,p=0;for(const m of d.matches||[]){const L=liveOf(m,d);(m.picks||[]).slice(0,3).forEach((pk,i)=>{const s=pickState(pk,i,m,d,L);if(s==='w')w++;else if(s==='l')l++;else p++;});}return {w,l,p};}
-function safestCount(d){let w=0,n=0;for(const m of d.matches||[]){const p=(m.picks||[])[0];if(!p)continue;const s=pickState(p,0,m,d,liveOf(m,d));if(s==='w'){w++;n++;}else if(s==='l')n++;}return {w,n};}
+  r=one(q,gh,ga,hh,ha);return r;}   /* S7.18 PREDICTIONS-23: a refund stays a refund (ash tick), never a win */
+function dayCount(d){let w=0,l=0,p=0,v=0;for(const m of d.matches||[]){const L=liveOf(m,d);(m.picks||[]).slice(0,3).forEach((pk,i)=>{const s=pickState(pk,i,m,d,L);if(s==='w')w++;else if(s==='l')l++;else if(s==='v')v++;else p++;});}return {w,l,p,v};}   /* S7.18: a refund is counted in the games, not as won (was: 'to play') */
+function safestCount(d){let w=0,n=0;for(const m of d.matches||[]){const p=(m.picks||[])[0];if(!p)continue;const s=pickState(p,0,m,d,liveOf(m,d));if(s==='w'){w++;n++;}else if(s==='l'||s==='v')n++;}return {w,n};}
 function bankerState(d){if(!d.banker||!d.banker.games)return null;if(d.results&&d.results.banker&&d.results.banker.won!=null)return d.results.banker.won?'w':'l';
-  let all=true;for(const g of d.banker.games){const m=(d.matches||[]).find(x=>x.n===g.n);if(!m)return null;const i=(m.picks||[]).findIndex(p=>p.text===(g.pick&&g.pick.text));const s=i<0?null:pickState(m.picks[i],i,m,d,liveOf(m,d));if(s==='l')return 'l';if(s!=='w')all=false;}return all?'w':null;}
+  let all=true;for(const g of d.banker.games){const m=(d.matches||[]).find(x=>x.n===g.n);if(!m)return null;const i=(m.picks||[]).findIndex(p=>p.text===(g.pick&&g.pick.text));const s=i<0?null:pickState(m.picks[i],i,m,d,liveOf(m,d));if(s==='l')return 'l';if(s!=='w'&&s!=='v')all=false;}return all?'w':null;}   /* S7.18: a refund leg never holds the Banker on WAITING */
 function koT(k,ds){const t=String(k||'').match(/^(\d{1,2}):(\d{2})$/);if(!t||!ds)return k||'';const p=String(ds).split('-');const x=new Date(Date.UTC(+p[0],+p[1]-1,+p[2],+t[1],+t[2]));const hm=String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0');const lk=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');return lk===String(ds).slice(0,10)?hm:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][x.getDay()]+' '+hm;}
 function koZ(){return new Date().getTimezoneOffset()?'your time':'GMT';}
 function koDate(m,d){const t=String(m.kickoff||'').match(/^(\d{1,2}):(\d{2})$/);if(!t)return null;const p=String(m.date||d.date).split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2],+t[1],+t[2]));}
@@ -2055,7 +2055,7 @@ function copyPicks(d){const t=['MATCH VISION · '+longDate(d.date),''].concat((d
 // ---------- Results view ----------
 function resultsView(d){if(!d)return `<div class="card"><p class="empty">No results yet.</p></div>`;const c=dayCount(d),s=safestCount(d),bk=bankerState(d);
   const wins=(d.posts||[]).filter(it=>it.group==='results'&&SET.groups.results!==false);
-  let h=`<div class="card"><div class="ct">${longDate(d.date)}</div><div class="statrow"><span>Safest picks</span><b>${s.n?`<span class="${s.w?'mvw':'mvl'}">${s.w} of ${s.n} won</span>`:'Waiting'}</b></div><div class="statrow"><span>All predictions</span><b>${c.w+c.l?`<span class="mvw">${c.w} won</span> · <span class="mvl">${c.l} lost</span>`:'Waiting'}${c.p?` · ${c.p} to play`:''}</b></div>
+  let h=`<div class="card"><div class="ct">${longDate(d.date)}</div><div class="statrow"><span>Safest picks</span><b>${s.n?`<span class="${s.w?'mvw':'mvl'}">${s.w} of ${s.n} won</span>`:'Waiting'}</b></div><div class="statrow"><span>All predictions</span><b>${c.w+c.l+c.v?`<span class="mvw">${c.w} won</span> · <span class="mvl">${c.l} lost</span>${c.v?` · <span style="color:#8E8E93">${c.v} refund</span>`:''}`:'Waiting'}${c.p?` · ${c.p} to play`:''}</b></div>
     ${d.banker&&d.banker.games?`<div class="statrow"><span>${Number(d.banker.total||0).toFixed(2)} odds banker</span><b class="${bk==='w'?'mvw':bk==='l'?'mvl':''}">${bk==='w'?'✔ WON':bk==='l'?'✖ LOST':'Waiting'}</b></div>`:''}
     ${d.results&&d.results.correct_scores!=null?`<div class="statrow"><span>Correct scores right</span><b class="${+d.results.correct_scores>0?'mvw':''}">${esc(d.results.correct_scores)}</b></div>`:''}
     ${(()=>{const p=dayPL(d);let pp=0;const px=prem&&(prem.days||[]).find(x=>x.date===d.date);if(px)pp=premPL(px);if(!p.has&&!pp)return '';const tot=p.all+p.bank+pp;
@@ -2066,7 +2066,7 @@ function resultsView(d){if(!d)return `<div class="card"><p class="empty">No resu
   if(wins.length)h+=`<div class="card"><div class="ct">Ready to send</div><div class="cs">Winning pictures from the laptop. Tap a button to post.</div>${wins.map(it=>todoRow(d,it,false)).join('')}</div>`;
   const ms=(d.matches||[]).filter(m=>mState(m,d)==='fin');const won=[],lost=[];
   for(const m of ms){const L=liveOf(m,d);const st=(m.picks||[]).slice(0,3).map((p,i)=>pickState(p,i,m,d,L));(st.some(x=>x==='l')?lost:won).push(m);}
-  const csOf=m=>{const L=liveOf(m,d);return !!(m.score&&L&&L.gh!=null&&m.score===`${L.gh}-${L.ga}`);};won.sort((a,b)=>csOf(b)-csOf(a));
+  const csOf=m=>{const L=liveOf(m,d);return !!(m.score&&L&&L.gh!=null&&m.score===`${L.gh}-${L.ga}`);};won.sort((a,b)=>csOf(b)-csOf(a)||mvRankCmp(a,b,d));lost.sort((a,b)=>mvRankCmp(a,b,d));   /* S7.17 APPS-19: the same order in both apps */
   const bk2=bankerState(d);if(d.banker&&d.banker.games&&bk2&&SET.bankerInResults!==false)h+=bankerBlock(d,bk2);
   const tdn=(d.top_picks||[]).length>0&&(d.top_picks||[]).every(g=>{const m=(d.matches||[]).find(x=>x.n===g.n);return !!m&&mState(m,d)==='fin';});if(tdn&&SET.singlesInResults!==false)h+=topPin(d,true);   // 3.71 (Philip 2 Dec #8): how the Singles went
   try{const fin=g=>{const m=findM(d,g);return !!m&&mState(m,d)==='fin';};   // 3.76 (Philip 7 Dec, N20): Results hold EVERYTHING that ended
@@ -2304,7 +2304,7 @@ const KINDN={'DC':'Win or draw','DRAW':'Draw','WIN':'Win','TEAM':'Team goals','B
 function kindName(k){if(KINDN[k])return KINDN[k];const m=/^([OU])([\d.]+)(.*)$/.exec(k);return m?(m[1]==='O'?'Over ':'Under ')+m[2]+(m[3]||' goals'):k;}
 function renderHistory(){const el=$('p-history');if(!feed){el.innerHTML='<div class="m8load"><span class="mvlg" role="img" aria-label="Match Vision"><i class="m"></i><i class="b"></i></span><div class="m8bar"><i></i></div><span>Loading…</span></div>';return;}const t=todayKey();
   const ds=days().filter(d=>inRange(d.date)).sort((a,b)=>a.date<b.date?1:-1);let sw=0,sn=0,aw=0,an=0,bw=0,bn=0,cs=0;
-  for(const d of ds){const s=safestCount(d);sw+=s.w;sn+=s.n;const c=dayCount(d);aw+=c.w;an+=c.w+c.l;const b=bankerState(d);if(b){bn++;if(b==='w')bw++;}if(d.results&&typeof d.results.correct_scores==='number')cs+=d.results.correct_scores;}
+  for(const d of ds){const s=safestCount(d);sw+=s.w;sn+=s.n;const c=dayCount(d);aw+=c.w;an+=c.w+c.l+c.v;const b=bankerState(d);if(b){bn++;if(b==='w')bw++;}if(d.results&&typeof d.results.correct_scores==='number')cs+=d.results.correct_scores;}
   const box=(lab,v,sub,i,pl)=>`<div class="sbox" style="animation-delay:${i*.04}s"><div class="bl">${lab}</div><div class="big">${v}</div><div class="sm2">${sub}</div>${pl!=null?plSm(pl):''}</div>`;
   const PL={safe:0,all:0,top:0,bank:0,prem:0};for(const d of ds){const p=dayPL(d);PL.safe+=p.safe;PL.all+=p.all;PL.top+=p.top;PL.bank+=p.bank;}if(prem)for(const x of (prem.days||[]).filter(x=>inRange(x.date)&&x.date<=t))PL.prem+=premPL(x);
   const groups=[];for(const d of days().filter(x=>x.date<=t).sort((a,b)=>a.date<b.date?1:-1)){const w=weekStart(d.date);let g=groups.find(x=>x.w===w);if(!g){g={w,ds:[]};groups.push(g);}g.ds.push(d);}const tw=weekStart(t);
@@ -2330,7 +2330,7 @@ function renderHistory(){const el=$('p-history');if(!feed){el.innerHTML='<div cl
         ${its.length?`<div class="bar"><i style="width:${Math.round(n/its.length*100)}%"></i></div><div class="b">${n} of ${its.length} posts sent</div>`:''}</button>`;}).join('')}</div>`;}).join(''):'<div class="card"><p class="empty">Days show here after their results.</p></div>'}
   ${wr.length?`<div class="sect">Win rate by kind of pick</div><div class="card">${wr.map(([k,v])=>`<div class="statrow"><span>${esc(kindName(k))}<br><small class="muted">${v.won} of ${v.of}</small></span><b class="acc">${pct(v.won,v.of)}</b></div>`).join('')}</div>`:''}
   `;}
-function recapText(){const ds=days().filter(d=>inRange(d.date));let sw=0,sn=0,aw=0,an=0,cs=0,bw=0,bn=0;for(const d of ds){const s=safestCount(d);sw+=s.w;sn+=s.n;const c=dayCount(d);aw+=c.w;an+=c.w+c.l;if(d.results&&typeof d.results.correct_scores==='number')cs+=d.results.correct_scores;const b=bankerState(d);if(b){bn++;if(b==='w')bw++;}}if(!sn)return '';
+function recapText(){const ds=days().filter(d=>inRange(d.date));let sw=0,sn=0,aw=0,an=0,cs=0,bw=0,bn=0;for(const d of ds){const s=safestCount(d);sw+=s.w;sn+=s.n;const c=dayCount(d);aw+=c.w;an+=c.w+c.l+c.v;if(d.results&&typeof d.results.correct_scores==='number')cs+=d.results.correct_scores;const b=bankerState(d);if(b){bn++;if(b==='w')bw++;}}if(!sn)return '';
   const head=recRange==='week'?"This Week's Results":recRange==='month'?`${MONTHS[new Date().getMonth()]} Results`:'All Time Results';
   const pc=(w,n)=>n?Math.round(w*100/n)+'%':'-';const link=SET.recapLink===false?'':(SET.youtube||'');const end=link?`\n\n👇 Get Tomorrow's Games:\n${link}`:'';
   const CS=cs?`🎯 Correct Scores: **${cs}**`:'',PR=`✅ Predictions: **${aw} Of ${an} Won**`,SF=`🔒 Safest Picks: **${sw} Of ${sn} Won**`,BK=bn?`💰 Bankers: **${bw} Of ${bn} Won**`:'';
@@ -3042,8 +3042,8 @@ function cardData(kind,d){const t=todayKey();
     if(!rows.length)return null;const txt=`✅ VISION PREMIUM WINS\n${longDate(td.date)}\n\n`+rows.map(r=>`✅ ${r.h} vs ${r.a}\n👉 ${r.full}${r.odds?` @ ${Number(r.odds).toFixed(2)}`:''}`).join('\n\n')+`\n\nMembers Had These Picks Before Kick-Off.`;
     const PW=(PWSTY[SET.premWinStyle]||PWSTY.gold);return {o:{kind:'prem',title:'PREMIUM WINS',sub:`${longDate(td.date)} · These picks won`,rows,total:1,acc:PW[0],accDark:PW[1],glow:'rgba(236,196,98,.22)',foot:'MATCH VISION · VISION PREMIUM',ticks:true},txt,name:`Vision Premium wins ${td.date}`};}
   if(kind==='prem'){const td=window.__premTd;if(!td)return null;const dd=dayOf(td.date);let tot=1;const rows=(td.picks||[]).map(g=>{const m=findM(dd,g);if(g.odds)tot*=g.odds;return {h:shortTeam(g.home),a:shortTeam(g.away),hc:m&&m.hc,ac:m&&m.ac,pick:shortPick(g.text),full:g.text,odds:g.odds,ko:g.kickoff};});
-    const txt=`👑 VISION PREMIUM\n${longDate(td.date)}\n\nToday's Strongest Picks Are In. 💪\n\n`+rows.map((r,i)=>`${i+1}. ${r.h} vs ${r.a}${r.ko?` (${r.ko})`:''}\n👉 ${r.full}${r.odds?` @ ${Number(r.odds).toFixed(2)}`:''}`).join('\n\n')+(tot>1?`\n\n📊 Combined odds: ${tot.toFixed(2)}`:'')+`\n\nGood Luck, Members. Let's Win Today!\nWe Meet After The Games. 🙏`;
-    return {o:{kind,title:'VISION PREMIUM',sub:`${longDate(td.date)} · Today's strongest picks`,rows,total:tot,acc:'#ECC462',accDark:'#9C8240',glow:'rgba(236,196,98,.22)',foot:'MATCH VISION · VISION PREMIUM'},txt,name:`Vision Premium ${td.date}`};}
+    const txt=`👑 VISION PREMIUM\n${longDate(td.date)}\n\nToday's Strongest Picks Are In. 💪\n\n`+rows.map((r,i)=>`${i+1}. ${r.h} vs ${r.a}${r.ko?` (${r.ko})`:''}\n👉 ${r.full}${r.odds?` @ ${Number(r.odds).toFixed(2)}`:''}`).join('\n\n')+`\n\nGood Luck, Members. Let's Win Today!\nWe Meet After The Games. 🙏`;
+    return {o:{kind,title:'VISION PREMIUM',sub:`${longDate(td.date)} · Today's strongest picks`,rows,total:1,   /* S7.18 APPS-18: singles, no total */acc:'#ECC462',accDark:'#9C8240',glow:'rgba(236,196,98,.22)',foot:'MATCH VISION · VISION PREMIUM'},txt,name:`Vision Premium ${td.date}`};}
   if(!d)return null;let rows=[],tot=1,title,sub;
   if(kind==='bankerwon'){const bk=d.banker;if(!bk||!(bk.games||[]).length||bankerState(d)!=='w')return null;let tot2=1;
     const rws=bk.games.map(gm=>{const m=(d.matches||[]).find(x=>x.n===gm.n)||{};const p=gm.pick||{};if(gm.odds)tot2*=gm.odds;return {h:shortTeam(m.home||''),a:shortTeam(m.away||''),hc:m.hc,ac:m.ac,pick:shortPick(p.text||''),full:p.text||'',odds:gm.odds||p.odds,won:true,sc:(()=>{const L=m.n?liveOf(m,d):null;return L&&L.gh!=null?`${L.gh}-${L.ga}`:'';})(),home:m.home,away:m.away};});
@@ -3133,7 +3133,7 @@ function mg5Card(m,d){const L=liveOf(m,d);const st0=L&&L.st;const tot=(d.matches
   <div class="x5split x5one ${cls}"><span><small>${sl}</small><b>${sv}</b>${m.score?`<em class="pv5${ok?' ok5':''}">${ok&&SET.csWinPill!==false?'Correct score':'Predicted'} ${esc(m.score)}${ok?'<i class="pvok"></i>':''}</em>`:''}</span></div>${ok}</div></div>
   <div class="wrs">${rows}</div></div>`;}
 matchCard=mg5Card;
-(function(){function fitAll(){document.querySelectorAll('.page.active .mg5 .gcp,.page.active .pvpk,.page.active .tmn,.page.active .c5 b,.page.active .wln b').forEach(t=>{if(!t.clientWidth||t.scrollWidth<=t.clientWidth+1)return;const nm=t.matches('.tmn'),G=nm?[...(t.parentElement||t).querySelectorAll(':scope>.tmn')]:[t],over=()=>G.some(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+1),lo=t.matches('.gcp,.pvpk')?11:9;let f=parseFloat(t.style.fontSize)||parseFloat(getComputedStyle(t).fontSize)||15.5;while(over()&&f>lo){f-=.5;G.forEach(e=>e.style.setProperty('font-size',f+'px','important'));}if(lo===11){let z=parseFloat(t.style.zoom)||1;while(over()&&z>.82){z-=.04;t.style.zoom=z;}}});}   /* 4.56 S6.6 APPS-12: the size now wins over the 17px!important style; picks, team names (both names of a row together) and league names shrink instead of being cut with ... (never two lines) */setInterval(fitAll,900);
+(function(){function fitAll(){document.querySelectorAll('.page.active .mg5 .gcp,.page.active .pvpk,.page.active .tmn,.page.active .c5 b,.page.active .wln b').forEach(t=>{if(!t.clientWidth)return;const nm=t.matches('.tmn'),G=nm?[...(t.parentElement||t).querySelectorAll(':scope>.tmn')]:[t],over=()=>G.some(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+1);if(t.dataset.fit){G.forEach(e=>{e.style.removeProperty('font-size');e.style.zoom='';delete e.dataset.fit;});}if(!over())return;G.forEach(e=>e.dataset.fit='1');const lo=t.matches('.gcp,.pvpk')?11:(nm?11:9);let f=parseFloat(getComputedStyle(t).fontSize)||15.5;   /* 4.57 (Philip 21 Dec 18:2x "why is the team text now too small and thin"): measured fresh each pass (a name shrunk once in a tight moment grew back never: Haifa, Al Hilal at 9px), team names never under 11px */while(over()&&f>lo){f-=.5;G.forEach(e=>e.style.setProperty('font-size',f+'px','important'));}if(lo===11){let z=parseFloat(t.style.zoom)||1;while(over()&&z>.82){z-=.04;t.style.zoom=z;}}});}   /* 4.56 S6.6 APPS-12: the size now wins over the 17px!important style; picks, team names (both names of a row together) and league names shrink instead of being cut with ... (never two lines) */setInterval(fitAll,900);
  new MutationObserver(()=>{mvq(fitAll);}).observe(document.documentElement,{childList:true,subtree:true});setTimeout(fitAll,60);})();
 
 
@@ -3467,7 +3467,7 @@ const _m8re=renderElite;renderElite=function(){const el=$('p-elite');if(!feed||!
   const ok=Math.max(feedOkAt||0,afOkAt||0,sv?okS:0);const old=(source!=='online'&&!sv)||!ok||Date.now()-ok>5*60e3;let html;
   if(!old&&source==='online'){try{localStorage.setItem('mvLiveOk',String(ok));}catch(_){}}
   if(!old){let _lv=false;try{_lv=days().some(d=>(d.matches||[]).some(m=>{const L=liveOf(m,d);return !!L&&['LIVE','HT'].includes(L.st);}));}catch(_){}html='<div class="mvlb k'+(_lv?'':' q')+'"><span class="mvlb-l"><span class="mvlb-d"></span>'+(_lv?'<em>LIVE</em> ':'')+'Updated '+hm(ok)+'</span></div>';}   /* 4.56 S6.8 APPS-16: red LIVE only while a game plays, else a still green dot */
-  else{const since=(ok&&source==='online')?hm(ok):(feed.updated?String(feed.updated).slice(11,16):'');
+  else{const _fu=String(feed.updated||''),_ft=Date.parse(/[zZ]$|[+-]\d\d:?\d\d$/.test(_fu)?_fu:_fu+'Z');const since=(ok&&source==='online')?hm(ok):(_fu?(isNaN(_ft)?_fu.slice(11,16):hm(_ft)):'');   /* S7.17 APPS-15: the phone's own clock, like Updated */
    html='<div class="mvlb g"><span class="mvlb-l"><span class="mvlb-d"></span>'+(since?'Not updated since '+since:'Not updated yet')+'</span><b class="mvlb-r">'+(el.dataset.busy?'UPDATING…':'REFRESH')+'</b></div>';}
   if(html!==last){el.innerHTML=html;last=html;}}catch(e){}}
  window.__mvLB=draw;setInterval(draw,3000);})();

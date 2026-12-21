@@ -1068,7 +1068,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '8.8.0';   // 7.7.0 (S1.2, Philip 20 Dec): Other Ways To Pay (Binance) slides down under his pay buttons; Ghana MoMo button (switches from the bot).     // 7.6.0 (#462 #463, 16 Dec 03:00 night build): the VIP app section right under payment, pay badges, his small rows.   // 7.5.4 (#257, Philip 12 Dec 13:43 "this is an international thing"): pick times in each visitor's own time
+const PAGE_VERSION = '8.9.0';   // 7.7.0 (S1.2, Philip 20 Dec): Other Ways To Pay (Binance) slides down under his pay buttons; Ghana MoMo button (switches from the bot).     // 7.6.0 (#462 #463, 16 Dec 03:00 night build): the VIP app section right under payment, pay badges, his small rows.   // 7.5.4 (#257, Philip 12 Dec 13:43 "this is an international thing"): pick times in each visitor's own time
 // was 7.5.3:   // 7.5.3 (#247, Philip 12 Dec 12:37): the video music 20% lower
 //   // 7.5.2 (#242, Philip 12 Dec 05:29-05:32): the video without units (WE SHOW EVERY RESULT)
 // 7.5.1 (#160, Philip 9 Dec 23:03): the new full HD Vision Premium video
@@ -1079,7 +1079,11 @@ document.querySelectorAll('time.lt').forEach(function (e) { e.textContent = loca
 (function () { const e = document.getElementById('pv'); if (e) e.textContent = PAGE_VERSION; })();   // 6.9.3: the footer shows the real page version
 (function () {
   try {
-    fetch(location.pathname + '?fresh=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+    const mine = Date.parse(document.lastModified);   // S7.20 WEB-19: ask the date first (no bytes); read the page only when it is newer
+    fetch(location.pathname + '?fresh=' + Date.now(), { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+      const srv = Date.parse((r.ok && r.headers.get('last-modified')) || '');
+      return srv > mine + 2000 ? fetch(location.pathname + '?fresh=' + Date.now(), { cache: 'no-store' }) : null;
+    }).then(function (r) { return r && r.ok ? r.text() : ''; }).then(function (t) {
       const m = t && t.match(/const PAGE_VERSION = '([0-9.]+)'/);
       if (!m || m[1] === PAGE_VERSION) return;
       let done = '';
@@ -2097,14 +2101,15 @@ const KB = [
 ];
 // 5.10.0 S2.12 (Philip 20 Dec: "the bot inside our website ... everywhere"): the ONE shared FAQ, site/faq.json, the same
 // answers and the same strict matching as the VIP bot, with the live prices and times. Not loaded = the answers above.
-let FAQR = null, OLDKB = [];
+let FAQR = null, OLDKB = [], faqAsked = false;
+function loadFaq() { if (faqAsked) return; faqAsked = true;   // S7.20 WEB-19: only when the chat opens
 fetch(MVA + 'site/faq.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
   const e = (j && j.entries) || [];
   if (e.length >= 20 && j.rules && e.every(function (k) { return k.id && k.k && k.a && k.a.en; })) {
     OLDKB = KB.slice();                            // S6.13 (08-17): the old answers stay for the languages faq.json has no words in yet
     FAQR = j.rules; KB.splice(0, KB.length); e.forEach(function (k) { KB.push(k); }); window.FAQ_SHARED = j.version || '1';
   }
-}).catch(function () {});
+}).catch(function () { faqAsked = false; }); }
 // the bot's own word lists (mv_faqshared QW / FILL / SMALL_IDS); the ones in faq.json rules win when the bot sends them
 const FAQ_QW = ['how', 'what', 'whats', 'when', 'where', 'which', 'who', 'why', 'can', 'could', 'do', 'does', 'is', 'are', 'will',
   'would', 'should', 'may', 'any', 'wetin', 'na', 'abeg', 'please', 'pls', 'comment', 'como', 'quand', 'combien', 'cuanto', 'quanto',
@@ -2354,6 +2359,7 @@ function ask(text) {
 }
 let greeted = false;
 function openChat() {
+  loadFaq();
   chat.hidden = false; fab.querySelector('.badge').hidden = true;
   if (!greeted) {
     greeted = true;
@@ -2433,6 +2439,7 @@ fetch(MVA + 'join/vip.json', { cache: 'no-store' })
         })
         .catch(function () { if (!shown) $('calRange').textContent = 'Shows When You Are Online'; });
     };
+    if (shown) return;   // S7.20 WEB-19: join/vip.json had the record = feed.json is not read (it stays the fallback)
     if ('requestIdleCallback' in window) requestIdleCallback(later, { timeout: 6000 }); else setTimeout(later, 3000);
   });
 </script>

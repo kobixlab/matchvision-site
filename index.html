@@ -285,6 +285,7 @@ html body .tabs button.on.lv:before{background:#FF453A!important}
 .sl5 .s5r .k5{display:inline-grid;place-items:center;width:41px;height:22px}.sl5 .s5r .k5 svg{width:22px;height:22px}
 .sl5 .cl{margin:12px 0 2px;padding:11px;border-radius:14px;background:#1b1b1e;border:1px solid #2c2c31;text-align:center;font:900 13px Inter,sans-serif;letter-spacing:1.4px;color:#E9C46E}
 .sl5 .cl.w{color:#22C55E;background:#0f2416;border-color:#16A34A}.sl5 .cl.a{color:#8E8E93}
+.sl5 .cl,.sl5 .cl.w,.sl5 .cl.a{background:#18181B;border-color:transparent}   /* S7.19 WEB-28 10-1: the apps' slab (S2.36) */
 /* 8.8.0 S2.17 (Philip 20 Dec "one row style everywhere"): the slip rows like both apps (4.47 S1.8/S1.9): a green left edge only on WON rows,
    the won tick 25 px, a lost row ash with the cross by the odds; S2.2 a refund = the ash tick, no green */
 .sl5 .s5r.w{border-left:4px solid #22C55E}
@@ -387,13 +388,13 @@ html body .tabs button.on.lv:before{background:#FF453A!important}
   <a class="lg" href="#"><img src="icons/icon-192.png" alt="Match Vision"></a>
   <nav><a href="vip/#t-terms">Terms</a><a href="vip/#t-refund">Refunds</a><a href="vip/#t-play">Responsible Play</a><a href="vip/#t-privacy">Privacy</a><a href="vip/#faq">FAQ</a></nav>
   <div class="age"><b>18+</b><span>18+ only. Predictions are based on data and analysis. No outcome is guaranteed.</span></div>
-  <div class="cp2">© 2026 Match Vision · Home 9.0.0</div>
+  <div class="cp2">© 2026 Match Vision · Home 9.1.0</div>
   <a class="top" href="#">Back to top ↑</a>
 </footer>
 </div>
 
 <script>
-const PAGE_VERSION='9.0.0';   // 8.1.0 (#196): reads the small site file + today's softened cards from the bot
+const PAGE_VERSION='9.1.0';   // 8.1.0 (#196): reads the small site file + today's softened cards from the bot
 const APP='https://kwabenaphill.github.io/matchvision-app/';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
