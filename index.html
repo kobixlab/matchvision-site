@@ -386,7 +386,7 @@ html body .tabs button.on.lv:before{background:#FF453A!important}
 </div>
 
 <script>
-const PAGE_VERSION='8.3.3';   // 8.1.0 (#196): reads the small site file + today's softened cards from the bot
+const PAGE_VERSION='8.8.1';   // 8.1.0 (#196): reads the small site file + today's softened cards from the bot
 const APP='https://kwabenaphill.github.io/matchvision-app/';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -584,28 +584,28 @@ function renderBonus(d){const b=d.bonus;const n=b?(b.n||(b.picks||[]).length):0;
    then the predictions; every slip ends with its closing line: x OF y WON, green with a tick when every pick won, ash when not */
 const SLMO=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'],SLDY=['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
 function slipsOf(d){if(d.slips)return d.slips;const ms=d.matches||[],R=((d.results||{}).matches)||[];const done=n=>{const m=ms.find(x=>x.n===n);const L=m&&liveOf(d,m);return !!(L&&['FT','PST','CANC'].includes(L.st));};
-  const nm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');const won=(n,t)=>{const r=R.find(x=>x.n===n);const p=r&&(r.picks||[]).find(x=>x.text===t);return p?p.won:null;};
+  const nm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');const won=(n,t)=>{const r=R.find(x=>x.n===n);const p=r&&(r.picks||[]).find(x=>x.text===t);return p?p.won:null;};const vd=(n,t)=>{const r=R.find(x=>x.n===n);const p=r&&(r.picks||[]).find(x=>x.text===t);return !!(p&&p.void);};   /* S3.10 (10-34): money back */
   const pc=p=>p==null?null:Math.round(p<=1?p*100:p);const out={};
   if(d.bonus&&(d.bonus.picks||[]).length){const rows=d.bonus.picks.map(g=>{const m=ms.find(x=>nm(x.home)===nm(g.home)&&nm(x.away)===nm(g.away));return m?{n:m.n,text:g.text,odds:g.odds,p:pc(g.p),won:g.won!=null?g.won:won(m.n,g.text),void:!!g.void}:null;});
     if(rows.every(Boolean)&&rows.every(r=>done(r.n)))out.bonus={total:d.bonus.total,picks:rows};}
-  const tp=d.top_picks||[];if(d.one_single===true&&tp.length===1&&done(tp[0].n))out.single={picks:[{n:tp[0].n,text:tp[0].text,odds:tp[0].odds,p:pc(tp[0].p),won:won(tp[0].n,tp[0].text)}]};
+  const tp=d.top_picks||[];if(d.one_single===true&&tp.length===1&&done(tp[0].n))out.single={picks:[{n:tp[0].n,text:tp[0].text,odds:tp[0].odds,p:pc(tp[0].p),won:won(tp[0].n,tp[0].text),void:vd(tp[0].n,tp[0].text)}]};
   const bk=d.banker;if(bk&&(bk.games||[]).length&&bk.games.every(g=>done(g.n)))out.banker={total:bk.total,picks:bk.games.map(g=>({n:g.n,text:(g.pick||{}).text,odds:g.odds,p:pc((g.pick||{}).p),won:won(g.n,(g.pick||{}).text)}))};
   return Object.keys(out).length?out:null;}
 function slipCard(d,kind,s){const ms=d.matches||[];const IC={tg:'<svg viewBox="0 0 240 240" style="--tgc:#fff;color:#2AABEE"><use href="#i-tg"/></svg>',
    sg:'<svg viewBox="0 0 24 24"><path d="M12 2.6l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17l-5.6 3 1.1-6.3L2.9 9.3l6.3-.9z" fill="#111"/></svg>',
    bk:'<svg viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" fill="#111"/><path d="M8.2 12.3l2.6 2.6 5-5.2" fill="none" stroke="#DFFF4F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
-  let w=0,l=0;const rows=(s.picks||[]).map((g,i)=>{const m=ms.find(x=>x.n===g.n)||{};const L=m.n?liveOf(d,m):null;const pi=(m.picks||[]).findIndex(p=>p.text===g.text);const mp=pi>=0?m.picks[pi]:null;
+  let w=0,l=0,nv=0;const rows=(s.picks||[]).map((g,i)=>{const m=ms.find(x=>x.n===g.n)||{};const L=m.n?liveOf(d,m):null;const pi=(m.picks||[]).findIndex(p=>p.text===g.text);const mp=pi>=0?m.picks[pi]:null;
     let st=g.void?'v':g.won===true?'w':g.won===false?'l':(mp?pickState(d,m,mp,pi,L):null);if(!['w','l','v'].includes(st)&&L&&L.st==='FT'&&L.gh!=null)st=settleAny(g.text||'',m.home,m.away,L)||st;   /* 8.8.0 S2.7 (Philip 20 Dec "the banker ... should never happen"): a pick the bot has not marked yet is judged from the final score, so a won Banker always shows */
-   if(st==='w'||st==='v')w++;else if(st==='l')l++;
+   if(st==='w'||st==='v')w++;else if(st==='l')l++;if(st==='v')nv++;
     const cv=g.p!=null?g.p:(mp&&mp.chance?Math.round(mp.chance*100):0);const k=cv>=80?'g':cv>=70?'':cv>=60?'y':'r';const key=`${d.date}-${kind}${i}`;const why=mp&&mp.why;
     const ic=st==='w'?'<svg><use href="#i-ok"/></svg>':st==='v'?'<svg><use href="#i-vd"/></svg>':'';const xk=st==='l'?'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#8E8E93" stroke-width="3.4" stroke-linecap="round"/></svg>':'';   /* 8.8.0 S2.2 a refund = the ash tick; S2.17 the apps' row: lost keeps the %, the cross sits by the odds */
     return `<div class="s5r${st==='w'?' w':st==='l'?' l':''}"><div class="s5t"><span class="tm">${esc(shortTeam(m.home||''))}</span><b>${L&&L.gh!=null?`${L.gh}-${L.ga}`:'vs'}</b><span class="tm">${esc(shortTeam(m.away||''))}</span><span class="sp"></span>${L&&L.st==='FT'?'<span class="ft">FT</span>':''}${ic?`<span class="k5">${ic}</span>`:cv?`<span class="c ${k}">${cv}%</span>`:''}</div>
      <div class="s5m"><span class="cr2">${crest(m.hc)}${crest(m.ac)}</span><span class="s5p">${esc(shortPk(g.text||'',m))}</span><span class="wy">${why?`<span class="whyl" data-why="${esc(key)}">Why this pick<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`:''}</span>${g.odds?`<span class="o">${Number(g.odds).toFixed(2)}</span>`:'<span></span>'}<span class="k">${xk}</span>${why&&openWhy[key]?`<div class="mvr" data-why="${esc(key)}"><div class="tt">WHY THIS PICK</div><p>${esc(why)}</p></div>`:''}</div></div>`;}).join('');
-  const n=(s.picks||[]).length,all=n>0&&w===n,lost=l>0;const dt=new Date(d.date+'T12:00:00Z');
+  const n=(s.picks||[]).length,all=n>0&&w===n&&!(kind==='sg'&&nv),lost=l>0;   /* S3.10 (10-34): a refunded Single is not a won slip (so it is not shown) */const dt=new Date(d.date+'T12:00:00Z');
   const odds=kind==='tg'?'':Number(kind==='sg'?((s.picks||[])[0]||{}).odds:s.total||0).toFixed(2)+' ODDS';
   const title={tg:'TELEGRAM BONUS',sg:'SINGLE OF THE DAY',bk:'BANKER'}[kind];
   const pill=all?'<span class="st w"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M7 12.4l3.2 3.2L17 8.8" fill="none" stroke="#22C55E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>WON</span>':lost?'<span class="st">&#10006; LOST</span>':'';
-  const close=kind==='sg'&&!all&&!lost?'<div class="cl">PLAY IT ON ITS OWN</div>':   /* 8.8.0 S2.3 (his pick 21 Dec): the Single = PLAY IT ON ITS OWN while it plays, green 1 OF 1 WON when won, ash 0 OF 1 WON when lost */
+  const close=kind==='sg'&&nv?'<div class="cl a">VOID</div>':kind==='sg'&&!all&&!lost?'<div class="cl">PLAY IT ON ITS OWN</div>':   /* 8.8.0 S2.3 (his pick 21 Dec): the Single = PLAY IT ON ITS OWN while it plays, green 1 OF 1 WON when won, ash 0 OF 1 WON when lost */
    `<div class="cl ${all?'w':'a'}">${all?'&#10003; ':''}${w} OF ${n} WON</div>`;
   return `<div class="sl5 rv ${kind==='tg'?'tg':'lm'} ${all?'won':lost?'lost':''}"><div class="bd"><span>${IC[kind]}${title}</span>${odds?`<b>${odds}</b>`:''}</div><div class="dt"><span>${SLDY[dt.getUTCDay()]} · ${dt.getUTCDate()} ${SLMO[dt.getUTCMonth()]}</span>${pill}</div><div class="bx">${rows}${close}</div></div>`;}
 /* 8.8.0 S2.7: the order Banker, Single Of The Day, Telegram Bonus (his S1.12 order, Banker first) */

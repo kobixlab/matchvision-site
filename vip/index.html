@@ -627,12 +627,12 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
 .paywith{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 2px}
 .paywith button{font:700 13px Inter,system-ui,sans-serif;color:#555;border:1.5px solid #ddd;border-radius:999px;padding:6px 12px;background:#fff;cursor:pointer}
 .paywith button.on{border:2px solid #111;background:#E2FB52;color:#111}
-.owp{margin:12px 0 2px;border:1px solid #e6e6e6;border-radius:14px;background:#fff;overflow:hidden}.owp[hidden],.owr[hidden]{display:none}
-.owh{display:flex;justify-content:space-between;align-items:center;width:100%;padding:11px 14px;border:0;background:none;font:700 13.5px Inter,system-ui,sans-serif;color:#555;cursor:pointer}
-.owh .owa{transition:transform .2s}.owh[aria-expanded="true"] .owa{transform:rotate(180deg)}
+.owp{margin:12px 0 2px;border:0;border-radius:14px;background:#141414;overflow:hidden}.owp[hidden],.owr[hidden]{display:none}
+.owh{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 14px;border:0;background:none;font:700 14px Inter,system-ui,sans-serif;color:#fff;cursor:pointer;justify-content:center;gap:8px;white-space:nowrap}
+.owh .owa{transition:transform .2s;color:#DFFB51}.owh[aria-expanded="true"] .owa{transform:rotate(180deg)}
 .owr{animation:owIn .22s ease-out}@keyframes owIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.owi{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-top:1px solid #eee;font:700 14px Inter,system-ui,sans-serif;color:#111;text-decoration:none}
-.owi small{font-weight:600;color:#888;font-size:12px}
+.owi{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-top:1px solid #FFFFFF14;font:700 14px Inter,system-ui,sans-serif;color:#fff;text-decoration:none;white-space:nowrap;gap:10px}
+.owi[hidden]{display:none}.owi small{font-weight:600;color:#A1A1AA;font-size:12px;white-space:nowrap}.owi small b{color:#ECC462;font-weight:800}
 #ways{gap:7px}
 #ways .m{padding:9px 12px;border-radius:14px;gap:11px;min-height:0}
 #ways .m small{display:none}
@@ -792,7 +792,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
         <div class="paywith" id="paywith" role="radiogroup" aria-label="Payment Method"><button type="button" data-pw="card">💳 Card</button><button type="button" data-pw="gpay">Google Pay</button><button type="button" data-pw="apay">Apple Pay</button></div>
-        <div class="owp" id="owp" hidden><button type="button" class="owh" id="owh" aria-expanded="false">🌍 Other Ways To Pay <span class="owa">▾</span></button><div class="owr" id="owr" hidden><a class="owi" id="owBin" href="https://t.me/MatchVision707Bot?start=binance" target="_blank" rel="noopener">🟡 Binance <small>USDT · Binance Pay ›</small></a></div></div>
+        <div class="owp" id="owp"><button type="button" class="owh" id="owh" aria-expanded="false">Pay With Other Ways <span class="owa">▾</span></button><div class="owr" id="owr" hidden><a class="owi" id="owBin" href="https://t.me/MatchVision707Bot?start=binance" target="_blank" rel="noopener">🟡 Binance <small>USDT · <b id="owAmt">$19</b> ›</small></a><a class="owi" id="owMomo" href="https://t.me/MatchVision707Bot?start=momo" target="_blank" rel="noopener" hidden>📱 MoMo <small>Mobile Money ›</small></a></div></div>
         <p class="agree" id="notg"><a href="https://whop.com/checkout/ch_0NjQUGmydDBwkiV/" target="_blank" rel="noopener">No Telegram? Pay here and get the picks by email</a></p>
         <p class="agree">By paying you agree to our <button data-goto="t-terms">Terms</button>, <button data-goto="t-refund">Refund Policy</button> and <button data-goto="t-play">Responsible Play</button> rules.</p>
         <p class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="safetext">Your private VIP link comes right after your payment is confirmed.</span></p>
@@ -816,8 +816,8 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
   <section id="faq">
     <h2 class="title">Everything You Need To Know</h2>
     <div class="acc" id="faqList">
-      <details><summary>How Much Is Vision Premium?</summary><div class="body"><p>$19 a month, the same price for everyone. It renews every month by itself and you can cancel any time. Select your country above to see about how much that is in your own money.</p></div></details>
-      <details><summary>How Do I Pay?</summary><div class="body"><p>Select your country, choose how to pay and where you want your games, then tap Pay. You go straight to our secure checkout on Whop: card, Google Pay or Apple Pay, no Telegram needed. You can also pay by MoMo through our VIP assistant on Telegram.</p></div></details>
+      <details><summary>How Much Is Vision Premium?</summary><div class="body"><p>$19 a month, the same price for everyone. It renews every month by itself and you can cancel any time. Your bank changes it to your own money when you pay.</p></div></details>
+      <details><summary>How Do I Pay?</summary><div class="body"><p>Choose where you want your games, then tap Pay. You go straight to our secure checkout on Whop: card, Google Pay or Apple Pay, no Telegram needed. Binance and other ways are under Pay With Other Ways.</p></div></details>
       <details><summary>When Do I Get My Join Link?</summary><div class="body"><p>Right after you pay on Whop. Telegram: one tap opens our VIP bot, send it the email you paid with and your private link comes in seconds. Email: you are all set, your games come there. Mobile Money: as soon as we confirm it (usually within 30 minutes). Your link works once, for you only.</p></div></details>
       <details><summary>When Do The Picks Come?</summary><div class="body"><p>The VIP singles come around <time class="lt" data-gmt="05:00">05:00</time> (your time), every morning before kick-off.</p></div></details>
       <details><summary>Are The Picks Guaranteed?</summary><div class="body"><p>No. No prediction is ever guaranteed and losing days can happen. We post our strongest picks based on research, and we show every result honestly, wins and losses.</p></div></details>
@@ -826,7 +826,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
       <details class="more"><summary>Is It A One-Time Payment?</summary><div class="body"><p>No. Vision Premium is $19 a month and renews by itself through Whop, so you never lose your place. Cancel any time in your Whop account and you keep the room until the end of the month you paid for. MoMo payments do not renew by themselves: we remind you before they end.</p></div></details>
       <details class="more"><summary>What Do I Get Every Day?</summary><div class="body"><p>All Match Vision picks first, a reason for every pick, up to 5 VIP singles every day, the daily rollover and the weekly acca, posted in a private room only members can see (or by email, if you choose).</p></div></details>
       <details class="more" data-recq><summary>Do You Show Losing Days?</summary><div class="body"><p>Yes. Every VIP day is in our record above, wins and losses. Tap any day to see its card.</p></div></details>
-      <details class="more"><summary>Can I Join From Any Country?</summary><div class="body"><p>Yes. Select your country and you see the price in your own money and the ways to pay from there.</p></div></details>
+      <details class="more"><summary>Can I Join From Any Country?</summary><div class="body"><p>Yes. It is $19 a month for everyone and your card works from any country. Your bank changes it to your own money.</p></div></details>
       <details class="more"><summary>Is My Payment Safe?</summary><div class="body"><p>Yes. Every payment is recorded with its reference, and we never see or keep your card details.</p></div></details>
       <details class="more"><summary>Do I Need Telegram?</summary><div class="body"><p>No. You pay on Whop and choose where your games come: the Telegram VIP Channel, a Telegram private message or Email. Telegram is our fastest: your games land the second they drop. Paying by MoMo goes through our VIP assistant on Telegram.</p></div></details>
       <details class="more"><summary>Can I Share My Join Link?</summary><div class="body"><p>No. Each link is for you only and works once. Shared links are cancelled.</p></div></details>
@@ -1003,7 +1003,13 @@ const BOT = 'https://t.me/MatchVision707Bot';
 // 6.9.9 (Philip 2 Dec 15:22, "door 1"): Telegram payers pay INSIDE the VIP bot. Their own Whop link carries their
 // Telegram, so the private VIP link comes by itself, nothing to type. A website Whop payment has no Telegram and
 // waited for an email (2 Dec: 2 paid, 1 got in). Only Email payers still pay on the page. false = 6.9.8 as it was.
-const DOOR1 = true;
+const DOOR1 = false;   // job P (Philip 21 Dec): every Pay / Join / Pay Now button opens Whop straight. true = pay inside the VIP bot (7.7.0)
+// job P: no country step, $19 for everyone, an old saved country is ignored. true = the country picker and the currency button come back
+const SHOW_COUNTRY = false;
+// job P: the VIP bot's PAY NOW opens this page as /vip/?w=<the member's own Whop link>#join. Pay and Join then use that link, so the
+// payment links to their Telegram by itself. Only an https link on whop.com (or a whop.com subdomain) is used, never any other site.
+const W = (function () { try { const u = new URL(new URLSearchParams(location.search).get('w') || '');
+  return (u.protocol === 'https:' && !u.username && !u.password && !u.port && (u.hostname === 'whop.com' || u.hostname.endsWith('.whop.com'))) ? u.href : ''; } catch (e) { return ''; } })();
 // 6.9 (Philip 1 Dec: "If the person clicks pay, just pay"): Pay goes STRAIGHT to Whop, no Telegram needed.
 // One fixed Whop link per delivery way (made by the bot, 4.28.0): Whop keeps the choice on the membership, and
 // after paying Whop sends them to paid.html, which tells them the last step for that way.
@@ -1013,7 +1019,7 @@ const WHOP = { room: 'https://whop.com/checkout/ch_0rjgdATp3SnpNJU/', pm: 'https
 function joinLinks() {   // 6.9.4 (Philip 1 Dec 19:50): every Join button goes STRAIGHT to Whop
   if (!WHOP.any) return;
   document.querySelectorAll('a[href="#join"]:not(#momoNote), a.join-go').forEach(function (a) {
-    a.classList.add('join-go'); a.href = DOOR1 ? BOT + '?start=vip_room' : WHOP.any; a.target = '_blank'; a.rel = 'noopener';
+    a.classList.add('join-go'); a.href = DOOR1 ? BOT + '?start=vip_room' : (W || WHOP.any);   // job P a.target = '_blank'; a.rel = 'noopener';
   });
   const n = document.getElementById('momoNote'); if (n) n.hidden = true;   // 6.9.9: everyone pays with Whop (no MoMo)
 }
@@ -1061,7 +1067,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '7.7.0';   // 7.7.0 (S1.2, Philip 20 Dec): Other Ways To Pay (Binance) slides down under his pay buttons; Ghana MoMo button (switches from the bot).     // 7.6.0 (#462 #463, 16 Dec 03:00 night build): the VIP app section right under payment, pay badges, his small rows.   // 7.5.4 (#257, Philip 12 Dec 13:43 "this is an international thing"): pick times in each visitor's own time
+const PAGE_VERSION = '8.7.0';   // 7.7.0 (S1.2, Philip 20 Dec): Other Ways To Pay (Binance) slides down under his pay buttons; Ghana MoMo button (switches from the bot).     // 7.6.0 (#462 #463, 16 Dec 03:00 night build): the VIP app section right under payment, pay badges, his small rows.   // 7.5.4 (#257, Philip 12 Dec 13:43 "this is an international thing"): pick times in each visitor's own time
 // was 7.5.3:   // 7.5.3 (#247, Philip 12 Dec 12:37): the video music 20% lower
 //   // 7.5.2 (#242, Philip 12 Dec 05:29-05:32): the video without units (WE SHOW EVERY RESULT)
 // 7.5.1 (#160, Philip 9 Dec 23:03): the new full HD Vision Premium video
@@ -1200,7 +1206,7 @@ function payLink() {
   const m = method && METHODS[method];
   if (m && m.link) return m.link;
   if (DOOR1 && way !== 'email') return BOT + '?start=vip_' + way;   // 6.9.9: Telegram ways pay inside the bot
-  if (method !== 'momo' && WHOP[way]) return WHOP[way];        // 6.9: straight to Whop
+  if (method !== 'momo' && WHOP[way]) return (W && way !== 'email') ? W : WHOP[way];   // 6.9: straight to Whop (job P: their own link from the bot)
   return BOT + '?start=vip_' + way;
 }
 function fitText(el, max, min) {
@@ -1277,7 +1283,7 @@ function render() {
   $('safetext').textContent = method === 'momo' ? 'Our VIP assistant on Telegram gives you the MoMo number. Send the payment screenshot there and we confirm it.'
     : (DOOR1 && way !== 'email') ? 'Pay inside our Telegram VIP bot: your private VIP link comes there by itself, nothing to type.'
     : (m && m.link) ? 'Secure checkout. Your private VIP link comes right after payment.'
-    : (method !== 'momo' && WHOP[way]) ? 'Secure checkout on Whop. No Telegram needed to pay.'
+    : (method !== 'momo' && WHOP[way]) ? 'Secure checkout on Whop.'   // job P: one line at phone size
     : 'Our VIP assistant on Telegram confirms your MoMo and sends your private link.';
   try { localStorage.setItem('vp-cc', cur[0]); localStorage.setItem('vp-way', way); } catch (e) {}
 }
@@ -1314,13 +1320,14 @@ $('methods').addEventListener('click', function (e) {
 function setPay(pay) {
   pay = pay || {};
   const pw = $('paywith');
-  if (pay.momo && !pw.querySelector('[data-pw="momo"]')) {
+  $('owMomo').hidden = !pay.momo;   // job P: MoMo = the second row under Pay With Other Ways (Binance is always first)
+  if (SHOW_COUNTRY && pay.momo && !pw.querySelector('[data-pw="momo"]')) {
     METHODS.momo.live = true; METHODS.momo.link = BOT + '?start=momo';
     const b = document.createElement('button'); b.type = 'button'; b.dataset.pw = 'momo'; b.textContent = '📱 MoMo';
     pw.prepend(b);
     method = null;                                // Ghana: MoMo first and chosen
   }
-  $('owp').hidden = !pay.binance;
+  $('owp').hidden = false;   // job P: always (Binance always listed, "let it be there")
   render();
 }
 $('owh').addEventListener('click', function () {
@@ -1358,7 +1365,7 @@ function fill() {
 }
 function openSheet() { fill(); sheet.hidden = false; lock(true); }
 function closeSheet() { if (sheet.hidden) return; sheet.hidden = true; lock(false); q.value = ''; }
-[$('picker'), $('barPrice')].forEach(function (b) { b.addEventListener('click', openSheet); });
+if (SHOW_COUNTRY) [$('picker'), $('barPrice')].forEach(function (b) { b.addEventListener('click', openSheet); });
 
 // ---------- 5.2: the small currency switcher (7 currencies, his own prices) ----------
 const cursheet = $('cursheet');
@@ -1372,7 +1379,7 @@ function fillCur() {
 }
 function openCur() { fillCur(); cursheet.hidden = false; lock(true); }
 function closeCur() { if (cursheet.hidden) return; cursheet.hidden = true; lock(false); }
-$('curbtn').addEventListener('click', openSheet);   // 5.8 (his word): every country, with the search
+if (SHOW_COUNTRY) $('curbtn').addEventListener('click', openSheet);   // 5.8 (his word): every country, with the search
 cursheet.addEventListener('click', function (e) {
   if (e.target.closest('[data-close]') || e.target === cursheet) return closeCur();
   const b = e.target.closest('button[data-cc]'); if (!b) return;
@@ -1496,8 +1503,16 @@ function startAuto() {
 $('heroTicket').addEventListener('click', function () { openViewer(0); });
 
 // ---------- Start ----------
-try { const s = localStorage.getItem('vp-cc'); const f = s && C.find(function (c) { return c[0] === s; }); if (f) cur = f; } catch (e) {}
+if (!SHOW_COUNTRY) {   // job P (WEB-29): no country step, no currency button, the saved country is not read
+  $('picker').closest('.step').style.display = 'none'; $('curbtn').style.display = 'none';
+  document.querySelector('#join .title').textContent = 'Join In 2 Simple Steps';
+  document.querySelector('#join .price .lbl').textContent = 'Step 1 · Your Price';
+  $('ways').closest('.step').querySelector('.step-h i').textContent = '2';
+}
+$('owAmt').textContent = '$' + USD_PRICE;   // job P: the Binance amount = the one price
+if (SHOW_COUNTRY) try { const s = localStorage.getItem('vp-cc'); const f = s && C.find(function (c) { return c[0] === s; }); if (f) cur = f; } catch (e) {}
 try { const w = localStorage.getItem('vp-way'); if (w && WAYS.some(function (x) { return x[0] === w; })) way = w; } catch (e) {}
+if (!DOOR1) $('notg').hidden = true;   // job P: Email is one of the ways above, the extra Whop line is not needed
 render();
 if (WA) { const w = $('wa'); w.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hello, I Want To Join Vision Premium'); w.classList.remove('off'); w.removeAttribute('aria-disabled'); w.querySelector('small').textContent = '+' + WA; }
 fetch('https://open.er-api.com/v6/latest/USD').then(function (r) { return r.json(); }).then(function (d) {
@@ -1606,7 +1621,7 @@ document.addEventListener('click', function (e) { const b = e.target.closest('[d
 // ---------- Pay Now (bar): to the country and payment part ----------
 $('barPay').addEventListener('click', function (e) {
   e.preventDefault();
-  const go = DOOR1 ? BOT + '?start=vip_room' : WHOP.any;   // 6.9.9: door 1, the VIP bot
+  const go = DOOR1 ? BOT + '?start=vip_room' : (W || WHOP.any);   // 6.9.9: door 1, the VIP bot (job P: Whop, their own link from the bot)
   if (go) { const w = window.open(go, '_blank', 'noopener'); if (!w) location.href = go; return; }   // 6.9.6 (Philip 1 Dec 21:03): STRAIGHT to Whop, every country
   $('join').scrollIntoView({ behavior: 'smooth', block: 'start' });
   setTimeout(function () { const p = $('picker'); p.classList.remove('flash'); void p.offsetWidth; p.classList.add('flash'); }, 500);
@@ -1775,7 +1790,7 @@ const KB = [
       de: 'Der Preis ist für alle gleich, {U} USD im Monat. Keine Rabattcodes, keine Gratis-Tests.',
       hi: 'कीमत सबके लिए एक जैसी है, {U} USD हर महीने। कोई छूट कोड या फ्री ट्रायल नहीं है।' } },
   { id: 'howpay', act: 'pay', w: ['how do i pay', 'how to pay', 'payment', 'pay', 'momo', 'mobile money', 'card', 'visa', 'mastercard', 'google pay', 'apple pay', 'bank', 'mpesa', 'm-pesa', 'transfer', 'payer', 'paiement', 'pagar', 'pago', 'pagamento', 'دفع', 'الدفع', 'lipa', 'malipo', 'biya', 'san owo', 'ịkwụ ụgwọ', 'bezahlen', 'zahlung', 'भुगतान'],
-    a: { en: 'Pick your country, how to pay and where you want your games, then tap Pay. You go straight to our secure Whop checkout: card, Google Pay or Apple Pay, no Telegram needed. You can also pay by MoMo through our VIP assistant.',
+    a: { en: 'Choose where you want your games, then tap Pay. You go straight to our secure Whop checkout: card, Google Pay or Apple Pay, no Telegram needed. Binance and other ways are under Pay With Other Ways.',
       fr: 'Choisissez votre pays, le moyen de paiement et où recevoir vos pronostics, puis touchez Payer. Vous allez directement sur notre paiement sécurisé Whop: carte, Google Pay ou Apple Pay, sans Telegram. Aussi MoMo via notre assistant VIP.',
       es: 'Elige tu país, cómo pagar y dónde quieres tus pronósticos, y toca Pagar. Vas directo a nuestro pago seguro en Whop: tarjeta, Google Pay o Apple Pay, sin Telegram. También MoMo con nuestro asistente VIP.',
       pt: 'Escolha o seu país, a forma de pagamento e onde quer os palpites, e toque em Pagar. Vai direto para o nosso pagamento seguro na Whop: cartão, Google Pay ou Apple Pay, sem Telegram. No Gana também Mobile Money com o nosso assistente VIP.',
@@ -2000,7 +2015,7 @@ const KB = [
   { id: 'wrongemail', act: 'talk', w: ['used the wrong email', 'wrong email address', 'wrong email', 'different email', 'another email', 'changed my email', 'email mistake', 'typed the wrong email'],
     a: { en: "Send us the email you used to pay and we will find your payment." } },
   { id: 'country', w: ['any country', 'from my country', 'outside ghana', 'from nigeria', 'from kenya', 'from uganda', 'which countries', 'my country allowed', 'i am in', 'from abroad'],
-    a: { en: "Yes. Members join from any country. Select yours above to see the price in your money." } },
+    a: { en: "Yes. Members join from any country. It is $19 a month for everyone and your card works from any country." } },
   { id: 'cancel', w: ['cancel', 'unsubscribe', 'stop my subscription', 'stop subscription', 'stop the renewal', 'end my subscription'],
     a: { en: "Cancel any time in your Whop account." } },
   { id: 'aftercancel', w: ['what happens when i cancel', 'after i cancel', 'if i cancel', 'when i cancel'],
