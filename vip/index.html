@@ -693,7 +693,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
       <div class="chip"><span class="dot"></span>Vision Premium · Private VIP Room</div>
       <h1>Stop Guessing. <em>Get Our Top Safest Picks</em> Every Day.</h1>
       <div class="vbox" id="vbox">
-        <video id="vvid" muted autoplay loop playsinline preload="none" poster="video/poster.jpg?v=8.6.1" data-src="video/vision-premium.mp4?v=8.6.1"></video>
+        <video id="vvid" muted autoplay loop playsinline preload="none" poster="video/poster.jpg?v=8.6.1" data-src="video/vision-premium-phone.mp4?v=8.6.2"></video>
         <button class="vsound" id="vsound" type="button"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4Z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></i>Tap For Sound</button>
         <div class="vnote" id="vnote">Playing On Mute · Starts Over With Sound</div>
       </div>
@@ -2062,6 +2062,46 @@ const KB = [
   { id: 'thanks', w: ['thank you', 'thanks', 'thank u', 'thx', 'appreciate'],
     a: { en: "You are welcome. We are if you need anything else." } }
 ];
+// 5.10.0 S2.12 (Philip 20 Dec: "the bot inside our website ... everywhere"): the ONE shared FAQ, site/faq.json, the same
+// answers and the same strict matching as the VIP bot, with the live prices and times. Not loaded = the answers above.
+let FAQR = null;
+fetch(MVA + 'site/faq.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+  const e = (j && j.entries) || [];
+  if (e.length >= 20 && j.rules && e.every(function (k) { return k.id && k.k && k.a && k.a.en; })) {
+    FAQR = j.rules; KB.splice(0, KB.length); e.forEach(function (k) { KB.push(k); }); window.FAQ_SHARED = j.version || '1';
+  }
+}).catch(function () {});
+function faqNorm(t) {
+  t = String(t || '').toLowerCase().replace(/\u2019/g, "'").replace(/[^\p{L}\p{N}_\s%'.-]/gu, ' ');
+  return ' ' + t.split(/\s+/).filter(Boolean).map(function (w) { return FAQR.slang[w] || w; }).join(' ') + ' ';
+}
+function faqPick(text) {                          // the VIP bot's pick (mv_faqshared.pick): unsure = null = the team answers
+  const t = faqNorm(text), ws = t.trim().split(' ');
+  if (FAQR.philip.some(function (rx) { try { return new RegExp(rx).test(t); } catch (e) { return false; } })) return null;
+  const one = function (w) { const n = FAQR.df[w] || 0; return n <= 3 ? 2 : n <= 8 ? 1.5 : 1; };
+  const nr = function (x, y) { return x === y || near(x, y); };
+  let sc = [];
+  KB.forEach(function (k) {
+    const got = [];
+    k.k.forEach(function (kn) {
+      const p = kn.split(' ');
+      if (p.length > 1) {
+        if (t.indexOf(' ' + kn + ' ') >= 0) got.push(3 + 0.1 * p.length);
+        else if (p.length <= 4 && p.every(function (y) { return ws.some(function (x) { return nr(x, y); }); })) got.push(2);
+      } else if (t.indexOf(' ' + kn + ' ') >= 0) got.push(one(kn));
+      else if (ws.some(function (x) { return near(x, kn); })) got.push(Math.min(1, one(kn)));
+    });
+    if (got.length) { got.sort(function (a, b) { return b - a; }); sc.push([got[0] + 0.25 * ((got[1] || 0) + (got[2] || 0)), k]); }
+  });
+  sc.sort(function (a, b) { return b[0] - a[0]; });
+  if (!sc.length) return null;
+  const cv = sc.length > 1 && FAQR.covers[[sc[0][1].id, sc[1][1].id].sort().join('|')];
+  if (cv) sc = [[Math.max(sc[0][0], sc[1][0]), cv === sc[0][1].id ? sc[0][1] : sc[1][1]]].concat(sc.slice(2));
+  if (sc.filter(function (x) { return x[0] >= 2; }).length >= 3 && sc[0][0] < 2 * sc[2][0]) return null;
+  const b = sc[0][0], n = sc.length > 1 ? sc[1][0] : 0;
+  if (b < 2 || (n && !(b - n >= 1.5 || b >= 1.6 * n))) return null;
+  return sc[0][1];
+}
 
 function norm(t) {
   return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -2163,6 +2203,7 @@ function ask(text) {
     let best = null, score = 0, second = 0;
     KB.forEach(function (k) { const n = hits(text, k.w); if (n > score) { second = score; score = n; best = k; } else if (n > second) second = n; });
     if (best && second && score - second < 1 && score < 2 * second) best = null;   // 7.4.0 (Philip 7 Dec): two meanings = the team answers, never a guess
+    if (FAQR) { best = faqPick(text); score = best ? 9 : 0; }    // 5.10.0 S2.12: the shared FAQ, the bot's own matching
     // a country on its own, right after the "when" answer: just give the time there
     if (cc && (!best || score < 1 || best.id === 'when')) {
       const hm = pickTime(cc), name = (C.find(function (c) { return c[0] === cc; }) || [,''])[1] || '';
