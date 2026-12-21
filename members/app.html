@@ -1364,7 +1364,7 @@ html body .mg5 .cpill.cf-g,html body .cpill.cf-g{color:#22C55E!important;border-
 html body .mg5 .cpill.cf-l,html body .cpill.cf-l{color:#DFFB51!important;border-color:rgba(223,251,81,.55)!important;background:rgba(223,251,81,.12)!important}
 html body .mg5 .cpill.cf-y,html body .cpill.cf-y{color:#FACC15!important;border-color:rgba(250,204,21,.5)!important;background:rgba(250,204,21,.12)!important}
 html body .mg5 .cpill.cf-r,html body .cpill.cf-r{color:#F97316!important;border-color:rgba(249,115,22,.55)!important;background:rgba(249,115,22,.12)!important}</style>
-<script>window.MV_VER="4.64";</script>
+<script>window.MV_VER="4.65";</script>
 <script>/* 4.37 #556: every picture keeps its space while it loads (its shape is remembered on the phone the first time it shows) */
 (function(){var R={};try{R=JSON.parse(localStorage.getItem('mvPicR')||'{}')||{};}catch(e){}var key=function(s){return String(s||'').split('?')[0].slice(-160);};
 function put(im){try{var r=R[key(im.getAttribute('src'))];if(r&&!im.style.aspectRatio)im.style.aspectRatio=r;}catch(e){}}var sv=0;
@@ -1563,7 +1563,7 @@ try{if(!localStorage.getItem('mv_mem_moved')){for(const k of Object.keys(localSt
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.64';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.64' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.65';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.65' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -2104,7 +2104,7 @@ function plU(s,o){if(s!=='w'&&s!=='l')return null;o=Number(o);if(!(o>1))return n
 function dayPL(d){const r={safe:0,all:0,top:0,bank:0,nod:0,has:false};for(const m of d.matches||[]){const L=liveOf(m,d);(m.picks||[]).slice(0,3).forEach((pk,i)=>{const s=pickState(pk,i,m,d,L);if(s!=='w'&&s!=='l')return;const u=plU(s,pk.odds);if(u==null){r.nod++;return;}r.has=true;r.all+=u;if(i===0)r.safe+=u;});}
   for(const g of d.top_picks||[]){const m=(d.matches||[]).find(x=>x.n===g.n);const u=plU(pickStateOf(d,m,g.text),g.odds);if(u!=null)r.top+=u;}
   const bk=bankerState(d);if(bk&&d.banker&&Number(d.banker.total)>1){r.bank+=bk==='w'?Number(d.banker.total)-1:-1;r.has=true;}return r;}
-function premRecWN(x){const dx=dayOf(x.date);if(!(x.mode==='singles'||(String(x.date)>='2026-12-14'&&!(x.picks||[]).some(g=>g.slip))))return premSlipRec(x);let w=0,n=0;for(const g of x.picks||[]){const r=g.void?'v':(g.won!=null?g.won:premWon(g,dx));if(r==null)continue;n++;if(r===true)w++;}return {w,n};}   /* S8.17 APPS-20: Records count a VIP Singles day (from 14 Dec) single by single; a refund is one of the picks, never a win */
+function premRecWN(x){const dx=dayOf(x.date);if(!(x.mode==='singles'||(String(x.date)>='2026-12-14'&&!(x.picks||[]).some(g=>g.slip))))return premSlipRec(x);let w=0,n=0;for(const g of x.picks||[]){const r=g.void?'v':(g.won!=null?g.won:premWon(g,dx));if(r==null)continue;n++;if(r===true||r==='v')w++;}return {w,n};}   /* S10.4 (Philip 21 Dec 23:1x "fix it everywhere"): a money-back pick counts as won, like the VIP result card and the VIP record. S8.17 APPS-20: Records count a VIP Singles day (from 14 Dec) single by single; a refund is one of the picks, never a win */
 function premPL(x){return premSlipRec(x).u;}
 /* 4.32 #503: Premium in parts (same counting as premSlipRec): the Top 10 slip alone, the VIP slips = the rest */
 function premParts(x){const all=premSlipRec(x).u;const dx=dayOf(x.date);let t10=0,t10n=0;const T=x.top10||[];
@@ -3413,14 +3413,14 @@ const _tk8=premTicketHTML;premTicketHTML=function(td){let h=_tk8(td);const P=(td
  if(!td||td.mode!=='singles'||!P.length||P.some(g=>g.slip)||(typeof SET!=='undefined'&&SET&&SET.vipSinglesCard===false))return h;
  try{const d=dayOf(td.date);let w=0,u=0,fin=0;window.__vsgU=window.__vsgU||{};
   const st=P.map(g=>{const s=d?premState(g,d):(g.won===true?'w':g.won===false?'l':null);if(s==='w'||s==='v'||s==='l')fin++;
-   const uu=s==='w'?((g.void?1:(g.odds||1))-1):s==='l'?-1:0;if(s==='w'&&!g.void)w++;u+=uu;return [s,uu];});
+   const uu=s==='w'?((g.void?1:(g.odds||1))-1):s==='l'?-1:0;if(s==='w'||s==='v')w++;u+=uu;return [s,uu];});   /* S10.4: TODAY'S RECORD counts a money-back pick as won, like the posted card */
   const done=fin===P.length;
   P.forEach((g,i)=>{const s=st[i][0],uu=st[i][1];const _k=P.slice(0,i).filter(x=>x.text===g.text).length;/* 4.56 (Philip 21 Dec): two picks with the same words (BTTS - Yes) each keep their own units */window.__vsgU[td.date+'|'+g.text+(_k?'#'+_k:'')]=done||s==='w'||s==='l'||s==='v'?(s==='v'?'0.00 U':(uu>0?'+':uu<0?'\u2212':'')+Math.abs(uu).toFixed(2)+' U'):'1 UNIT';});
   const crown='<svg viewBox="0 0 30 26"><path fill="'+(done?'#E9C46E':'#111')+'" d="M1 6l7 7 7-12 7 12 7-7-3 18H4z"/></svg>';
   h=h.replace(/<div class="vt2([^"]*)">/,(_,c)=>`<div class="vt2${c} vsg${done?' vsgr'+(u>0.0001?' vplus':''):''}" data-vsg="${esc(td.date)}">`);
   h=h.replace(/<div class="vh">[\s\S]*?<\/b><\/div>/,`<div class="vh"><span class="vc">${crown}${done?'VIP RESULTS':'VIP SINGLES'}</span>${done?`<span class="vsw">${P.every(g=>g.void)?'REFUND':w+'/'+P.length+' WON'}</span>`:`<b>${P.length} ${P.length===1?'PICK':'PICKS'}</b>`}</div>`);
   h=h.replace(/<span class="pill [^"]*vst">[\s\S]*?<\/span>/,done?'':'<span class="pill wait vst vsgp">SINGLES</span>');
-  const PR=(typeof feed!=='undefined'&&feed&&feed.premium_record)||{};const wr=PR.pct!=null?PR.pct+'%':'';
+  const wr=done&&P.length?Math.round(100*st.filter(x=>x[0]==='w'||x[0]==='v').length/P.length)+'%':'';   /* S10.2 (Philip 21 Dec "4 out of 5 ... win rate of 68?"): WIN RATE = this day's picks, not the all-time record */
   /* 4.48 S2.20 (Philip 21 Dec "bring it at the top ... even the games hasn't started", his pick 3 "TODAY + TODAY'S RECORD"): the boxes under the band
      from the start, units so far (0.00 U before kick-off) + n/m WON, no WIN RATE box on this card; the posted picture stays as it is */
   if(typeof SET!=='undefined'&&SET&&SET.vipBoxesTop===false)h=h.replace(/<div class="vft">[\s\S]*?<\/em><\/div>/,done?`<div class="vsgb"><div><small>TODAY</small><b class="${u>0.0001?'':'neg'}">${u>0.0001?'+':u<-0.0001?'\u2212':''}${Math.abs(u).toFixed(2)} U</b></div>${wr?`<div><small>WIN RATE</small><b>${wr}</b></div>`:''}</div>`:'');
