@@ -1364,7 +1364,7 @@ html body .mg5 .cpill.cf-g,html body .cpill.cf-g{color:#22C55E!important;border-
 html body .mg5 .cpill.cf-l,html body .cpill.cf-l{color:#DFFB51!important;border-color:rgba(223,251,81,.55)!important;background:rgba(223,251,81,.12)!important}
 html body .mg5 .cpill.cf-y,html body .cpill.cf-y{color:#FACC15!important;border-color:rgba(250,204,21,.5)!important;background:rgba(250,204,21,.12)!important}
 html body .mg5 .cpill.cf-r,html body .cpill.cf-r{color:#F97316!important;border-color:rgba(249,115,22,.55)!important;background:rgba(249,115,22,.12)!important}</style>
-<script>window.MV_VER="4.59";</script>
+<script>window.MV_VER="4.60";</script>
 <script>/* 4.37 #556: every picture keeps its space while it loads (its shape is remembered on the phone the first time it shows) */
 (function(){var R={};try{R=JSON.parse(localStorage.getItem('mvPicR')||'{}')||{};}catch(e){}var key=function(s){return String(s||'').split('?')[0].slice(-160);};
 function put(im){try{var r=R[key(im.getAttribute('src'))];if(r&&!im.style.aspectRatio)im.style.aspectRatio=r;}catch(e){}}var sv=0;
@@ -1563,7 +1563,7 @@ try{if(!localStorage.getItem('mv_mem_moved')){for(const k of Object.keys(localSt
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.59';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.59' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.60';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.60' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -3425,7 +3425,8 @@ const _tk8=premTicketHTML;premTicketHTML=function(td){let h=_tk8(td);const P=(td
      from the start, units so far (0.00 U before kick-off) + n/m WON, no WIN RATE box on this card; the posted picture stays as it is */
   if(typeof SET!=='undefined'&&SET&&SET.vipBoxesTop===false)h=h.replace(/<div class="vft">[\s\S]*?<\/em><\/div>/,done?`<div class="vsgb"><div><small>TODAY</small><b class="${u>0.0001?'':'neg'}">${u>0.0001?'+':u<-0.0001?'\u2212':''}${Math.abs(u).toFixed(2)} U</b></div>${wr?`<div><small>WIN RATE</small><b>${wr}</b></div>`:''}</div>`:'');
   else{const _bx=`<div class="vsgb vsgt"><div><small>TODAY</small><b class="${u>0.0001?'':u<-0.0001?'neg':'zero'}">${u>0.0001?'+':u<-0.0001?'\u2212':''}${Math.abs(u).toFixed(2)} U</b></div><div><small>TODAY'S RECORD</small><b>${w}/${P.length} WON</b></div></div>`;
-   h=h.replace(/<div class="vft">[\s\S]*?<\/em><\/div>/,'').replace(/(<div class="vh">[\s\S]*?<\/div>)/,x=>x+_bx);}
+   h=h.replace(/<div class="vft">[\s\S]*?<\/em><\/div>/,'');   /* 4.60 (Philip 21 Dec 20:5x "the date and single should come before today and today's record"): the boxes go under the date row */
+   h=/<div class="vsub">[\s\S]*?<\/div>/.test(h)?h.replace(/(<div class="vsub">[\s\S]*?<\/div>)/,x=>x+_bx):h.replace(/(<div class="vh">[\s\S]*?<\/div>)/,x=>x+_bx);}
  }catch(e){}return h;};
 (function(){function vu(){document.querySelectorAll('.vt2.vsg[data-vsg] .bkr[data-vip] .o').forEach(o=>{const r=o.closest('.bkr');const c=r.closest('.vt2');
   const _k=[...c.querySelectorAll('.bkr[data-vip]')].filter(x=>x.dataset.vip===r.dataset.vip).indexOf(r);const t=(window.__vsgU||{})[c.dataset.vsg+'|'+r.dataset.vip+(_k>0?'#'+_k:'')];if(!t)return;let s=o.querySelector('.vsgu');if(s&&s.textContent===t)return;
@@ -3448,7 +3449,7 @@ const stOf=(m,d)=>{const L=liveOf(m,d);return L&&['LIVE','HT'].includes(L.st)?'l
 function cardSheet(d,m,vip){openSheet(`<div class="m8sheet">${mvCard(m,d,(d.matches||[]).length,true)}</div>${vip?`<div class="m8vip"><span>👑 VIP PICK</span><b>${esc(vip)}</b></div>`:''}<div class="btn-row" style="margin-top:12px"><button class="btn-half w100" data-a="m8close">Close</button></div>`,e=>{if(e.target.closest('[data-a=m8close]'))closeSheet();});}
 /* Home: his order */
 const M8L='<div class="m8load"><span class="mvlg" role="img" aria-label="Match Vision"><i class="m"></i><i class="b"></i></span><div class="m8bar"><i></i></div><span>Loading…</span></div>';
-(function(){function fitTop(){const b=document.querySelector('.app-top .bn');if(!b||!b.clientWidth)return;if(b.scrollWidth<=b.clientWidth+1)return;let z=parseFloat(b.style.zoom)||1;while(b.scrollWidth>b.clientWidth+1&&z>.5){z-=.04;b.style.zoom=z;}}setInterval(fitTop,700);window.addEventListener('resize',fitTop);})();
+(function(){function fitTop(){const b=document.querySelector('.app-top .bn');if(!b||!b.clientWidth)return;if(b.scrollWidth<=b.clientWidth+1)return;let z=parseFloat(b.style.zoom)||1;while(b.scrollWidth>b.clientWidth+1&&z>.5){z-=.04;b.style.zoom=z;}}setInterval(fitTop,700);window.addEventListener('resize',fitTop);/* 4.60 (Philip 21 Dec "when you open it, it blinks"): the title was drawn big, then shrunk up to 0.7 s later and the page jumped; now it is fitted before the first frame */try{const _ro=new ResizeObserver(fitTop);const _w=()=>{const b=document.querySelector('.app-top .bn');if(!b)return requestAnimationFrame(_w);_ro.observe(b);_ro.observe(b.parentElement);new MutationObserver(fitTop).observe(document.querySelector('.app-top'),{childList:true,subtree:true,characterData:true});fitTop();};_w();}catch(e){}})();
 const _m8re=renderElite;renderElite=function(){const el=$('p-elite');if(!feed||!prem){el.innerHTML=M8L;return;}if(!feed.premium_lock)feed.premium_lock=1;_m8re();};
 /* 4.29 (#478, Philip 16 Dec 15:03 "when I click on VIP, it says loading ... till forever"): the VIP picks were asked
    once; one failed or stuck request left VIP on Loading for good. Now: asked again every few seconds (4 s, up to 15 s)
@@ -3680,7 +3681,7 @@ html body .vt2.vsg .vsgb.vsgt{margin:12px 16px 2px!important;width:auto!importan
 html body .vt2.vsg .vsgb.vsgt b.zero{color:#fff!important}
 /* 4.48 S2.5: the S1.8 looks from the style sheet, so opening the app writes nothing per row (same look as 4.47) */
 .m18 .bkr .pvhd > :last-child:not(.pvti){display:flex!important;justify-content:center;align-items:center;flex:none;box-sizing:border-box;width:58px;min-width:58px}
-body.m18 .page .bkr.bkr.bkr:has(> .pvhd .leg.won){border-left:4px solid #22C55E!important}
+body.m18 .page .bkr.bkr.bkr:has(> .pvhd .leg.won){border-left:4px solid #22C55E!important}body.m18 .page .bkr.bkr.bkr:has(> .pvhd .leg.vw){border-left:4px solid #22C55E!important}body.m18 .page .bkr.bkr.bkr:has(> .pvhd .leg.lost){border-left:4px solid #4A4A50!important}html body .leg.vw.vw.vw{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23B4B4BA'/%3E%3Cpath d='M7 12.4l3.2 3.2L17 8.8' fill='none' stroke='%2318181B' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important}/* 4.60 (Philip 21 Dec 20:4x "if a game is lost ... the dark ash glow at the left side ... refund ... glow at the left side, make it green, but it should have the tick ... a little bit more white ash"): won green edge, refund green edge + light ash tick, lost dark ash edge */
 .m18 .bkr > .o{position:relative}
 .m18 .bkr:not(.tv6):has(> .pvhd > :last-child:not(.pvti)) > .o{left:7px}   /* the measured S1.8 place of the standard row (the script still checks every row) */
 html body.m18 .page .bkr > .o .m18o{position:relative}
