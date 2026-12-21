@@ -1363,7 +1363,7 @@ html body .mg5 .cpill.cf-g,html body .cpill.cf-g{color:#22C55E!important;border-
 html body .mg5 .cpill.cf-l,html body .cpill.cf-l{color:#DFFB51!important;border-color:rgba(223,251,81,.55)!important;background:rgba(223,251,81,.12)!important}
 html body .mg5 .cpill.cf-y,html body .cpill.cf-y{color:#FACC15!important;border-color:rgba(250,204,21,.5)!important;background:rgba(250,204,21,.12)!important}
 html body .mg5 .cpill.cf-r,html body .cpill.cf-r{color:#F97316!important;border-color:rgba(249,115,22,.55)!important;background:rgba(249,115,22,.12)!important}</style>
-<script>window.MV_VER="4.46";</script>
+<script>window.MV_VER="4.48";</script>
 <script>/* 4.37 #556: every picture keeps its space while it loads (its shape is remembered on the phone the first time it shows) */
 (function(){var R={};try{R=JSON.parse(localStorage.getItem('mvPicR')||'{}')||{};}catch(e){}var key=function(s){return String(s||'').split('?')[0].slice(-160);};
 function put(im){try{var r=R[key(im.getAttribute('src'))];if(r&&!im.style.aspectRatio)im.style.aspectRatio=r;}catch(e){}}var sv=0;
@@ -1500,7 +1500,7 @@ function run(){document.querySelectorAll(".bds .pill,.vft em,.vtk .th > span,.bk
 var q=0;function go(){if(q)return;q=requestAnimationFrame(function(){q=0;try{run();}catch(e){}});}
 new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("DOMContentLoaded",go);})();</script>
 </head>
-<body>
+<body class="m18">
 <div id="mvGate"><div class="gbox"><span class="mvlg" id="mvGateLogo" role="img" aria-label="Match Vision"><i class="m"></i><i class="b"></i></span><h1 id="mvGateH" style="display:none">VISION PREMIUM</h1><p id="mvGateTxt">Loading…</p>
 <div class="gbar" id="mvGateSp"><i></i></div><div id="mvGateBtn"></div></div></div>
 <script>
@@ -1556,7 +1556,7 @@ new MutationObserver(go).observe(document.documentElement,{childList:true,subtre
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.46';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.46' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.48';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.48' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -1568,7 +1568,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 let toastT;function toast(t,ms=2600){const el=$('toast');el.textContent=t;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),ms);}
 
 // ---------- Dates (Sure Stake) ----------
-const pad=n=>String(n).padStart(2,'0');const keyOf=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;const todayKey=()=>{const a=keyOf(new Date()),g=new Date().toISOString().slice(0,10);return g>a?g:a;};
+const pad=n=>String(n).padStart(2,'0');const keyOf=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;const todayKey=()=>keyOf(new Date());   /* 4.48 S2.18 (Philip 21 Dec "the time and everything will be in their time"): the phone's own date, never the GMT date */
 const dateOf=k=>{const [y,m,d]=String(k).split('-').map(Number);return new Date(y,(m||1)-1,d||1);};
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const longDate=k=>{const d=dateOf(k);return `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;};
@@ -1698,7 +1698,7 @@ async function afDay(k){const key=await afKey();if(!key)throw new Error('no key'
   const j=await r.json();const er=j.errors&&(Array.isArray(j.errors)?j.errors:Object.values(j.errors));if(er&&er.length)throw new Error(String(er[0]));return (j.response||[]).map(afFixP).filter(Boolean);}
 let liveBusy=false,liveBusyAt=0;
 async function liveTick(force){if(liveBusy&&Date.now()-liveBusyAt>90000)liveBusy=false;   /* 3.85: never stuck */
-  if(!SET.live||liveBusy||!feed||!navigator.onLine||document.hidden)return;const t=todayKey(),want=new Set([t,addDays(t,-1)]);const ds=new Set();
+  if(!SET.live||liveBusy||!feed||!navigator.onLine||document.hidden)return;const t=todayKey(),want=new Set([t,addDays(t,-1)]);{const g=new Date().toISOString().slice(0,10);if(g>t)want.add(g);}   /* 4.48 S2.18: the GMT day too while it is ahead */const ds=new Set();
   for(const d of days())for(const m of d.matches||[])if(want.has(m.date||d.date)&&!(m.live&&['FT','CANC','PST'].includes(m.live.st)))ds.add(m.date||d.date);   /* 3.58 (F77): the laptop's postponed is final */
   if(!ds.size)return;liveBusy=true;liveBusyAt=Date.now();let ok=false;const sg=()=>{try{return JSON.stringify([...ds].map(k=>((AFD[k]&&AFD[k].games)||[]).map(g=>[g.id,g.st,g.gh,g.ga,g.hh,g.ha,g.min])));}catch(e){return Math.random()+'';}};const sig0=sg();
   /* 3.66: a game LIVE or at half time = look every 30 s (SET.fast), otherwise every SET.every minute */
@@ -1706,7 +1706,7 @@ async function liveTick(force){if(liveBusy&&Date.now()-liveBusyAt>90000)liveBusy
   const win=(()=>{const n=Date.now();try{for(const d of days())for(const m of d.matches||[]){let ko=null;try{ko=+koDate(m,d);}catch(e){}if(ko&&n>=ko-10*60e3&&n<=ko+150*60e3&&!(m.live&&['FT','CANC','PST'].includes(m.live.st)))return true;}}catch(e){}return false;})();const wait=(SET.fast!==false&&(on||win))?(window.MV_AF_MS||15e3)-500:(SET.every||1)*60e3;
   try{for(const k of ds){if(force||!AFD[k]||Date.now()-AFD[k].at>=wait){try{AFD[k]={at:Date.now(),games:await afDay(k)};ok=true;afOkAt=Date.now();}catch(e){AFD[k]=Object.assign({games:[]},AFD[k]||{},{at:Date.now(),err:String(e.message||e).slice(0,60)});}}}
     for(const k of Object.keys(AFD))if(!want.has(k))delete AFD[k];store.set('mv_app_afd',JSON.stringify(AFD));}finally{liveBusy=false;}
-  if(ok&&!force&&sg()===sig0)ok=false;   /* 4.20: nothing changed = nothing drawn again */
+  if(ok&&sg()===sig0)ok=false;   /* 4.20: nothing changed = nothing drawn again; 4.47 S1.7 (Philip 20 Dec "blinking ... when you click in between the apps"): also when coming back to the app (it redrew every page, 320 pictures on Ranked) */
   if(ok&&!subRender&&!$('sheet').classList.contains('open'))refresh(true);else if(ok&&subRender)rerenderSub();}
 const RANK={NS:0,PST:1,LIVE:2,HT:2,NF:3,CANC:3,FT:4};
 /* 3.85 (#207): how fresh the live scores are, on the live banner: newest of the phone's own look and the laptop's update */
@@ -2089,7 +2089,7 @@ const cPill=p=>{const v=cPct(p);return (v&&SET.showChance!==false)?`<span class=
 const cfOf=(d,m,text)=>{const p=(((m||{}).picks)||[]).find(x=>x&&x.text===text);return p?p.chance:null;};
 function pinRow(d,m,text,odds,s,sg,cf){const gr=sg&&(s==='l'||(s==='v'&&SET.voidWon===false));   // 3.57 (Philip, 14 Nov): sg = Singles card: lost grey, postponed last
   const L=m&&m.n?liveOf(m,d):null;   // 3.40 (Philip): every row = 2 short lines, no wasted space
-  return `<div class="bkr one${gr?' pklost':''}"${m&&m.n?` data-pin="${m.n}" data-dk="${d.date}"`:''}>${pinCrests(m)}<span class="t"><b><span class="pkn">${esc(shortPk(text,m))}</span>${cPill(cf!=null?cf:cfOf(d,m,text))}</b><small class="rowl"><span class="tmn">${esc(shortTeam((m&&m.home)||''))}</span>${L&&L.gh!=null?`<b class="sc ${mState(m,d)==='live'?'lv':''}">${L.gh}-${L.ga}</b>`:'<i class="vsx">vs</i>'}<span class="tmn">${esc(shortTeam((m&&m.away)||''))}</span>${m&&m.n?statePill(L,m):''}</small></span>${sg&&s==='v'&&SET.voidWon===false?'<span class="o" style="font-size:11px;color:#8C8C94">POSTPONED</span>':odds?`<span class="o"${gr?' style="color:#8C8C94"':''}>${Number(odds).toFixed(2)}</span>`:''}${sg&&s==='l'?'<span class="leg" style="color:#8C8C94">✕</span>':sg&&s==='v'&&SET.voidWon===false?'<span class="leg" style="color:#8C8C94">⏸</span>':legMark(s)}</div>`;}
+  return `<div class="bkr one${gr?' pklost':''}"${m&&m.n?` data-pin="${m.n}" data-dk="${d.date}"`:''}>${pinCrests(m)}<span class="t"><b><span class="pkn">${esc(shortPk(text,m))}</span>${cPill(cf!=null?cf:cfOf(d,m,text))}</b><small class="rowl"><span class="tmn">${esc(shortTeam((m&&m.home)||''))}</span>${L&&L.gh!=null?`<b class="sc ${mState(m,d)==='live'?'lv':''}">${L.gh}-${L.ga}</b>`:'<i class="vsx">vs</i>'}<span class="tmn">${esc(shortTeam((m&&m.away)||''))}</span>${m&&m.n?statePill(L,m):''}</small></span>${sg&&s==='v'&&SET.voidWon===false?'<span class="o" style="font-size:11px;color:#8C8C94">POSTPONED</span>':odds?`<span class="o"${gr?' style="color:#8C8C94"':''}>${Number(odds).toFixed(2)}</span>`:''}${sg&&s==='l'?legMark('l')/* 4.48 S2.17: the standard cross, it takes the % place (it sat on the odds) */:sg&&s==='v'&&SET.voidWon===false?'<span class="leg" style="color:#8C8C94">⏸</span>':legMark(s)}</div>`;}
 const pinCrests=m=>m&&m.home?`<span class="pcr">${crestHTML(m.hc,m.home)}${crestHTML(m.ac,m.away)}</span>`:'';   // 3.38: team badges, like the posts
 // 3.46 (Philip, 9 Nov): PROFIT AND LOSS, 1 unit on every pick as a single at its own odds: won = odds - 1, lost = -1,
 // no odds = not counted. Correct scores are never counted. Total = all picks + banker + Vision Premium.
@@ -2133,7 +2133,8 @@ function weeklyBlock(wk){if(!wk||!(wk.games||[]).length)return '';let w=0,n=0;  
   const sday=k=>{try{const x=dateOf(k);return DAYS[x.getDay()].slice(0,3).toUpperCase()+' '+x.getDate();}catch(e){return '';}};
   const body=wk.games.map(g=>{const d=dayOf(g.date);const m=d?findM(d,g):null;const s=g.void&&SET.voidWon!==false?'v':g.won===true?'w':g.won===false?'l':(d&&m?premState(g,d):null);if(s){n++;if(s!=='l')w++;}
     const row=d&&m?pinRow(d,m,g.text,g.odds,s,false,g.p):pinRow(null,{home:g.home,away:g.away,hc:g.hc,ac:g.ac},g.text,g.odds,s,false,g.p);
-    return row.replace('<span class="t"><b>','<span class="t"><b><span class="cpill" style="margin:0 6px 0 0">'+esc(sday(g.date))+'</span>');}).join('');
+    const _why=g.why||g.reason||g.fact||'';   /* 4.48 S2.15 (Philip 20 Dec "On the VIP app, you should have fact"): his reason per leg */
+    return row.replace('<div class="bkr one','<div data-wkw="'+esc(_why)+'" class="bkr one').replace('<span class="t"><b>','<span class="t"><b><span class="cpill" style="margin:0 6px 0 0">'+esc(sday(g.date))+'</span>');}).join('');
   const N=wk.games.length,all=n===N&&w===n;const res=all&&((feed&&feed.site_weekly)||[]).find(x=>x.date===wk.week);
   return `<div class="sechd" style="margin:0 0 8px"><span class="sect goldc" style="margin:0">👑 VIP Weekly Acca · ${esc(longDate(wk.week))}</span></div><div class="bkcard ${all?'won':''}"><div class="bkh col"><b style="white-space:nowrap">👑 VIP WEEKLY ACCA ${Number(wk.total||0).toFixed(2)}</b><span class="pill ${all?'won':n>w?'lost':'wait'}">${all?'WON':n>w?'\u2716 LOST':'WAITING'}</span></div>${body}</div>${res&&res.img?`<img src="${esc(res.img)}" alt="VIP Weekly Acca result" style="width:100%;border-radius:14px;margin:8px 0 0">`:''}<div style="height:12px"></div>`;}
 function bonusBlock(d){const b=d&&d.bonus;if(!b||!(b.picks||[]).length)return '';let w=0,n=0,tot=1;   // 3.74 (Philip 6 Dec): TELEGRAM BONUS; 3.77 (#118, Philip 8 Dec): all won = TELEGRAM BONUS WON + the total odds pill
@@ -2497,7 +2498,7 @@ function renderElite(){const el=$('p-elite');const head=`<div class="sechd" styl
     if(td)body+=top10Block(td,premDone(td))+rollHTML(td);if(td&&SET.premList!==false&&(td.picks||[]).some(g=>g.slip)){/* 13 Dec: the live ticket above shows the slips */}
     else if(td&&SET.premList!==false&&SET.vipOneCard===false){   /* 4.27 (#454, Philip 16 Dec 00:52 "you were showing the VIP ticket twice"): the card above is the only one */const dd=dayOf(td.date);let tot=1,w=0,l=0;const n=(td.picks||[]).length;const rows=(td.picks||[]).map(g=>{const m=dd?findM(dd,g):null;if(g.odds)tot*=g.odds;const s=dd?premState(g,dd):(g.won===true?'w':g.won===false?'l':null);if(s==='w'||s==='v')w++;if(s==='l')l++;return dd&&m?pinRow(dd,m,g.text,g.odds,s):`<div class="bkr one"><span class="t"><b>${esc(g.text)}</b><small>${esc(g.home)} vs ${esc(g.away)}${g.kickoff?' · '+esc(koT(g.kickoff,g.date)):''}</small></span>${g.odds?`<span class="o">${Number(g.odds).toFixed(2)}</span>`:''}${legMark(s)}</div>`;}).join('');const st=l?'l':(n&&w===n?'w':null);if(td.date!==t)body+=`<div class="sechd" style="margin:0 0 8px"><span class="sect goldc" style="margin:0">👑 ${td.date===t?"Today's picks · live":longDate(td.date)}</span></div><div class="bkcard ${st==='w'?'won':st==='l'?'lost':''}"><div class="bkh col"><b style="white-space:nowrap">👑 VISION PREMIUM</b><span class="pill ${st==='w'?'won':'wait'}">${w}/${n} WON</span></div>${rows}</div>`;}
     else if(!td)body+='<div class="card"><p class="empty">No Vision Premium picks yet.</p></div>';
-    body+=weeklyBlock(prem.weekly);   // 3.74 (Philip 6 Dec)
+    {const _w=weeklyBlock(prem.weekly);const _l=_w.includes('class="pill lost"');body=(_l||SET.weeklyTop===false)?body+_w:_w+body;}   // 3.74 (Philip 6 Dec); 4.48 S2.15 ("when everything is green ... at the top of the VIP ... one lost ... move it to the down")
     // 3.53 (C2): join post, refund terms and members list moved to the Members side
     if(0)body+=`<div class="sect">Earlier days</div><div class="card" style="padding:4px 16px">${ds.filter(x=>x!==td).slice(0,14).map(x=>premEarlier(x,t)).join('')||'<p class="empty">Nothing yet.</p>'}</div>`;}
   else if(eliteView==='members'){const list=memFilter==='due'?all.filter(isDue):memFilter==='exp'?all.filter(isExp):all;const mon=t.slice(0,7);let paid=0;for(const m of all)for(const p of m.payments||[])if((p.date||'').slice(0,7)===mon)paid+=Number(p.ghs)||GHS(Number(p.amount)||price*(Number(p.months)||1),p.currency||p.cur,p.date);
@@ -3151,7 +3152,7 @@ matchCard=mg5Card;
    const d=dayOf(r.dataset.dk);const m=d?(d.matches||[]).find(x=>String(x.n)===String(r.dataset.m)):null;if(!m)return;
    const L=(typeof liveOf==='function')?liveOf(m,d):null;const P=m.picks||[];const pi=pickOf(m,r.dataset.vip);const p=P[pi]||{};
    const cv=Math.round((p.chance||0)*100);const k=cv>=80?'cg':cv>=70?'cl':cv>=60?'cy':'cr';
-   const s=r.classList.contains('rw')?'w':r.classList.contains('rl')?'l':'';
+   const s=r.dataset.rv?'v':r.classList.contains('rw')?'w':r.classList.contains('rl')?'l':'';
    const tn0=n=>{const x=(typeof shortTeam==='function')?shortTeam(n):n;return window.mvPF?mvPF(x):x;};
    /* 4.19 (Philip 14 Dec 16:42 "show the live score always ... make it red ... if the name is long, cut it"): a game that
       has a score shows it between the names (red while live), the names cut short so the score always fits */
@@ -3159,7 +3160,7 @@ matchCard=mg5Card;
    const tn=n=>{let x=String(tn0(n)||'');if(!hsc)return x;const y=x.replace(/\b(FC|SC|CF|AFC|FK|SK|AC|AS|CD|SV|BK|IF)\b\.?/gi,'').replace(/\s+/g,' ').trim();if(y)x=y;if(x.length>11){const w=x.split(' ');x=w[0].length>=4?w[0]:w.slice(0,2).join(' ');}return x;};
    const mid=hsc?`<b class="sc${lvc?' lv':''}">${L.gh}-${L.ga}</b>`:'<i class="vsx">vs</i>';
    const roll=!!r.closest('.rl2');
-   const h=`<div class="bkr one tv6 ${roll?'rlx':'vpx'}" data-pv="1" data-rf="1" data-pin="${m.n}" data-m="${m.n}" data-dk="${r.dataset.dk}" data-vip="${esc(r.dataset.vip)}"><span class="pvhd"><span class="pvtm"><span class="tmn">${esc(tn(m.home))}</span>${mid}<span class="tmn">${esc(tn(m.away))}</span></span>${statePill(L,m).replace('class="pill','class="pill pvti')}${cv?`<span class="cpill ${k} pvpc">${cv}%</span>`:''}</span><span class="pcr">${(r.querySelector('.tcr')||{}).innerHTML||''}</span><span class="pvb"><span class="pvl1"><b class="pvpk">${esc(p.text||r.dataset.vip)}</b></span></span><span class="o">${(r.querySelector('.tod')||{}).textContent||''}</span>${legMark(s)}</div>`;
+   const h=`<div class="bkr one tv6 ${roll?'rlx':'vpx'}" data-pv="1" data-rf="1" data-pin="${m.n}" data-m="${m.n}" data-dk="${r.dataset.dk}" data-vip="${esc(r.dataset.vip)}"><span class="pvhd"><span class="pvtm"><span class="tmn">${esc(tn(m.home))}</span>${mid}<span class="tmn">${esc(tn(m.away))}</span></span>${statePill(L,m).replace('class="pill','class="pill pvti').replace('>LIVE ','>').replace('class="pill pvti live">HT<','class="pill pvti pvht">HT<').replace('class="pill pvti wait">FT<','class="pill pvti wait pvft">FT<')/* 4.48 S2.17 the same time pill as every row */}${cv?`<span class="cpill ${k} pvpc">${cv}%</span>`:''}</span><span class="pcr">${(r.querySelector('.tcr')||{}).innerHTML||''}</span><span class="pvb"><span class="pvl1"><b class="pvpk">${esc(p.text||r.dataset.vip)}</b></span></span><span class="o">${(r.querySelector('.tod')||{}).textContent||''}</span>${legMark(s)}</div>`;
    let w=r.previousElementSibling;if(!(w&&w.classList.contains('v6wrap'))){w=null;}
    if(!w){w=document.createElement('div');w.className='bkcard v6wrap';r.before(w);}
    r.remove();w.insertAdjacentHTML('beforeend',h);
@@ -3174,7 +3175,8 @@ matchCard=mg5Card;
    M.forEach(([k,sw,cw,f])=>{if(sw>cw+1)k.style.setProperty('font-size',Math.max(12.5,Math.floor(f*cw/sw*2)/2)+'px','important');k.dataset.fit=cw+'|'+k.textContent;});});
   /* #347: "Why this pick" under EVERY pick: banker, Top 10, Ranked, bonus, single (the pinned rows) */
   document.querySelectorAll('.bkr[data-rk]:not([data-dk])').forEach(r=>{const dk=rkDay(r);if(dk){r.dataset.dk=dk;r.dataset.pin=r.dataset.rk;}});
-  document.querySelectorAll('.bkr[data-pin][data-dk]').forEach(r=>{const m=mOf(r.dataset.dk,r.dataset.pin);const pk=r.querySelector('.pvpk');const host=r.querySelector('.pvb');if(!m||!pk||!host)return;
+  document.querySelectorAll('.bkr[data-wkw]').forEach(r=>{const host=r.querySelector('.pvb');if(host&&r.dataset.wkw)put2(host,'wk|'+(r.dataset.dk||'')+'|'+((r.querySelector('.pvpk')||{}).textContent||''),r.dataset.wkw);});   /* 4.48 S2.15 */
+  document.querySelectorAll('.bkr[data-pin][data-dk]').forEach(r=>{if(r.dataset.wkw)return;const m=mOf(r.dataset.dk,r.dataset.pin);const pk=r.querySelector('.pvpk');const host=r.querySelector('.pvb');if(!m||!pk||!host)return;
    const i=pickOf(m,pk.textContent);const p=(m.picks||[])[i];if(p&&p.why)put2(host,r.dataset.dk+'|'+r.dataset.pin+'|'+i+'|b',p.why);});
   document.querySelectorAll('.mg5[data-m][data-dk]').forEach(c=>{const m=mOf(c.dataset.dk,c.dataset.m);if(!m)return;
    [...c.querySelectorAll('.wpr')].slice(0,3).forEach((r,i)=>{const p=(m.picks||[])[i];if(p&&p.why)put(r,c.dataset.dk+'|'+c.dataset.m+'|'+i,p.why);});});
@@ -3202,8 +3204,8 @@ matchCard=mg5Card;
   const sub=kind==='t10'?'':`<div class="bds"><span>${dt?DY[dt.getDay()]+' · '+dt.getDate()+' '+MO[dt.getMonth()]:''}</span>${ps?`<span class="pill bdp${allw?' bdw':''}">${allw?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#111" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}${esc(ps)}</span>`:''}</div>`;
   h.outerHTML=`<div class="bdh ${T[0]}"><span class="bdt">${T[1]}<span class="bdx">${T[2]}</span></span><b>${esc(right)}</b></div>`+sub;c.classList.add('bnd','bnd-'+kind);
   /* 4.44 #573 (Philip 19 Dec, his pick: green when it won, ash when it lost): the closing line like the Single of the Day */
-  if((kind==='tg'||kind==='bk')&&SET.slipClose!==false&&!c.querySelector(':scope > .t573')){const L2=[...c.querySelectorAll('.leg')];const W2=L2.filter(x=>x.matches('.won,.vw')).length,X2=L2.filter(x=>x.matches('.lost')||!!x.closest('.pklost')).length;
-   if(L2.length&&W2+X2===L2.length){const ln=`<div class="t10f t573 ${W2===L2.length?'w':'a'}">${W2===L2.length?'\u2713 ':''}${W2} OF ${L2.length} WON</div>`;const bt=c.querySelector(':scope > button');if(bt)bt.insertAdjacentHTML('beforebegin',ln);else c.insertAdjacentHTML('beforeend',ln);}}});}
+  if((kind==='tg'||kind==='bk'||kind==='sg')&&SET.slipClose!==false&&!c.querySelector(':scope > .t573')){const L2=[...c.querySelectorAll('.leg')];const W2=L2.filter(x=>x.matches('.won,.vw')).length,X2=L2.filter(x=>x.matches('.lost')||!!x.closest('.pklost')).length;
+   if(L2.length&&W2+X2===L2.length){const ln=`<div class="t10f t573 ${W2===L2.length?'w':'a'}">${W2===L2.length?'\u2713 ':''}${W2} OF ${L2.length} WON</div>`;const bt=c.querySelector(':scope > button');if(bt)bt.insertAdjacentHTML('beforebegin',ln);else c.insertAdjacentHTML('beforeend',ln);if(kind==='sg'){const pf=c.querySelector(':scope > .t10f:not(.t573)');if(pf)pf.remove();}}}});}   /* 4.48 S2.3 (Philip 21 Dec): the Single too, PLAY IT ON ITS OWN only while it plays */
  /* #358 (Philip 14 Dec 02:15 / 02:38 / 02:57 "it glitches when I click between tabs ... very important"): the Games tab built
     40 full match cards (about 3,200 parts) every time it opened; now each small card is drawn only when it comes near the
     screen, and the card changes above run before the screen is painted (no old look flashing first) */
@@ -3259,8 +3261,8 @@ function rollHTML(td){const R=td&&td.rollover;if(!R||!(R.picks||[]).length)retur
   if(s==='l')lost=true;else if(s!=='w'&&s!=='v')fin=false;if(s==='w'||s==='v')won++;
   const st=L&&L.st;const live=st==='LIVE'||st==='HT';const has=L&&L.gh!=null&&!['NS','NF','PST','CANC'].includes(st);
   const stt=live?(st==='HT'?`HT ${L.gh}-${L.ga}`:`${L.min?L.min+"'":'LIVE'} ${L.gh}-${L.ga}`):has?`FT ${L.gh}-${L.ga}`:st==='PST'?'POSTPONED':esc(koT(g.kickoff||(m&&m.kickoff)||'',td.date));
-  const num=s==='w'||s==='v'?'<span class="tn tw">✔</span>':s==='l'?'<span class="tn tl">✕</span>':`<span class="tn ${live?'tlv':''}">${i+1}</span>`;
-  return `<div class="trw ${s==='w'||s==='v'?'rw':s==='l'?'rl':''}"${m?` data-m="${m.n}" data-dk="${d.date}"`:''} data-vip="${esc(g.text)}">${num}<span class="tcr">${m?crestHTML(m.hc,m.home)+crestHTML(m.ac,m.away):crestHTML('',g.home)+crestHTML('',g.away)}</span><span class="ttx"><span class="tpk">${esc(g.text)}</span><small>${esc(g.home)} vs ${esc(g.away)} · <span class="tst${live?' lv':''}">${stt}</span></small></span><span class="tod">${Number(g.odds||0).toFixed(2)}</span></div>`;}).join('');
+  const num=s==='v'?'<span class="tn tw tv">✔</span>':s==='w'?'<span class="tn tw">✔</span>':s==='l'?'<span class="tn tl">✕</span>':`<span class="tn ${live?'tlv':''}">${i+1}</span>`;   /* 4.48 S2.2 refund = ash tick */
+  return `<div class="trw ${s==='w'||s==='v'?'rw':s==='l'?'rl':''}"${s==='v'?' data-rv="1"':''}${m?` data-m="${m.n}" data-dk="${d.date}"`:''} data-vip="${esc(g.text)}">${num}<span class="tcr">${m?crestHTML(m.hc,m.home)+crestHTML(m.ac,m.away):crestHTML('',g.home)+crestHTML('',g.away)}</span><span class="ttx"><span class="tpk">${esc(g.text)}</span><small>${esc(g.home)} vs ${esc(g.away)} · <span class="tst${live?' lv':''}">${stt}</span></small></span><span class="tod">${Number(g.odds||0).toFixed(2)}</span></div>`;}).join('');
  const tot=Number(R.total||R.picks.reduce((a,g)=>a*(g.odds||1),1));const done=fin||lost;
  const dots=Array.from({length:N},(_,i)=>`<i class="${i<n?'on':''}">${i+1}</i>`).join('');
  const sub=`${DAYS[dt.getDay()].toUpperCase()} · ${dt.getDate()} ${MONTHS[dt.getMonth()].toUpperCase()}`;
@@ -3317,8 +3319,8 @@ function mvTicket(td){const d=dayOf(td.date);const P=td.picks||[];const G={};P.f
    if(s==='l')lost=true;else if(s!=='w'&&s!=='v')fin=false;const c=m?cfOf(d,m,g.text):null;if(c)cfs.push(c);
    const st=L&&L.st;const live=st==='LIVE'||st==='HT';const has=L&&L.gh!=null&&!['NS','NF','PST','CANC'].includes(st);
    const stt=live?(st==='HT'?`HT ${L.gh}-${L.ga}`:`${L.min?L.min+"'":'LIVE'} ${L.gh}-${L.ga}`):has?`FT ${L.gh}-${L.ga}`:st==='PST'?'POSTPONED':esc(koT(g.kickoff||(m&&m.kickoff)||'',g.date||td.date));
-   const num=s==='w'||s==='v'?'<span class="tn tw">✔</span>':s==='l'?'<span class="tn tl">✕</span>':`<span class="tn ${live?'tlv':''}">${no}</span>`;
-   return `<div class="trw ${s==='w'||s==='v'?'rw':s==='l'?'rl':''}"${m?` data-m="${m.n}" data-dk="${d.date}"`:''} data-vip="${esc(g.text)}">${num}<span class="tcr">${m?crestHTML(m.hc,m.home)+crestHTML(m.ac,m.away):crestHTML('',g.home)+crestHTML('',g.away)}</span><span class="ttx"><b class="tpk">${esc(g.text)}</b><small><span class="tst ${live?'lv':''}">${live?'● ':''}${stt}</span> · ${esc(g.home)} vs ${esc(g.away)}</small></span><span class="tod">${g.odds?Number(g.odds).toFixed(2):''}</span></div>`;}).join('');
+   const num=s==='v'?'<span class="tn tw tv">✔</span>':s==='w'?'<span class="tn tw">✔</span>':s==='l'?'<span class="tn tl">✕</span>':`<span class="tn ${live?'tlv':''}">${no}</span>`;   /* 4.48 S2.2 refund = ash tick */
+   return `<div class="trw ${s==='w'||s==='v'?'rw':s==='l'?'rl':''}"${s==='v'?' data-rv="1"':''}${m?` data-m="${m.n}" data-dk="${d.date}"`:''} data-vip="${esc(g.text)}">${num}<span class="tcr">${m?crestHTML(m.hc,m.home)+crestHTML(m.ac,m.away):crestHTML('',g.home)+crestHTML('',g.away)}</span><span class="ttx"><b class="tpk">${esc(g.text)}</b><small><span class="tst ${live?'lv':''}">${live?'● ':''}${stt}</span> · ${esc(g.home)} vs ${esc(g.away)}</small></span><span class="tod">${g.odds?Number(g.odds).toFixed(2):''}</span></div>`;}).join('');
   if(!lost&&fin)won++;if(lost||fin)done++;const cf=cfs.length?Math.round(cfs.reduce((a,b)=>a+b,0)/cfs.length*100):null;
   return `<div class="tsh"><b>SLIP ${k}</b>${cf?`<i class="${cfK(cf)}">${cf}%</i>`:''}${lost?'<em class="sl">LOST</em>':fin?'<em class="sw">WON</em>':''}<span>${odds.toFixed(2)} ODDS</span></div>${rows}`;}).join('');
  const allDone=ks.length&&done===ks.length;
@@ -3394,7 +3396,11 @@ const _tk8=premTicketHTML;premTicketHTML=function(td){let h=_tk8(td);const P=(td
   h=h.replace(/<div class="vh">[\s\S]*?<\/b><\/div>/,`<div class="vh"><span class="vc">${crown}${done?'VIP RESULTS':'VIP SINGLES'}</span>${done?`<span class="vsw">${w}/${P.length} WON</span>`:`<b>${P.length} ${P.length===1?'PICK':'PICKS'}</b>`}</div>`);
   h=h.replace(/<span class="pill [^"]*vst">[\s\S]*?<\/span>/,done?'':'<span class="pill wait vst vsgp">SINGLES</span>');
   const PR=(typeof feed!=='undefined'&&feed&&feed.premium_record)||{};const wr=PR.pct!=null?PR.pct+'%':'';
-  h=h.replace(/<div class="vft">[\s\S]*?<\/em><\/div>/,done?`<div class="vsgb"><div><small>TODAY</small><b class="${u>0.0001?'':'neg'}">${u>0.0001?'+':u<-0.0001?'\u2212':''}${Math.abs(u).toFixed(2)} U</b></div>${wr?`<div><small>WIN RATE</small><b>${wr}</b></div>`:''}</div>`:'');
+  /* 4.48 S2.20 (Philip 21 Dec "bring it at the top ... even the games hasn't started", his pick 3 "TODAY + TODAY'S RECORD"): the boxes under the band
+     from the start, units so far (0.00 U before kick-off) + n/m WON, no WIN RATE box on this card; the posted picture stays as it is */
+  if(typeof SET!=='undefined'&&SET&&SET.vipBoxesTop===false)h=h.replace(/<div class="vft">[\s\S]*?<\/em><\/div>/,done?`<div class="vsgb"><div><small>TODAY</small><b class="${u>0.0001?'':'neg'}">${u>0.0001?'+':u<-0.0001?'\u2212':''}${Math.abs(u).toFixed(2)} U</b></div>${wr?`<div><small>WIN RATE</small><b>${wr}</b></div>`:''}</div>`:'');
+  else{const _bx=`<div class="vsgb vsgt"><div><small>TODAY</small><b class="${u>0.0001?'':u<-0.0001?'neg':'zero'}">${u>0.0001?'+':u<-0.0001?'\u2212':''}${Math.abs(u).toFixed(2)} U</b></div><div><small>TODAY'S RECORD</small><b>${w}/${P.length} WON</b></div></div>`;
+   h=h.replace(/<div class="vft">[\s\S]*?<\/em><\/div>/,'').replace(/(<div class="vh">[\s\S]*?<\/div>)/,x=>x+_bx);}
  }catch(e){}return h;};
 (function(){function vu(){document.querySelectorAll('.vt2.vsg[data-vsg] .bkr[data-vip] .o').forEach(o=>{const r=o.closest('.bkr');const c=r.closest('.vt2');
   const t=(window.__vsgU||{})[c.dataset.vsg+'|'+r.dataset.vip];if(!t)return;let s=o.querySelector('.vsgu');if(s&&s.textContent===t)return;
@@ -3625,5 +3631,83 @@ html body .mg5 .s518.lv,html body .mg5 .s518.ht{background:#FF3B30!important;col
 html body .pill.lost,html body .dpill.lost,html body .vt2 .vsub .vst.lost,html body .vt2 .tsh .sl,html body .vtk .tsh em.l{background:#1C1C1F!important;border:1px solid #222226!important;color:#fff!important}
 html body .vt2 .tsh .sl:before,html body .vtk .tsh em.l:before{content:'\2716  ';}
 </style>
+<style id="mv-447">
+/* 4.47 S1.8 (Philip 20 Dec, his pick style 1): odds + units centred under the % / tick, + units green, - units ash,
+   a green left edge only on WON rows; S1.9 (his pick): the small won tick 25 px (+20%), the card keeps its height;
+   S1.10 (his pick): the Games tab pick odds in the card gold */
+body.m18 .page .bkr.bkr.bkr{border-left:1px solid #232327!important}
+body.m18 .page .bkr.bkr.bkr.m18w{border-left:4px solid #22C55E!important}
+html body.m18 .page .bkr .vsgu.vsgu.m18p{color:#22C55E!important}
+html body.m18 .page .bkr .vsgu.vsgu.m18m{color:#8E8E93!important}
+.m18 .bkr{position:relative}
+.m18 .bkr > .o{display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;flex:none;box-sizing:border-box;width:58px;min-width:58px}
+.m18 .bkr > .o small{display:block;margin:2px 0 0!important;text-align:center}
+.m18 .bkr .pvhd > .m18c{display:flex!important;justify-content:center;align-items:center;flex:none;box-sizing:border-box;width:58px;min-width:58px}
+html body.m18 .page .bkr .pvhd .leg.won.won{width:25px!important;height:25px!important;background-size:25px 25px!important;vertical-align:-6px!important;margin-top:-2px!important;margin-bottom:-2px!important}
+html body.m18 .mg5 .wod.wod,html body.m18 .mg5 .wws .wod.wod,html body.m18 .mg5 .wls .wod.wod{color:#ECC462!important}
+/* 4.48 S2.2 (Philip 20 Dec "If a game is refund ... the tick should be ash"): the refund mark ash before and after the row redraw,
+   same size as the won tick (S1.9), never a green edge; S2.20 (his pick 3): TODAY + TODAY'S RECORD boxes at the top of the VIP card,
+   0.00 U white, + green, - ash */
+html body .vt2 .tn.tw.tv{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%236B6B72'/%3E%3Cpath d='M7 12.4l3.2 3.2L17 8.8' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important}
+.vt2 .trw.rw[data-rv] .tod{color:#fff}.vt2.rl2 .trw.rw[data-rv] .tod{color:#DFFF4F}
+html body.m18 .page .bkr .pvhd .leg.vw.t575{width:25px!important;height:25px!important;background-size:25px 25px!important;vertical-align:-6px!important;margin-top:-2px!important;margin-bottom:-2px!important}
+html body .vt2.vsg .vsgb.vsgt{margin:12px 16px 2px!important;width:auto!important}
+html body .vt2.vsg .vsgb.vsgt b.zero{color:#fff!important}
+/* 4.48 S2.5: the S1.8 looks from the style sheet, so opening the app writes nothing per row (same look as 4.47) */
+.m18 .bkr .pvhd > :last-child:not(.pvti){display:flex!important;justify-content:center;align-items:center;flex:none;box-sizing:border-box;width:58px;min-width:58px}
+body.m18 .page .bkr.bkr.bkr:has(> .pvhd .leg.won){border-left:4px solid #22C55E!important}
+.m18 .bkr > .o{position:relative}
+.m18 .bkr:not(.tv6):has(> .pvhd > :last-child:not(.pvti)) > .o{left:7px}   /* the measured S1.8 place of the standard row (the script still checks every row) */
+html body.m18 .page .bkr > .o .m18o{position:relative}
+html body.m18 .page .bkr > .o ~ .leg.wait{position:absolute;visibility:hidden}   /* until it sits in the odds (before the first paint), it takes no room */
+html body.m18 .page .bkr > .o .m18o > .leg.wait{position:absolute;margin:0;right:calc(100% + 7px);top:50%;transform:translateY(-50%);color:#fff}
+</style>
+<script id="mv-447js">
+/* 4.47 S1.7 (Philip 20 Dec "never give a black screen ... just let the person know and refresh"): a page with nothing to see
+   is drawn again after 3 s; after 10 s it shows his Check your internet + Refresh card, and the app refreshes itself when the
+   internet is back. S1.8: one quiet pass lines up each pick row (only rows that changed, after the screen settles). */
+(function(){
+  document.body.classList.add('m18');
+  var blackFor=0;
+  function isBlack(p){var k=[].filter.call(p.children,function(c){return !c.classList.contains('mvblk');});   /* his card itself never counts as something to see */
+    if(!k.length||p.getBoundingClientRect().height<60)return true;
+    if(k.map(function(c){return c.innerText||'';}).join('').replace(/\s/g,'').length<3)return true;
+    return !k.some(function(c){var s=getComputedStyle(c);return !!c.offsetParent&&s.visibility!=='hidden'&&+s.opacity>0.05;});}
+  setInterval(function(){if(document.hidden||document.getElementById('mvGate'))return;var p=document.querySelector('.page.active');
+    if(!p||p.id==='p-settings'){blackFor=0;return;}
+    if(!isBlack(p)){blackFor=0;var o=p.querySelector('.mvblk');if(o)o.remove();return;}
+    blackFor++;if(blackFor===3){var b=document.querySelector('.nav-btn.active');if(b)b.click();}
+    if(blackFor>=10&&!p.querySelector('.mvnet'))p.insertAdjacentHTML('afterbegin','<div class="m8load mvblk" style="min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="mvnet"><div class="mvnw">Check your internet</div><div class="mvns">Your connection is slow. We keep trying, or tap Refresh.</div><button class="mvnb" type="button">Refresh</button></div></div>');
+  },1000);
+  window.addEventListener('online',function(){if(document.querySelector('.mvnet'))setTimeout(function(){location.reload();},800);});
+  /* 4.48 S2.5 (Philip 20 Dec "when you enter, the app starts to shake ... words go and come"): 4.47 lined the rows up 120 ms
+     AFTER they were drawn (the mark jumped out of the row, the odds slid, the green edge came late = a shake on every redraw while
+     opening), and it reset every row to 0 and moved it back, twice per pass. Now: the rows that changed are lined up at once,
+     before the phone paints (MutationObserver = before the next frame), read all, then write only a row that is really off; the
+     right column, the green edge and the mark's place come from the style sheet (no writes per row) */
+  var HAS=false;try{HAS=CSS.supports('selector(:has(a))');}catch(e){}
+  function prep(r){var hd=r.querySelector('.pvhd');if(!hd)return false;var last=hd.lastElementChild;
+    if(!HAS)r.classList.toggle('m18w',!!hd.querySelector('.leg.won'));   /* old phones: the class, as in 4.47 */
+    var o=r.querySelector(':scope > .o'),m=r.querySelector(':scope > .leg.wait');
+    if(o&&m){var sp=o.querySelector('.m18o');if(!sp){var tn=[].find.call(o.childNodes,function(n){return n.nodeType===3&&n.textContent.trim();});sp=document.createElement('span');sp.className='m18o';
+        if(tn){sp.textContent=tn.textContent.trim();o.replaceChild(sp,tn);}else o.insertBefore(sp,o.firstChild);}
+      sp.appendChild(m);}
+    var u=r.querySelector('.vsgu');if(u){var t=u.textContent.trim();u.classList.toggle('m18p',/^\+/.test(t));u.classList.toggle('m18m',/^[-\u2212]/.test(t));}
+    return !!(o&&last&&!last.classList.contains('pvti'));}
+  function line(rows){rows=rows.filter(prep);
+    var M=rows.map(function(r){var R=r.getBoundingClientRect();if(!R.width)return null;var o=r.querySelector(':scope > .o'),C=r.querySelector('.pvhd').lastElementChild.getBoundingClientRect(),O=o.getBoundingClientRect(),z=R.width/r.offsetWidth||1;
+      return [o,((C.left+C.right)/2-(O.left+O.right)/2)/z,parseFloat(getComputedStyle(o).left)||0];});
+    M.forEach(function(x){if(!x||Math.abs(x[1])<0.5)return;x[0].style.left=(x[2]+x[1]).toFixed(1)+'px';});}
+  var tm=0;function pass(){tm=0;line([].slice.call(document.querySelectorAll('.page.active .bkr')));mo.takeRecords();}
+  function soon(){if(!tm)tm=setTimeout(pass,120);}   /* a quiet check later (changes nothing when the rows already line up) */
+  var mo=new MutationObserver(function(ms){var S=new Set();
+    for(var i=0;i<ms.length;i++){var t=ms[i].target,r=t.closest&&t.closest('.bkr');if(r){S.add(r);continue;}
+      ms[i].addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.matches('.bkr'))S.add(n);n.querySelectorAll('.bkr').forEach(function(x){S.add(x);});});}
+    var rows=[];S.forEach(function(r){if(r.isConnected&&r.closest('.page.active'))rows.push(r);});if(rows.length)line(rows);mo.takeRecords();soon();});
+  mo.observe(document.body,{childList:true,subtree:true});
+  window.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.nav-btn')){pass();setTimeout(pass,80);}});   /* after the tab is shown, before it paints */
+  window.addEventListener('resize',soon);soon();
+})();
+</script>
 </body>
 </html>
