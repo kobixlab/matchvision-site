@@ -388,13 +388,13 @@ html body .tabs button.on.lv:before{background:#FF453A!important}
   <a class="lg" href="#"><img src="icons/icon-192.png" alt="Match Vision"></a>
   <nav><a href="vip/#t-terms">Terms</a><a href="vip/#t-refund">Refunds</a><a href="vip/#t-play">Responsible Play</a><a href="vip/#t-privacy">Privacy</a><a href="vip/#faq">FAQ</a></nav>
   <div class="age"><span>Adults only. Predictions are based on data and analysis. No outcome is guaranteed.</span></div>
-  <div class="cp2">© 2026 Match Vision · Home <span id="homeVer">9.2.0</span></div>
+  <div class="cp2">© 2026 Match Vision · Home <span id="homeVer">9.2.1</span></div>
   <a class="top" href="#">Back to top ↑</a>
 </footer>
 </div>
 
 <script>
-const PAGE_VERSION='9.2.0';   // 9.1.2 S11 WEB-10: the footer shows this number by itself
+const PAGE_VERSION='9.2.1';   // 9.1.2 S11 WEB-10: the footer shows this number by itself
 try{document.getElementById('homeVer').textContent=PAGE_VERSION;}catch(e){}   // 8.1.0 (#196): reads the small site file + today's softened cards from the bot
 const APP='https://kwabenaphill.github.io/matchvision-app/';
 const $=id=>document.getElementById(id);
@@ -426,7 +426,7 @@ async function liveTick(force){try{if(!feed)return;const d=todayDay();if(!d||(!f
 const BEST={};
 function tsOf(L){const s=String((L&&L.at)||'');const t=Date.parse(/[zZ]|[+-]\d\d:?\d\d$/.test(s)?s:s+'Z');return isNaN(t)?0:t;}
 function progOf(L){return L.st==='FT'?1e4:L.st==='HT'?45.5:L.st==='LIVE'?(+L.min||1)+(+L.min>45?.6:0):0;}
-function newer(n,o){if(!o||n.src==='you')return true;if(o.src==='you')return false;if(n.st==='NS'&&o.st!=='NS')return false;const dt=tsOf(n)-tsOf(o);if(Math.abs(dt)>12e4)return dt>0;const a=progOf(n),b=progOf(o);return a===b?dt>=0:a>b;}
+function newer(n,o){if(!o||n.src==='you')return true;if(o.src==='you')return false;if(n.st==='NS'&&o.st!=='NS')return false;const dt=tsOf(n)-tsOf(o);if(o.st==='FT'&&n.st!=='FT')return dt>6e5;if(Math.abs(dt)>12e4)return dt>0;const a=progOf(n),b=progOf(o);return a===b?dt>=0:a>b;}
 function mergeLive(d){for(const m of d.matches||[]){const k=(m.date||d.date)+'|'+m.home+'|'+m.away,o=m.live;let b=BEST[k];const g=LG.length?findGame(d,m,LG):null;
   for(const c of [o,g])if(c&&c.st&&newer(c,b))b=c;if(!b)continue;BEST[k]=b;if(b===o)continue;m.live=Object.assign({},b);if(m.live.st==='FT'&&m.live.hh==null&&o&&o.hh!=null){m.live.hh=o.hh;m.live.ha=o.ha;}}}   /* 8.8.0 S2.7: a finished game keeps the laptop's half time score when the live feed has none */
 /* 8.8.0 S2.18 (Philip 21 Dec "the time and everything will be in their time"): the day = the visitor's own date, not GMT */
