@@ -388,13 +388,13 @@ html body .tabs button.on.lv:before{background:#FF453A!important}
   <a class="lg" href="#"><img src="icons/icon-192.png" alt="Match Vision"></a>
   <nav><a href="vip/#t-terms">Terms</a><a href="vip/#t-refund">Refunds</a><a href="vip/#t-play">Responsible Play</a><a href="vip/#t-privacy">Privacy</a><a href="vip/#faq">FAQ</a></nav>
   <div class="age"><span>Adults only. Predictions are based on data and analysis. No outcome is guaranteed.</span></div>
-  <div class="cp2">© 2026 Match Vision · Home <span id="homeVer">9.1.4</span></div>
+  <div class="cp2">© 2026 Match Vision · Home <span id="homeVer">9.1.5</span></div>
   <a class="top" href="#">Back to top ↑</a>
 </footer>
 </div>
 
 <script>
-const PAGE_VERSION='9.1.4';   // 9.1.2 S11 WEB-10: the footer shows this number by itself
+const PAGE_VERSION='9.1.5';   // 9.1.2 S11 WEB-10: the footer shows this number by itself
 try{document.getElementById('homeVer').textContent=PAGE_VERSION;}catch(e){}   // 8.1.0 (#196): reads the small site file + today's softened cards from the bot
 const APP='https://kwabenaphill.github.io/matchvision-app/';
 const $=id=>document.getElementById(id);
@@ -673,7 +673,7 @@ async function wonSlips(){try{WONJ=await getJSON(APP+'join/vip.json');}catch(e){
   try{const pr=String((WONJ&&WONJ.price)||'').trim().replace(/^\$/,'');if(/^\d{1,4}(\.\d{1,2})?$/.test(pr))$('hPrice').firstChild.nodeValue='$'+pr;}catch(e){}}   /* S6.14 WEB-24: the price from the bot's file */
 function renderWon(){try{const j=WONJ||{};const lim=wonDay();
   const nice=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-  const v=(j.days||[]).filter(x=>x.of&&x.date===lim&&x.img&&(x.mode==='singles'?x.fwd===true:x.won===x.of)).map(x=>({k:'Vision Premium won',d:x.date,img:x.sm||x.img,t:x.mode==='singles'?`${nice(x.date)} · VIP ${x.won} of ${x.of} won · ${x.units>0?'+':''}${Number(x.units||0).toFixed(2)} U`:`${nice(x.date)} · ${x.of} of ${x.of} won${x.odds?' · total odds '+Number(x.odds).toFixed(2):''}`}));
+  const v=(j.days||[]).filter(x=>x.of&&x.date===lim&&x.img&&(x.mode==='singles'?x.fwd===true:x.won===x.of)).map(x=>({k:x.mode==='singles'?'VIP Singles':'Vision Premium won',d:x.date,img:x.sm||x.img,t:x.mode==='singles'?`${nice(x.date)} · VIP Singles ${x.won} of ${x.of} won · ${x.units>0?'+':''}${Number(x.units||0).toFixed(2)} U`:`${nice(x.date)} · ${x.of} of ${x.of} won${x.odds?' · total odds '+Number(x.odds).toFixed(2):''}`}));
   /* S14.1 (Philip 22 Dec): the Rollover from 3 straight wins, first; off at a loss, back when all days are won */
   const ro=(j.ro||[]).filter(x=>x.of&&x.won===x.of&&(x.wins||0)>=3&&x.date===lim&&x.img).map(x=>({k:'Rollover won',d:x.date,img:x.img,t:`${nice(x.date)} · Rollover · ${x.all?`all ${x.wins} days won`:`${x.wins} wins in a row`}`}));
   const wkEnd=x=>{const a=new Date(x.date+'T12:00:00Z');return [6,7].map(k=>new Date(a.getTime()+k*864e5).toISOString().slice(0,10));};   /* 8.7.0 S1.12: the week's Sunday and the Monday after */

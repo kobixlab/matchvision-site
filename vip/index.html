@@ -712,7 +712,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
     <div class="chip"><span class="dot"></span>Vision Premium</div>
     <h1>Football Picks With <u>Proof You Can Check</u> Before You Pay</h1>
     <p class="lead" data-recl="This is a real Vision Premium result. Our recent VIP wins are shown below.">This is a real Vision Premium result. Every VIP day is shown below, wins and losses.</p>
-    <button class="ticket" id="heroTicket" aria-label="Open The Latest VIP Result"><span class="tag" id="heroTag">Latest VIP Result</span><img id="heroImg" src="https://kwabenaphill.github.io/matchvision-app/media/vip/s/2026-12-20.webp" data-full="https://kwabenaphill.github.io/matchvision-app/media/vip/2026-12-20.jpg" onerror="if(this.dataset.full&&this.src!==this.dataset.full)this.src=this.dataset.full" fetchpriority="high" decoding="async" alt="Latest Vision Premium Result"></button>
+    <button class="ticket" id="heroTicket" aria-label="Open The Latest VIP Singles"><span class="tag" id="heroTag">Latest VIP Singles</span><img id="heroImg" src="https://kwabenaphill.github.io/matchvision-app/media/vip/s/2026-12-20.webp" data-full="https://kwabenaphill.github.io/matchvision-app/media/vip/2026-12-20.jpg" onerror="if(this.dataset.full&&this.src!==this.dataset.full)this.src=this.dataset.full" fetchpriority="high" decoding="async" alt="Latest Vision Premium Result"></button>
     <div class="ctas">
       <a class="btn dark shine" href="#join">Join Now <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn ghost" href="#record" data-recb="Recent VIP Wins">VIP Record</a>
@@ -978,7 +978,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
   <form class="cin" id="cform"><input id="cq" autocomplete="off" placeholder="Ask me anything…" aria-label="Your Question"><button aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6l.1 6.5L15 12l-11.5 1.9z"/></svg></button></form>
 </div>
 
-<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="VIP Result">
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="VIP Singles">
   <button class="vx" id="vx" aria-label="Close">✕</button>
   <img id="vimg" alt="">
   <div class="vt" id="vt"></div>
@@ -1068,7 +1068,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '8.12.3';   // 8.12.3 S14.1 the Rollover from 3 straight wins; 8.12.1 (Philip 22 Dec): the bottom Pay Now opens Whop once, Back returns to the page; 8.11.0 (S10.16, Philip 22 Dec): My Way Is Not Here replaces the MoMo row; no MoMo in the answers
+const PAGE_VERSION = '8.12.4';   // 8.12.4 S14.2 VIP Singles, not VIP Result; 8.12.3 S14.1 the Rollover from 3 straight wins; 8.12.1 (Philip 22 Dec): the bottom Pay Now opens Whop once, Back returns to the page; 8.11.0 (S10.16, Philip 22 Dec): My Way Is Not Here replaces the MoMo row; no MoMo in the answers
 //   // 7.7.0 (S1.2, Philip 20 Dec): Other Ways To Pay (Binance) slides down under his pay buttons; Ghana MoMo button (switches from the bot).     // 7.6.0 (#462 #463, 16 Dec 03:00 night build): the VIP app section right under payment, pay badges, his small rows.   // 7.5.4 (#257, Philip 12 Dec 13:43 "this is an international thing"): pick times in each visitor's own time
 // was 7.5.3:   // 7.5.3 (#247, Philip 12 Dec 12:37): the video music 20% lower
 //   // 7.5.2 (#242, Philip 12 Dec 05:29-05:32): the video without units (WE SHOW EVERY RESULT)
@@ -1622,7 +1622,7 @@ function showRecord(list) {
   setTimeout(function () { goCard(0, false); markCard(); startAuto(); }, 60);
   recDays = days;
   setTimeout(fitLines, 0);   // S6.18: the Recent Wins captions on one line
-  if (withImg[0]) { $('heroImg').dataset.full = MVA + withImg[0].img; $('heroImg').src = MVA + (withImg[0].sm || withImg[0].img); /* 6.9.2: the light phone copy first */ $('heroTag').textContent = 'Latest VIP Result · ' + withImg[0].won + '/' + withImg[0].of + ' Won'; }
+  if (withImg[0]) { $('heroImg').dataset.full = MVA + withImg[0].img; $('heroImg').src = MVA + (withImg[0].sm || withImg[0].img); /* 6.9.2: the light phone copy first */ $('heroTag').textContent = 'Latest VIP Singles · ' + withImg[0].won + '/' + withImg[0].of + ' Won'; }
 }
 // ---------- Every VIP day, in a list (from the numbers and the hero tiles) ----------
 let recDays = [];
