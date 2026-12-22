@@ -388,13 +388,13 @@ html body .tabs button.on.lv:before{background:#FF453A!important}
   <a class="lg" href="#"><img src="icons/icon-192.png" alt="Match Vision"></a>
   <nav><a href="vip/#t-terms">Terms</a><a href="vip/#t-refund">Refunds</a><a href="vip/#t-play">Responsible Play</a><a href="vip/#t-privacy">Privacy</a><a href="vip/#faq">FAQ</a></nav>
   <div class="age"><span>Adults only. Predictions are based on data and analysis. No outcome is guaranteed.</span></div>
-  <div class="cp2">© 2026 Match Vision · Home <span id="homeVer">9.1.5</span></div>
+  <div class="cp2">© 2026 Match Vision · Home <span id="homeVer">9.2.0</span></div>
   <a class="top" href="#">Back to top ↑</a>
 </footer>
 </div>
 
 <script>
-const PAGE_VERSION='9.1.5';   // 9.1.2 S11 WEB-10: the footer shows this number by itself
+const PAGE_VERSION='9.2.0';   // 9.1.2 S11 WEB-10: the footer shows this number by itself
 try{document.getElementById('homeVer').textContent=PAGE_VERSION;}catch(e){}   // 8.1.0 (#196): reads the small site file + today's softened cards from the bot
 const APP='https://kwabenaphill.github.io/matchvision-app/';
 const $=id=>document.getElementById(id);
@@ -402,7 +402,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const KIND={g:'Goals',g1:'First half',win:'Result',dc:'Win or draw',draw:'Result',btts:'BTTS',ts:'Team goals',stat:'Corners and cards'};
 let feed=null,rDay=0,prevScore={},allLive=false;const LIVE_SHOW=9999;   /* 8.4.1 #562 (Philip 19 Dec 16:31 "don't hide anything"): every live game shows, no Show all button */
 /* 8.2.0 #519 (Philip 18 Dec 03:32-03:38 "the live score ... wasn't showing ... connect my API ... exactly like the members app"):
-   the live scores come from the members worker (his API-Football key + ESPN, the same 5-30 s answer as both apps), every 30 s,
+   the live scores come from the members worker (his API-Football key + ESPN, the same 5-30 s answer as both apps), every 5 s,
    laptop on or off, matched to our games by the team names the way the apps do it. Only games that have started are shown. */
 const LIVE_API='https://mv-vip.matchvision707.workers.dev/api/pub/live';let LG=[],LGAT=0,FTG={};
 const STOP=new Set(['fc','cf','afc','sc','ac','as','club','de','the','cd','sd','ss','us','fk','sk','bk','if','ssc','calcio','football','sporting','al','el','la','le','1']);
@@ -421,7 +421,14 @@ async function liveTick(force){try{if(!feed)return;const d=todayDay();if(!d||(!f
   const gone=[];for(const m of d.matches||[]){const old=m.live;if(old&&old.id&&(old.st==='LIVE'||old.st==='HT')&&!games.some(x=>x.id===old.id)&&!FTG[old.id])gone.push(old.id);}
   if(gone.length){try{const r2=await fetch(LIVE_API+'?ids='+gone.slice(0,20).join('-'),{cache:'no-store'});const j2=await r2.json();for(const g of (j2.done||[])){if(g.st==='FT')FTG[g.id]=g;else games.push(g);}}catch(e){}}
   LG=games.concat(Object.values(FTG));LGAT=Date.now();mergeLive(d);renderLive(d);renderResults();}catch(e){}}
-function mergeLive(d){if(!LG.length)return;for(const m of d.matches||[]){const g=findGame(d,m,LG);if(!g)continue;if(m.live&&m.live.src==='you')continue;const o=m.live;m.live=Object.assign({},g);if(m.live.st==='FT'&&m.live.hh==null&&o&&o.hh!=null){m.live.hh=o.hh;m.live.ha=o.ha;}}}   /* 8.8.0 S2.7: a finished game keeps the laptop's half time score when the live feed has none */
+/* 9.2.0 S14.11 (Philip 22 Dec "all my live scores are very, very late"): the newest look wins, an old score never replaces a newer one
+   (2 minutes apart = the later look; closer = the one further on in the game). BEST = the score last shown for each match. */
+const BEST={};
+function tsOf(L){const s=String((L&&L.at)||'');const t=Date.parse(/[zZ]|[+-]\d\d:?\d\d$/.test(s)?s:s+'Z');return isNaN(t)?0:t;}
+function progOf(L){return L.st==='FT'?1e4:L.st==='HT'?45.5:L.st==='LIVE'?(+L.min||1)+(+L.min>45?.6:0):0;}
+function newer(n,o){if(!o||n.src==='you')return true;if(o.src==='you')return false;if(n.st==='NS'&&o.st!=='NS')return false;const dt=tsOf(n)-tsOf(o);if(Math.abs(dt)>12e4)return dt>0;const a=progOf(n),b=progOf(o);return a===b?dt>=0:a>b;}
+function mergeLive(d){for(const m of d.matches||[]){const k=(m.date||d.date)+'|'+m.home+'|'+m.away,o=m.live;let b=BEST[k];const g=LG.length?findGame(d,m,LG):null;
+  for(const c of [o,g])if(c&&c.st&&newer(c,b))b=c;if(!b)continue;BEST[k]=b;if(b===o)continue;m.live=Object.assign({},b);if(m.live.st==='FT'&&m.live.hh==null&&o&&o.hh!=null){m.live.hh=o.hh;m.live.ha=o.ha;}}}   /* 8.8.0 S2.7: a finished game keeps the laptop's half time score when the live feed has none */
 /* 8.8.0 S2.18 (Philip 21 Dec "the time and everything will be in their time"): the day = the visitor's own date, not GMT */
 function lday(t){t=t||new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}
 /* S6.7 WEB-23 (Tokyo at 16:00 GMT is already tomorrow): the visitor's date, but never past the newest day in the file */
@@ -481,7 +488,9 @@ function settleAny(text,home,away,L){const gh=+L.gh,ga=+L.ga,hh=L.hh!=null?+L.hh
   r=one(q,gh,ga,hh,ha);return r;}   /* 8.8.0 S2.2: a refund stays 'v' (the ash tick), still counted like a win */
 
 function resOf(d,m){return ((d.results&&d.results.matches)||[]).find(x=>x.n===m.n)||null;}
-function liveOf(d,m){const L=m.live;if(L&&L.gh!=null)return L;const r=resOf(d,m);if(r&&r.score){const s=String(r.score).match(/(\d+)\s*-\s*(\d+)/);if(s)return {st:'FT',gh:+s[1],ga:+s[2]};}return L||null;}
+/* 9.2.0 S14.11: the minute runs by itself between two looks, up to 45 and 90, the same as the apps */
+function runMin(L){const t=tsOf(L);if(L.st!=='LIVE'||!L.min||!t||L.src==='you')return L;const add=Math.floor((Date.now()-t)/6e4);if(add<=0)return L;return Object.assign({},L,{min:Math.min(+L.min+add,L.min<=45?45:Math.max(90,+L.min))});}
+function liveOf(d,m){const L=m.live;if(L&&L.gh!=null)return runMin(L);const r=resOf(d,m);if(r&&r.score){const s=String(r.score).match(/(\d+)\s*-\s*(\d+)/);if(s)return {st:'FT',gh:+s[1],ga:+s[2]};}return L||null;}
 /* 8.4.0 #553 (Philip 19 Dec 13:44): the apps' live rules (index.html evalRule, word for word): a pick already won ticks during the game, up = winning now, down = losing now */
 function evalRule(r,L){if(!r||!L||L.gh==null||L.ga==null||['NS','PST','CANC'].includes(L.st))return null;const fin=L.st==='FT',h=L.gh,a=L.ga,tot=h+a;
   const out=(now,sureW,sureL)=>sureW?'w':sureL?'l':fin?(now?'w':'l'):(now?'up':'dn');
@@ -705,6 +714,7 @@ async function load(){if(FIRST&&!feed){FIRST=false;try{const c=JSON.parse(localS
   try{try{feed=await getJSON(APP+'site/today.json');}catch(e){feed=await getJSON(APP+'feed.json');}try{if(feed&&feed.days&&JSON.stringify(feed).length<1500000)localStorage.setItem('mvsite1',JSON.stringify(feed));}catch(e){}cards();render();liveTick(!LGAT);}
   catch(e){if(!feed){$('liveBox').innerHTML='<div class="empty"><b>Could not load the games</b><p>Check your internet and pull down to refresh.</p></div>';}}}
 reveal();load();
-setInterval(()=>{if(!document.hidden)load();},60000);setInterval(()=>{if(!document.hidden)liveTick(false);},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
+setInterval(()=>{if(!document.hidden)load();},60000);let LTN=0;const LT0=Date.now();setInterval(()=>{if(!document.hidden&&(Date.now()-LT0<6e5||++LTN%3===0))liveTick(false);},5000);   /* 9.2.0 S14.11: every 5 s (was 30); open for over 10 minutes = every 15 s, so the live server's free daily limit is never used up */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
 </script>
 </body></html>
