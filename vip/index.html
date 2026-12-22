@@ -793,7 +793,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
         <div class="paywith" id="paywith" role="radiogroup" aria-label="Payment Method"><button type="button" data-pw="card">💳 Card</button><button type="button" data-pw="gpay">Google Pay</button><button type="button" data-pw="apay">Apple Pay</button></div>
-        <div class="owp" id="owp"><button type="button" class="owh" id="owh" aria-expanded="false">Pay With Other Ways <span class="owa">▾</span></button><div class="owr" id="owr" hidden><a class="owi" id="owBin" href="https://t.me/MatchVision707Bot?start=binance" target="_blank" rel="noopener">🟡 Binance <small>USDT · <b id="owAmt">$19</b> ›</small></a><a class="owi" id="owMomo" href="https://t.me/MatchVision707Bot?start=momo" target="_blank" rel="noopener" hidden>📱 MoMo <small>Mobile Money ›</small></a></div></div>
+        <div class="owp" id="owp"><button type="button" class="owh" id="owh" aria-expanded="false">Pay With Other Ways <span class="owa">▾</span></button><div class="owr" id="owr" hidden><a class="owi" id="owBin" href="https://t.me/MatchVision707Bot?start=binance" target="_blank" rel="noopener">🟡 Binance <small>USDT · <b id="owAmt">$19</b> ›</small></a><a class="owi" id="owOther" href="https://t.me/MatchVision707Bot?start=otherway" target="_blank" rel="noopener">💬 My Way Is Not Here <small>Tell Us Your Way ›</small></a></div></div>
         <p class="agree" id="notg"><a href="https://whop.com/checkout/ch_0NjQUGmydDBwkiV/" target="_blank" rel="noopener">No Telegram? Pay here and get the picks by email</a></p>
         <p class="agree">By paying you agree to our <button data-goto="t-terms">Terms</button>, <button data-goto="t-refund">Refund Policy</button> and <button data-goto="t-play">Responsible Play</button> rules.</p>
         <p class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="safetext">Your private VIP link comes right after your payment is confirmed.</span></p>
@@ -1068,7 +1068,8 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '8.10.1';   // 7.7.0 (S1.2, Philip 20 Dec): Other Ways To Pay (Binance) slides down under his pay buttons; Ghana MoMo button (switches from the bot).     // 7.6.0 (#462 #463, 16 Dec 03:00 night build): the VIP app section right under payment, pay badges, his small rows.   // 7.5.4 (#257, Philip 12 Dec 13:43 "this is an international thing"): pick times in each visitor's own time
+const PAGE_VERSION = '8.11.0';   // 8.11.0 (S10.16, Philip 22 Dec): My Way Is Not Here replaces the MoMo row; no MoMo in the answers
+//   // 7.7.0 (S1.2, Philip 20 Dec): Other Ways To Pay (Binance) slides down under his pay buttons; Ghana MoMo button (switches from the bot).     // 7.6.0 (#462 #463, 16 Dec 03:00 night build): the VIP app section right under payment, pay badges, his small rows.   // 7.5.4 (#257, Philip 12 Dec 13:43 "this is an international thing"): pick times in each visitor's own time
 // was 7.5.3:   // 7.5.3 (#247, Philip 12 Dec 12:37): the video music 20% lower
 //   // 7.5.2 (#242, Philip 12 Dec 05:29-05:32): the video without units (WE SHOW EVERY RESULT)
 // 7.5.1 (#160, Philip 9 Dec 23:03): the new full HD Vision Premium video
@@ -1326,7 +1327,6 @@ $('methods').addEventListener('click', function (e) {
 function setPay(pay) {
   pay = pay || {};
   const pw = $('paywith');
-  $('owMomo').hidden = !pay.momo;   // job P: MoMo = the second row under Pay With Other Ways (Binance is always first)
   if (SHOW_COUNTRY && pay.momo && !pw.querySelector('[data-pw="momo"]')) {
     METHODS.momo.live = true; METHODS.momo.link = BOT + '?start=momo';
     const b = document.createElement('button'); b.type = 'button'; b.dataset.pw = 'momo'; b.textContent = '📱 MoMo';
@@ -1814,16 +1814,16 @@ const KB = [
       hi: 'कीमत सबके लिए एक जैसी है, {U} USD हर महीने। कोई छूट कोड या फ्री ट्रायल नहीं है।' } },
   { id: 'howpay', act: 'pay', w: ['how do i pay', 'how to pay', 'payment', 'pay', 'momo', 'mobile money', 'card', 'visa', 'mastercard', 'google pay', 'apple pay', 'bank', 'mpesa', 'm-pesa', 'transfer', 'payer', 'paiement', 'pagar', 'pago', 'pagamento', 'دفع', 'الدفع', 'lipa', 'malipo', 'biya', 'san owo', 'ịkwụ ụgwọ', 'bezahlen', 'zahlung', 'भुगतान'],
     a: { en: 'Choose where you want your games, then tap Pay. You go straight to our secure Whop checkout: card, Google Pay or Apple Pay, no Telegram needed. Binance and other ways are under Pay With Other Ways.',
-      fr: 'Choisissez votre pays, le moyen de paiement et où recevoir vos pronostics, puis touchez Payer. Vous allez directement sur notre paiement sécurisé Whop: carte, Google Pay ou Apple Pay, sans Telegram. Aussi MoMo via notre assistant VIP.',
-      es: 'Elige tu país, cómo pagar y dónde quieres tus pronósticos, y toca Pagar. Vas directo a nuestro pago seguro en Whop: tarjeta, Google Pay o Apple Pay, sin Telegram. También MoMo con nuestro asistente VIP.',
-      pt: 'Escolha o seu país, a forma de pagamento e onde quer os palpites, e toque em Pagar. Vai direto para o nosso pagamento seguro na Whop: cartão, Google Pay ou Apple Pay, sem Telegram. No Gana também Mobile Money com o nosso assistente VIP.',
-      ar: 'اختر بلدك وطريقة الدفع وأين تريد التوقعات ثم اضغط ادفع. تنتقل مباشرة إلى صفحة الدفع الآمنة على Whop: بطاقة أو Google Pay أو Apple Pay، بدون تيليجرام. وفي غانا أيضا المحفظة عبر مساعد VIP.',
+      fr: 'Choisissez votre pays, le moyen de paiement et où recevoir vos pronostics, puis touchez Payer. Vous allez directement sur notre paiement sécurisé Whop: carte, Google Pay ou Apple Pay, sans Telegram.',
+      es: 'Elige tu país, cómo pagar y dónde quieres tus pronósticos, y toca Pagar. Vas directo a nuestro pago seguro en Whop: tarjeta, Google Pay o Apple Pay, sin Telegram.',
+      pt: 'Escolha o seu país, a forma de pagamento e onde quer os palpites, e toque em Pagar. Vai direto para o nosso pagamento seguro na Whop: cartão, Google Pay ou Apple Pay, sem Telegram.',
+      ar: 'اختر بلدك وطريقة الدفع وأين تريد التوقعات ثم اضغط ادفع. تنتقل مباشرة إلى صفحة الدفع الآمنة على Whop: بطاقة أو Google Pay أو Apple Pay، بدون تيليجرام.',
       sw: 'Chagua nchi yako, njia ya malipo na mahali unapotaka utabiri, kisha bonyeza Lipa. Unaenda moja kwa moja kwenye malipo salama ya Whop: kadi, Google Pay au Apple Pay, bila Telegram.',
-      ha: 'Zabi kasarka, hanyar biya da inda kake son hasashen, sannan ka danna Biya. Za ka je kai tsaye shafin biya na Whop: kati, Google Pay ko Apple Pay, babu bukatar Telegram. Har da MoMo ta mataimakin VIP.',
-      yo: 'Yan orilẹ-ede rẹ, ọna isanwo ati ibi ti o fẹ gba asọtẹlẹ, lẹhinna tẹ San. O lọ taara si oju-iwe isanwo Whop: kaadi, Google Pay tabi Apple Pay, laisi Telegram. MoMo naa nipasẹ oluranlọwọ VIP.',
-      ig: 'Họrọ obodo gị, otu ị ga-esi kwụọ na ebe ị chọrọ amụma, pịa Kwụọ. Ị ga-aga ozugbo na ibe ịkwụ ụgwọ Whop: kaadị, Google Pay ma ọ bụ Apple Pay, na-enweghị Telegram. MoMo kwa site n’aka onye enyemaka VIP.',
-      pcm: 'Pick your country, how you wan pay and where you want your games, then tap Pay. You go straight to our Whop checkout: card, Google Pay or Apple Pay, no Telegram needed. MoMo too through our VIP assistant.',
-      de: 'Wähle dein Land, die Zahlungsart und wo du deine Tipps bekommen willst, und tippe auf Bezahlen. Du kommst direkt zur sicheren Whop-Kasse: Karte, Google Pay oder Apple Pay, ohne Telegram. Auch MoMo über unseren VIP-Assistenten.',
+      ha: 'Zabi kasarka, hanyar biya da inda kake son hasashen, sannan ka danna Biya. Za ka je kai tsaye shafin biya na Whop: kati, Google Pay ko Apple Pay, babu bukatar Telegram.',
+      yo: 'Yan orilẹ-ede rẹ, ọna isanwo ati ibi ti o fẹ gba asọtẹlẹ, lẹhinna tẹ San. O lọ taara si oju-iwe isanwo Whop: kaadi, Google Pay tabi Apple Pay, laisi Telegram.',
+      ig: 'Họrọ obodo gị, otu ị ga-esi kwụọ na ebe ị chọrọ amụma, pịa Kwụọ. Ị ga-aga ozugbo na ibe ịkwụ ụgwọ Whop: kaadị, Google Pay ma ọ bụ Apple Pay, na-enweghị Telegram.',
+      pcm: 'Pick your country, how you wan pay and where you want your games, then tap Pay. You go straight to our Whop checkout: card, Google Pay or Apple Pay, no Telegram needed.',
+      de: 'Wähle dein Land, die Zahlungsart und wo du deine Tipps bekommen willst, und tippe auf Bezahlen. Du kommst direkt zur sicheren Whop-Kasse: Karte, Google Pay oder Apple Pay, ohne Telegram.',
       hi: 'अपना देश, भुगतान का तरीका और टिप्स कहाँ चाहिए यह चुनें, फिर Pay दबाएं। आप सीधे हमारे सुरक्षित Whop चेकआउट पर जाते हैं: कार्ड, Google Pay या Apple Pay, Telegram की ज़रूरत नहीं।' } },
   { id: 'payfail', act: 'talk', w: ['failed', 'did not work', 'not work', 'declined', 'error', 'problem paying', 'echec', 'echoue', 'fallo', 'falhou', 'فشل', 'imeshindwa', 'bai yi aiki ba', 'ko ṣiṣẹ', 'adaghị', 'fehler', 'विफल'],
     a: { en: 'If your payment did not go through, nothing was taken from you. Try again, or send us the payment message and we check it for you.',
@@ -1839,23 +1839,23 @@ const KB = [
       de: 'Wenn die Zahlung nicht durchging, wurde dir nichts abgebucht. Versuche es erneut oder schick uns die Zahlungsnachricht.',
       hi: 'अगर भुगतान पूरा नहीं हुआ तो आपसे कुछ नहीं लिया गया। फिर कोशिश करें या हमें भुगतान संदेश भेजें।' } },
   { id: 'proof', act: 'talk', w: ['proof', 'screenshot', 'receipt', 'sent money', 'i paid', 'have paid', 'preuve', 'recu', 'comprobante', 'pague', 'comprovativo', 'إثبات', 'دفعت', 'uthibitisho', 'nimelipa', 'shaida', 'na biya', 'ẹri', 'mo ti san', 'akwụkwọ', 'akwụọla m', 'nachweis', 'bezahlt', 'प्रमाण', 'भुगतान कर दिया'],
-    a: { en: 'Paid on Whop? Nothing to send, your payment is confirmed at once. Paid by MoMo? Send the payment screenshot to our VIP assistant and we confirm it, usually within 30 minutes.',
-      fr: 'Payé sur Whop? Rien à envoyer, votre paiement est confirmé tout de suite. Payé par MoMo ? Envoyez la capture à notre assistant VIP, nous confirmons en général sous 30 minutes.',
-      es: '¿Pagaste en Whop? No tienes que enviar nada, tu pago se confirma al instante. ¿Pagaste con MoMo? Envía la captura a nuestro asistente VIP y lo confirmamos, normalmente en 30 minutos.',
-      pt: 'Pagou na Whop? Não precisa de enviar nada, o pagamento é confirmado logo. Pagou por Mobile Money no Gana? Envie o comprovativo ao nosso assistente VIP e confirmamos, normalmente em 30 minutos.',
-      ar: 'دفعت على Whop؟ لا ترسل شيئا، يتأكد الدفع فورا. دفعت بالمحفظة في غانا؟ أرسل صورة الإيصال إلى مساعد VIP ونؤكدها عادة خلال 30 دقيقة.',
-      sw: 'Umelipa kwenye Whop? Hakuna cha kutuma, malipo yanathibitishwa mara moja. Umelipa kwa MoMo? Tuma picha ya malipo kwa msaidizi wetu wa VIP.',
-      ha: 'Ka biya a Whop? Babu abin aikawa, an tabbatar da biyan nan take. Ka biya da MoMo? Aika hoton biyan zuwa mataimakin VIP dinmu.',
-      yo: 'Ṣe o san lori Whop? Ko si nkankan lati fi ranṣẹ, a fọwọsi isanwo lẹsẹkẹsẹ. Ṣe o san pẹlu MoMo? Fi aworan isanwo ranṣẹ si oluranlọwọ VIP wa.',
-      ig: 'Ị kwụrụ na Whop? Ọ dịghị ihe ị ga-eziga, a na-akwado ya ozugbo. Ị kwụrụ site na MoMo? Zitere onye enyemaka VIP anyị foto ịkwụ ụgwọ.',
-      pcm: 'You pay for Whop? Nothing to send, dem confirm am sharp sharp. You pay with MoMo? Send the payment screenshot to our VIP assistant, we go confirm am normally within 30 minutes.',
-      de: 'Auf Whop bezahlt? Nichts zu schicken, die Zahlung ist sofort bestätigt. Mit MoMo bezahlt? Schick den Beleg an unseren VIP-Assistenten, wir bestätigen meist innerhalb von 30 Minuten.',
-      hi: 'Whop पर भुगतान किया? कुछ भेजने की ज़रूरत नहीं, भुगतान तुरंत पक्का हो जाता है। घाना में मोबाइल मनी से भुगतान किया? स्क्रीनशॉट हमारे VIP सहायक को भेजें।' } },
+    a: { en: 'Paid on Whop? Nothing to send, your payment is confirmed at once. Paid another way? Send the payment screenshot to our VIP assistant and we confirm it, usually within 30 minutes.',
+      fr: 'Payé sur Whop? Rien à envoyer, votre paiement est confirmé tout de suite. Payé autrement ? Envoyez la capture à notre assistant VIP, nous confirmons en général sous 30 minutes.',
+      es: '¿Pagaste en Whop? No tienes que enviar nada, tu pago se confirma al instante. ¿Pagaste de otra forma? Envía la captura a nuestro asistente VIP y lo confirmamos, normalmente en 30 minutos.',
+      pt: 'Pagou na Whop? Não precisa de enviar nada, o pagamento é confirmado logo. Pagou de outra forma? Envie o comprovativo ao nosso assistente VIP e confirmamos, normalmente em 30 minutos.',
+      ar: 'دفعت على Whop؟ لا ترسل شيئا، يتأكد الدفع فورا. دفعت بطريقة أخرى؟ أرسل صورة الإيصال إلى مساعد VIP ونؤكدها عادة خلال 30 دقيقة.',
+      sw: 'Umelipa kwenye Whop? Hakuna cha kutuma, malipo yanathibitishwa mara moja. Umelipa kwa njia nyingine? Tuma picha ya malipo kwa msaidizi wetu wa VIP.',
+      ha: 'Ka biya a Whop? Babu abin aikawa, an tabbatar da biyan nan take. Ka biya ta wata hanya? Aika hoton biyan zuwa mataimakin VIP dinmu.',
+      yo: 'Ṣe o san lori Whop? Ko si nkankan lati fi ranṣẹ, a fọwọsi isanwo lẹsẹkẹsẹ. Ṣe o san ni ọna miiran? Fi aworan isanwo ranṣẹ si oluranlọwọ VIP wa.',
+      ig: 'Ị kwụrụ na Whop? Ọ dịghị ihe ị ga-eziga, a na-akwado ya ozugbo. Ị kwụrụ n’ụzọ ọzọ? Zitere onye enyemaka VIP anyị foto ịkwụ ụgwọ.',
+      pcm: 'You pay for Whop? Nothing to send, dem confirm am sharp sharp. You pay another way? Send the payment screenshot to our VIP assistant, we go confirm am normally within 30 minutes.',
+      de: 'Auf Whop bezahlt? Nichts zu schicken, die Zahlung ist sofort bestätigt. Anders bezahlt? Schick den Beleg an unseren VIP-Assistenten, wir bestätigen meist innerhalb von 30 Minuten.',
+      hi: 'Whop पर भुगतान किया? कुछ भेजने की ज़रूरत नहीं, भुगतान तुरंत पक्का हो जाता है। किसी और तरीके से भुगतान किया? स्क्रीनशॉट हमारे VIP सहायक को भेजें।' } },
   { id: 'join', act: 'talk', w: ['join link', 'link', 'invite', 'how do i join', 'get in', 'entry', 'lien', 'rejoindre', 'enlace', 'unirme', 'entrar', 'رابط', 'انضمام', 'kiungo', 'kujiunga', 'hanyar shiga', 'shiga', 'ọna abawọle', 'darapọ', 'njikọ', 'sonye', 'beitreten', 'लिंक', 'शामिल'],
-    a: { en: 'Right after you pay on Whop. Telegram: one tap opens our VIP bot, send it the email you paid with and your private link comes in seconds. Email: you are all set. Mobile Money: usually within 30 minutes.',
-      fr: 'Juste après le paiement sur Whop. Telegram: un toucher ouvre notre bot VIP, envoyez l’e-mail utilisé et votre lien privé arrive en quelques secondes. E-mail: tout est prêt. Mobile Money: en général sous 30 minutes.',
-      es: 'Justo después de pagar en Whop. Telegram: un toque abre nuestro bot VIP, envía el correo con el que pagaste y tu enlace privado llega en segundos. Correo: ya está todo listo. Mobile Money: normalmente en 30 minutos.',
-      pt: 'Logo depois de pagar na Whop. Telegram: um toque abre o nosso bot VIP, envie o email com que pagou e o seu link privado chega em segundos. Email: está tudo pronto. Mobile Money: normalmente em 30 minutos.',
+    a: { en: 'Right after you pay on Whop. Telegram: one tap opens our VIP bot, send it the email you paid with and your private link comes in seconds. Email: you are all set. Other ways: usually within 30 minutes.',
+      fr: 'Juste après le paiement sur Whop. Telegram: un toucher ouvre notre bot VIP, envoyez l’e-mail utilisé et votre lien privé arrive en quelques secondes. E-mail: tout est prêt. Autres moyens: en général sous 30 minutes.',
+      es: 'Justo después de pagar en Whop. Telegram: un toque abre nuestro bot VIP, envía el correo con el que pagaste y tu enlace privado llega en segundos. Correo: ya está todo listo. Otras formas: normalmente en 30 minutos.',
+      pt: 'Logo depois de pagar na Whop. Telegram: um toque abre o nosso bot VIP, envie o email com que pagou e o seu link privado chega em segundos. Email: está tudo pronto. Outras formas: normalmente em 30 minutos.',
       ar: 'فور الدفع على Whop. تيليجرام: لمسة واحدة تفتح بوت VIP، أرسل البريد الذي دفعت به ويصلك رابطك الخاص خلال ثوان. البريد: كل شيء جاهز. المحفظة: عادة خلال 30 دقيقة.',
       sw: 'Mara baada ya kulipa kwenye Whop. Telegram: bonyeza mara moja kufungua bot yetu ya VIP, tuma barua pepe uliyolipia na kiungo chako kinakuja kwa sekunde. Barua pepe: uko tayari.',
       ha: 'Nan take bayan ka biya a Whop. Telegram: danna sau daya bot din VIP ya bude, aika imel din da ka biya da shi, hanyar shiga ta zo cikin dakiku. Imel: komai ya shirya.',
@@ -1995,18 +1995,18 @@ const KB = [
       de: 'Vision Premium wird vom Match-Vision-Team betrieben, demselben Team der täglichen YouTube-Prognosen. Jede Zahlung wird mit Referenz erfasst.',
       hi: 'Vision Premium को Match Vision टीम चलाती है, वही टीम जो रोज YouTube पर भविष्यवाणी करती है।' } },
   { id: 'renew', w: ['renew', 'how long', 'days left', 'subscription', 'cancel', 'expire', 'renouveler', 'duree', 'renovar', 'cuanto dura', 'renovar assinatura', 'تجديد', 'كم يوم', 'kuongeza', 'muda gani', 'sabuntawa', 'kwana nawa', 'tunse', 'ogologo', 'verlängern', 'wie lange', 'नवीनीकरण', 'कितने दिन'],
-    a: { en: 'Card, Google Pay and Apple Pay renew by themselves every month through Whop, so you never lose your place. Cancel any time in your Whop account. Paid by Mobile Money? That lasts 30 days: we remind you before it ends.',
-      fr: 'Carte, Google Pay et Apple Pay se renouvellent chaque mois via Whop. Résiliez à tout moment dans votre compte Whop. Mobile Money: 30 jours, nous vous prévenons avant la fin.',
-      es: 'Tarjeta, Google Pay y Apple Pay se renuevan solos cada mes con Whop. Cancela cuando quieras en tu cuenta de Whop. Mobile Money: 30 días, te avisamos antes de que termine.',
-      pt: 'Cartão, Google Pay e Apple Pay renovam sozinhos todos os meses pela Whop. Cancele quando quiser na sua conta Whop. Mobile Money: 30 dias, avisamos antes de acabar.',
+    a: { en: 'Card, Google Pay and Apple Pay renew by themselves every month through Whop, so you never lose your place. Cancel any time in your Whop account. Paid another way? That lasts 30 days: we remind you before it ends.',
+      fr: 'Carte, Google Pay et Apple Pay se renouvellent chaque mois via Whop. Résiliez à tout moment dans votre compte Whop. Autres moyens : 30 jours, nous vous prévenons avant la fin.',
+      es: 'Tarjeta, Google Pay y Apple Pay se renuevan solos cada mes con Whop. Cancela cuando quieras en tu cuenta de Whop. Otras formas: 30 días, te avisamos antes de que termine.',
+      pt: 'Cartão, Google Pay e Apple Pay renovam sozinhos todos os meses pela Whop. Cancele quando quiser na sua conta Whop. Outras formas: 30 dias, avisamos antes de acabar.',
       ar: 'البطاقة وGoogle Pay وApple Pay تتجدد تلقائيا كل شهر عبر Whop. يمكنك الإلغاء في أي وقت من حسابك في Whop. الدفع عبر المحفظة يدوم 30 يوما ونذكرك قبل الانتهاء.',
-      sw: 'Kadi, Google Pay na Apple Pay zinajirudia kila mwezi kupitia Whop. Sitisha wakati wowote kwenye akaunti yako ya Whop. Mobile Money: siku 30, tunakukumbusha kabla ya kuisha.',
-      ha: 'Kati, Google Pay da Apple Pay suna sabuntawa kowane wata ta Whop. Ka dakatar a kowane lokaci a asusun ka na Whop. Mobile Money: kwana 30, muna tunatar da kai kafin ya kare.',
-      yo: 'Kaadi, Google Pay ati Apple Pay n tunse funrara wọn ni oṣooṣu nipasẹ Whop. Fagilee nigbakugba ninu akọọlẹ Whop rẹ. Mobile Money: ọjọ 30, a o ranti ọ ṣaaju ki o to pari.',
-      ig: 'Kaadị, Google Pay na Apple Pay na-emeghari onwe ha kwa ọnwa site na Whop. Kwụsị mgbe ọbụla n’akaụntụ Whop gị. Mobile Money: ụbọchị 30, anyị ga-echetara gị tupu ọ gwụ.',
+      sw: 'Kadi, Google Pay na Apple Pay zinajirudia kila mwezi kupitia Whop. Sitisha wakati wowote kwenye akaunti yako ya Whop. Njia nyingine: siku 30, tunakukumbusha kabla ya kuisha.',
+      ha: 'Kati, Google Pay da Apple Pay suna sabuntawa kowane wata ta Whop. Ka dakatar a kowane lokaci a asusun ka na Whop. Wasu hanyoyi: kwana 30, muna tunatar da kai kafin ya kare.',
+      yo: 'Kaadi, Google Pay ati Apple Pay n tunse funrara wọn ni oṣooṣu nipasẹ Whop. Fagilee nigbakugba ninu akọọlẹ Whop rẹ. Awọn ọna miiran: ọjọ 30, a o ranti ọ ṣaaju ki o to pari.',
+      ig: 'Kaadị, Google Pay na Apple Pay na-emeghari onwe ha kwa ọnwa site na Whop. Kwụsị mgbe ọbụla n’akaụntụ Whop gị. Ụzọ ndị ọzọ: ụbọchị 30, anyị ga-echetara gị tupu ọ gwụ.',
       pcm: 'Card, Google Pay and Apple Pay dey renew by themselves every month through Whop. You fit cancel anytime for your Whop account. Momo payment na 30 days, we go remind you before e finish.',
-      de: 'Karte, Google Pay und Apple Pay verlängern sich jeden Monat über Whop. Jederzeit kündbar in deinem Whop-Konto. Mobile Money gilt 30 Tage, wir erinnern dich vorher.',
-      hi: 'कार्ड, Google Pay और Apple Pay हर महीने Whop से अपने आप रिन्यू होते हैं। अपने Whop अकाउंट में कभी भी कैंसल करें। Mobile Money 30 दिन चलता है।' } },
+      de: 'Karte, Google Pay und Apple Pay verlängern sich jeden Monat über Whop. Jederzeit kündbar in deinem Whop-Konto. Andere Zahlungswege gelten 30 Tage, wir erinnern dich vorher.',
+      hi: 'कार्ड, Google Pay और Apple Pay हर महीने Whop से अपने आप रिन्यू होते हैं। अपने Whop अकाउंट में कभी भी कैंसल करें। दूसरे तरीके से भुगतान 30 दिन चलता है।' } },
   { id: 'human', act: 'talk', w: ['human', 'person', 'admin', 'talk', 'speak', 'contact', 'help', 'support', 'message', 'humain', 'parler', 'persona', 'hablar', 'pessoa', 'falar', 'شخص', 'تحدث', 'mtu', 'ongea', 'mutum', 'magana', 'eniyan', 'sọrọ', 'mmadụ', 'okwu', 'mensch', 'sprechen', 'व्यक्ति', 'बात'],
     a: { en: 'Of course. Tap below to message the Match Vision team. We reply as soon as we can.',
       fr: "Bien sûr. Touchez ci-dessous pour écrire à l'équipe Match Vision. Nous répondons dès que possible.",
