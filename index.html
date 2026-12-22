@@ -388,13 +388,13 @@ html body .tabs button.on.lv:before{background:#FF453A!important}
   <a class="lg" href="#"><img src="icons/icon-192.png" alt="Match Vision"></a>
   <nav><a href="vip/#t-terms">Terms</a><a href="vip/#t-refund">Refunds</a><a href="vip/#t-play">Responsible Play</a><a href="vip/#t-privacy">Privacy</a><a href="vip/#faq">FAQ</a></nav>
   <div class="age"><span>Adults only. Predictions are based on data and analysis. No outcome is guaranteed.</span></div>
-  <div class="cp2">© 2026 Match Vision · Home <span id="homeVer">9.1.3</span></div>
+  <div class="cp2">© 2026 Match Vision · Home <span id="homeVer">9.1.4</span></div>
   <a class="top" href="#">Back to top ↑</a>
 </footer>
 </div>
 
 <script>
-const PAGE_VERSION='9.1.3';   // 9.1.2 S11 WEB-10: the footer shows this number by itself
+const PAGE_VERSION='9.1.4';   // 9.1.2 S11 WEB-10: the footer shows this number by itself
 try{document.getElementById('homeVer').textContent=PAGE_VERSION;}catch(e){}   // 8.1.0 (#196): reads the small site file + today's softened cards from the bot
 const APP='https://kwabenaphill.github.io/matchvision-app/';
 const $=id=>document.getElementById(id);
@@ -674,11 +674,11 @@ async function wonSlips(){try{WONJ=await getJSON(APP+'join/vip.json');}catch(e){
 function renderWon(){try{const j=WONJ||{};const lim=wonDay();
   const nice=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
   const v=(j.days||[]).filter(x=>x.of&&x.date===lim&&x.img&&(x.mode==='singles'?x.fwd===true:x.won===x.of)).map(x=>({k:'Vision Premium won',d:x.date,img:x.sm||x.img,t:x.mode==='singles'?`${nice(x.date)} · VIP ${x.won} of ${x.of} won · ${x.units>0?'+':''}${Number(x.units||0).toFixed(2)} U`:`${nice(x.date)} · ${x.of} of ${x.of} won${x.odds?' · total odds '+Number(x.odds).toFixed(2):''}`}));
-  /* 8.6.0 #567 (his pick 19 Dec): a Rollover day that won every pick, its own result card unchanged */
-  const ro=(j.ro||[]).filter(x=>x.of&&x.won===x.of&&(x.day||0)>=3&&x.date===lim&&x.img).map(x=>({k:'Rollover won',d:x.date,img:x.img,t:`${nice(x.date)} · Rollover${x.day?' day '+x.day:''} · ${x.won} of ${x.of} won`}));
+  /* S14.1 (Philip 22 Dec): the Rollover from 3 straight wins, first; off at a loss, back when all days are won */
+  const ro=(j.ro||[]).filter(x=>x.of&&x.won===x.of&&(x.wins||0)>=3&&x.date===lim&&x.img).map(x=>({k:'Rollover won',d:x.date,img:x.img,t:`${nice(x.date)} · Rollover · ${x.all?`all ${x.wins} days won`:`${x.wins} wins in a row`}`}));
   const wkEnd=x=>{const a=new Date(x.date+'T12:00:00Z');return [6,7].map(k=>new Date(a.getTime()+k*864e5).toISOString().slice(0,10));};   /* 8.7.0 S1.12: the week's Sunday and the Monday after */
   const wk=(j.weekly||[]).filter(x=>x.of&&x.won===x.of&&x.img&&wkEnd(x).includes(lim)).map(x=>({k:'VIP Weekly Acca won',d:x.date,img:x.img,t:`${x.week||nice(x.date)} · VIP Weekly Acca · ${x.won} of ${x.of} won`}));
-  const all=wk.concat(v.concat(ro).sort((a,b)=>a.d<b.d?1:-1)).slice(0,4);
+  const all=ro.concat(wk,v).slice(0,4);
   $('wonBox').innerHTML=all.map(x=>`<div class="sh rv"><svg width="14" height="14" style="color:var(--gold)"><use href="#i-cr"/></svg><span style="color:var(--gold)">${esc(x.k)}</span></div><div class="wonc rv"><img src="${APP+esc(x.img)}" alt="${esc(x.k)}" loading="lazy"><p>${esc(x.t)}</p></div>`).join('');reveal();}catch(e){}}
 wonSlips();
 (function(){function room(){document.querySelectorAll('.g5').forEach(c=>{const h=c.querySelector('.h'),p=c.querySelector('.s5');if(!h||!p||!p.offsetWidth)return;

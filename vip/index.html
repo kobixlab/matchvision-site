@@ -1068,7 +1068,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '8.12.2';   // 8.12.2 (Philip 22 Dec): the bottom Pay Now opens Whop once, Back returns to the page; 8.11.0 (S10.16, Philip 22 Dec): My Way Is Not Here replaces the MoMo row; no MoMo in the answers
+const PAGE_VERSION = '8.12.3';   // 8.12.3 S14.1 the Rollover from 3 straight wins; 8.12.1 (Philip 22 Dec): the bottom Pay Now opens Whop once, Back returns to the page; 8.11.0 (S10.16, Philip 22 Dec): My Way Is Not Here replaces the MoMo row; no MoMo in the answers
 //   // 7.7.0 (S1.2, Philip 20 Dec): Other Ways To Pay (Binance) slides down under his pay buttons; Ghana MoMo button (switches from the bot).     // 7.6.0 (#462 #463, 16 Dec 03:00 night build): the VIP app section right under payment, pay badges, his small rows.   // 7.5.4 (#257, Philip 12 Dec 13:43 "this is an international thing"): pick times in each visitor's own time
 // was 7.5.3:   // 7.5.3 (#247, Philip 12 Dec 12:37): the video music 20% lower
 //   // 7.5.2 (#242, Philip 12 Dec 05:29-05:32): the video without units (WE SHOW EVERY RESULT)
@@ -1442,8 +1442,10 @@ function fitLines() {
     if (!el.offsetWidth) return;
     el.style.fontSize = ''; el.style.whiteSpace = 'nowrap';
     let px = parseFloat(getComputedStyle(el).fontSize);
-    while (el.scrollWidth > el.clientWidth + 1 && px > f[1]) { px -= 0.5; el.style.fontSize = px + 'px'; }
-    if (el.scrollWidth > el.clientWidth + 1) { el.style.whiteSpace = ''; el.style.fontSize = ''; }
+    const tag = f[0] === '.shot div' && el.querySelector('span');   // S14.1: the room right of the tag stays
+    const over = function () { return el.scrollWidth > el.clientWidth + 1 || (tag && el.getBoundingClientRect().right - tag.getBoundingClientRect().right < 13); };
+    while (over() && px > f[1]) { px -= 0.5; el.style.fontSize = px + 'px'; }
+    if (over()) { el.style.whiteSpace = ''; el.style.fontSize = ''; }
   }); });
 }
 fitLines(); addEventListener('resize', fitLines); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLines);
@@ -1599,9 +1601,11 @@ function showRecord(list) {
   function xtra(r, kind, title) { shots.push({ src: MVA + r.img, title: title, date: r.date }); return { r: r, v: shots.length - 1, k: kind }; }
   const T = XT.map(function (r) { return xtra(r, 'Top 10 Picks', 'Top 10 Picks · ' + words(r.date) + ' · ' + r.won + ' Of ' + r.of + ' Won'); });
   const Wk = XW.map(function (r) { return xtra(r, 'VIP Weekly Acca', 'VIP Weekly Acca · ' + (r.week || words(r.date)) + ' · All Won'); });
-  // S12 WEB-22 (Report 2): a won Rollover day (every pick won) shows in Recent Wins too
-  const Ro = ((window.MVX || {}).ro || []).filter(function (r) { return r.img && r.of && r.won === r.of && r.date >= WINS_FROM; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; }).map(function (r) { return xtra(r, 'Rollover', 'Rollover' + (r.day ? ' Day ' + r.day : '') + ' · ' + words(r.date) + ' · All Won'); });
-  const wins = [];
+  // S14.1 (Philip 22 Dec): the Rollover shows only from 3 straight wins (one card, the newest day) and it is the first card; the bot takes it
+  // off at the first loss and puts it back when all days are won
+  const Ro = ((window.MVX || {}).ro || []).filter(function (r) { return r.img && r.of && r.won === r.of && r.wins >= 3 && r.date >= WINS_FROM; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; }).map(function (r) { return xtra(r, 'Rollover', 'Rollover · ' + words(r.date) + ' · ' + roTag(r)); });
+  function roTag(r) { return r.all ? 'All ' + r.wins + ' Won' : r.wins + ' Wins'; }
+  const wins = Ro[0] && Date.now() - Date.parse(Ro[0].r.date) < 8 * 864e5 ? [Ro.shift()] : [];   // first for a week, then in turn with the others
   for (let i = 0; wins.length < WINS_MAX && (i < T.length || i < Wk.length || i < vipW.length || i < Ro.length); i++) {
     if (T[i]) wins.push(T[i]);
     if (Wk[i] && wins.length < WINS_MAX) wins.push(Wk[i]);
@@ -1611,7 +1615,7 @@ function showRecord(list) {
   $('rail').innerHTML = wins.map(function (x, i) { const r = x.r;
     const _u = x.k === 'vip' && r.won !== r.of && typeof r.units === 'number';   // S11 (Philip 22 Dec): a VIP day not all won shows its units, green
     const c = r.won === r.of ? '' : _u ? (r.units >= 0 ? '' : 'll') : r.won === 0 ? 'll' : 'pp';  // green, red or amber
-    return '<button type="button" class="shot" data-s="' + i + '" data-v="' + x.v + '"><img loading="eager" fetchpriority="low" decoding="async" src="' + MVA + (r.sm || r.img) + '" data-full="' + MVA + r.img + '" onerror="cardErr(this)" alt="' + (x.k === 'vip' ? 'Vision Premium' : x.k) + ' ' + words(r.date) + '"><div>' + (x.k === 'vip' ? '' : x.k + ' · ') + words(r.date) + '<span class="' + c + '">' + (_u ? (r.units >= 0 ? '+' : '\u2212') + Math.abs(r.units).toFixed(2) + ' U' : r.won + '/' + r.of + ' Won') + '</span></div></button>';
+    return '<button type="button" class="shot" data-s="' + i + '" data-v="' + x.v + '"><img loading="eager" fetchpriority="low" decoding="async" src="' + MVA + (r.sm || r.img) + '" data-full="' + MVA + r.img + '" onerror="cardErr(this)" alt="' + (x.k === 'vip' ? 'Vision Premium' : x.k) + ' ' + words(r.date) + '"><div>' + (x.k === 'vip' ? '' : x.k + ' · ') + (x.k === 'Rollover' ? words(r.date).replace(/^\S+ /, '') : words(r.date)) + '<span class="' + c + '">' + (_u ? (r.units >= 0 ? '+' : '\u2212') + Math.abs(r.units).toFixed(2) + ' U' : x.k === 'Rollover' ? roTag(r) : r.won + '/' + r.of + ' Won') + '</span></div></button>';
   }).join('') || '<p class="lead">Our recent VIP wins show here.</p>';
   $('rail').onclick = function (e) { const b = e.target.closest('.shot'); if (!b) return; if (+b.dataset.s !== cardAt) { pausedUntil = Date.now() + 4000; goCard(+b.dataset.s); } else openViewer(+b.dataset.v); };
   $('dots').innerHTML = wins.map(function (_, i) { return '<i data-i="' + i + '"></i>'; }).join('');
@@ -1648,7 +1652,7 @@ document.addEventListener('click', function (e) { const b = e.target.closest('[d
 $('barPay').addEventListener('click', function (e) {
   e.preventDefault();
   const go = DOOR1 ? BOT + '?start=vip_room' : (W || WHOP.any);   // 6.9.9: door 1, the VIP bot (job P: Whop, their own link from the bot)
-  if (go) { location.href = go; return; }   // 8.12.2 (Philip 22 Dec): the same tab like the top button, Back returns here ('noopener' made window.open answer null, so both tabs went to Whop)
+  if (go) { location.href = go; return; }   // 8.12.1 (Philip 22 Dec): the same tab like the top button, Back returns here ('noopener' made window.open answer null, so both tabs went to Whop)
   $('join').scrollIntoView({ behavior: 'smooth', block: 'start' });
   setTimeout(function () { const p = $('picker'); p.classList.remove('flash'); void p.offsetWidth; p.classList.add('flash'); }, 500);
 });
