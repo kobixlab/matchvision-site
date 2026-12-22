@@ -1069,7 +1069,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '8.12.0';   // 8.11.0 (S10.16, Philip 22 Dec): My Way Is Not Here replaces the MoMo row; no MoMo in the answers
+const PAGE_VERSION = '8.12.1';   // 8.12.1 (Philip 22 Dec): the bottom Pay Now opens Whop once, Back returns to the page; 8.11.0 (S10.16, Philip 22 Dec): My Way Is Not Here replaces the MoMo row; no MoMo in the answers
 //   // 7.7.0 (S1.2, Philip 20 Dec): Other Ways To Pay (Binance) slides down under his pay buttons; Ghana MoMo button (switches from the bot).     // 7.6.0 (#462 #463, 16 Dec 03:00 night build): the VIP app section right under payment, pay badges, his small rows.   // 7.5.4 (#257, Philip 12 Dec 13:43 "this is an international thing"): pick times in each visitor's own time
 // was 7.5.3:   // 7.5.3 (#247, Philip 12 Dec 12:37): the video music 20% lower
 //   // 7.5.2 (#242, Philip 12 Dec 05:29-05:32): the video without units (WE SHOW EVERY RESULT)
@@ -1649,7 +1649,7 @@ document.addEventListener('click', function (e) { const b = e.target.closest('[d
 $('barPay').addEventListener('click', function (e) {
   e.preventDefault();
   const go = DOOR1 ? BOT + '?start=vip_room' : (W || WHOP.any);   // 6.9.9: door 1, the VIP bot (job P: Whop, their own link from the bot)
-  if (go) { const w = window.open(go, '_blank', 'noopener'); if (!w) location.href = go; return; }   // 6.9.6 (Philip 1 Dec 21:03): STRAIGHT to Whop, every country
+  if (go) { location.href = go; return; }   // 8.12.1 (Philip 22 Dec): the same tab like the top button, Back returns here ('noopener' made window.open answer null, so both tabs went to Whop)
   $('join').scrollIntoView({ behavior: 'smooth', block: 'start' });
   setTimeout(function () { const p = $('picker'); p.classList.remove('flash'); void p.offsetWidth; p.classList.add('flash'); }, 500);
 });
