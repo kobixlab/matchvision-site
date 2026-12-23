@@ -899,7 +899,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
         <li>If betting stops being fun, take a break and talk to someone you trust or a local gambling support service.</li>
       </ul></div></details>
       <details id="t-privacy"><summary>Privacy</summary><div class="body"><ul>
-        <li>We keep only what we need to run your membership: your Telegram name or the email you chose for your games, your country, your payment reference and the dates of your membership.</li>
+        <li>We keep only what we need to run your membership: your Telegram name or the email you chose for your games, your payment reference and the dates of your membership.</li>
         <li>We never sell or share your details.</li>
         <li>This page remembers where you want your games and your chat language, on your own phone only.</li>
         <li>Payments made through a payment provider are handled by that provider. We never see or keep your card details.</li>
@@ -1068,7 +1068,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '8.12.4';   // 8.12.4 S14.2 VIP Singles, not VIP Result; 8.12.3 S14.1 the Rollover from 3 straight wins; 8.12.1 (Philip 22 Dec): the bottom Pay Now opens Whop once, Back returns to the page; 8.11.0 (S10.16, Philip 22 Dec): My Way Is Not Here replaces the MoMo row; no MoMo in the answers
+const PAGE_VERSION = '8.12.5';   // 8.12.5 S14.5 no "choose your country" in the chat's other languages or in Privacy; 8.12.4 S14.2 VIP Singles, not VIP Result; 8.12.3 S14.1 the Rollover from 3 straight wins; 8.12.1 (Philip 22 Dec): the bottom Pay Now opens Whop once, Back returns to the page; 8.11.0 (S10.16, Philip 22 Dec): My Way Is Not Here replaces the MoMo row; no MoMo in the answers
 //   // 7.7.0 (S1.2, Philip 20 Dec): Other Ways To Pay (Binance) slides down under his pay buttons; Ghana MoMo button (switches from the bot).     // 7.6.0 (#462 #463, 16 Dec 03:00 night build): the VIP app section right under payment, pay badges, his small rows.   // 7.5.4 (#257, Philip 12 Dec 13:43 "this is an international thing"): pick times in each visitor's own time
 // was 7.5.3:   // 7.5.3 (#247, Philip 12 Dec 12:37): the video music 20% lower
 //   // 7.5.2 (#242, Philip 12 Dec 05:29-05:32): the video without units (WE SHOW EVERY RESULT)
@@ -1822,17 +1822,17 @@ const KB = [
       hi: 'कीमत सबके लिए एक जैसी है, {U} USD हर महीने। कोई छूट कोड या फ्री ट्रायल नहीं है।' } },
   { id: 'howpay', act: 'pay', w: ['how do i pay', 'how to pay', 'payment', 'pay', 'momo', 'mobile money', 'card', 'visa', 'mastercard', 'google pay', 'apple pay', 'bank', 'mpesa', 'm-pesa', 'transfer', 'payer', 'paiement', 'pagar', 'pago', 'pagamento', 'دفع', 'الدفع', 'lipa', 'malipo', 'biya', 'san owo', 'ịkwụ ụgwọ', 'bezahlen', 'zahlung', 'भुगतान'],
     a: { en: 'Choose where you want your games, then tap Pay. You go straight to our secure Whop checkout: card, Google Pay or Apple Pay, no Telegram needed. Binance and other ways are under Pay With Other Ways.',
-      fr: 'Choisissez votre pays, le moyen de paiement et où recevoir vos pronostics, puis touchez Payer. Vous allez directement sur notre paiement sécurisé Whop: carte, Google Pay ou Apple Pay, sans Telegram.',
-      es: 'Elige tu país, cómo pagar y dónde quieres tus pronósticos, y toca Pagar. Vas directo a nuestro pago seguro en Whop: tarjeta, Google Pay o Apple Pay, sin Telegram.',
-      pt: 'Escolha o seu país, a forma de pagamento e onde quer os palpites, e toque em Pagar. Vai direto para o nosso pagamento seguro na Whop: cartão, Google Pay ou Apple Pay, sem Telegram.',
-      ar: 'اختر بلدك وطريقة الدفع وأين تريد التوقعات ثم اضغط ادفع. تنتقل مباشرة إلى صفحة الدفع الآمنة على Whop: بطاقة أو Google Pay أو Apple Pay، بدون تيليجرام.',
-      sw: 'Chagua nchi yako, njia ya malipo na mahali unapotaka utabiri, kisha bonyeza Lipa. Unaenda moja kwa moja kwenye malipo salama ya Whop: kadi, Google Pay au Apple Pay, bila Telegram.',
-      ha: 'Zabi kasarka, hanyar biya da inda kake son hasashen, sannan ka danna Biya. Za ka je kai tsaye shafin biya na Whop: kati, Google Pay ko Apple Pay, babu bukatar Telegram.',
-      yo: 'Yan orilẹ-ede rẹ, ọna isanwo ati ibi ti o fẹ gba asọtẹlẹ, lẹhinna tẹ San. O lọ taara si oju-iwe isanwo Whop: kaadi, Google Pay tabi Apple Pay, laisi Telegram.',
-      ig: 'Họrọ obodo gị, otu ị ga-esi kwụọ na ebe ị chọrọ amụma, pịa Kwụọ. Ị ga-aga ozugbo na ibe ịkwụ ụgwọ Whop: kaadị, Google Pay ma ọ bụ Apple Pay, na-enweghị Telegram.',
-      pcm: 'Pick your country, how you wan pay and where you want your games, then tap Pay. You go straight to our Whop checkout: card, Google Pay or Apple Pay, no Telegram needed.',
-      de: 'Wähle dein Land, die Zahlungsart und wo du deine Tipps bekommen willst, und tippe auf Bezahlen. Du kommst direkt zur sicheren Whop-Kasse: Karte, Google Pay oder Apple Pay, ohne Telegram.',
-      hi: 'अपना देश, भुगतान का तरीका और टिप्स कहाँ चाहिए यह चुनें, फिर Pay दबाएं। आप सीधे हमारे सुरक्षित Whop चेकआउट पर जाते हैं: कार्ड, Google Pay या Apple Pay, Telegram की ज़रूरत नहीं।' } },
+      fr: 'Choisissez où recevoir vos pronostics, puis touchez Payer. Vous allez directement sur notre paiement sécurisé Whop: carte, Google Pay ou Apple Pay, sans Telegram.',
+      es: 'Elige dónde quieres tus pronósticos, y toca Pagar. Vas directo a nuestro pago seguro en Whop: tarjeta, Google Pay o Apple Pay, sin Telegram.',
+      pt: 'Escolha onde quer os palpites, e toque em Pagar. Vai direto para o nosso pagamento seguro na Whop: cartão, Google Pay ou Apple Pay, sem Telegram.',
+      ar: 'اختر أين تريد التوقعات ثم اضغط ادفع. تنتقل مباشرة إلى صفحة الدفع الآمنة على Whop: بطاقة أو Google Pay أو Apple Pay، بدون تيليجرام.',
+      sw: 'Chagua mahali unapotaka utabiri, kisha bonyeza Lipa. Unaenda moja kwa moja kwenye malipo salama ya Whop: kadi, Google Pay au Apple Pay, bila Telegram.',
+      ha: 'Zabi inda kake son hasashen, sannan ka danna Biya. Za ka je kai tsaye shafin biya na Whop: kati, Google Pay ko Apple Pay, babu bukatar Telegram.',
+      yo: 'Yan ibi ti o fẹ gba asọtẹlẹ, lẹhinna tẹ San. O lọ taara si oju-iwe isanwo Whop: kaadi, Google Pay tabi Apple Pay, laisi Telegram.',
+      ig: 'Họrọ ebe ị chọrọ amụma, pịa Kwụọ. Ị ga-aga ozugbo na ibe ịkwụ ụgwọ Whop: kaadị, Google Pay ma ọ bụ Apple Pay, na-enweghị Telegram.',
+      pcm: 'Pick where you want your games, then tap Pay. You go straight to our Whop checkout: card, Google Pay or Apple Pay, no Telegram needed.',
+      de: 'Wähle, wo du deine Tipps bekommen willst, und tippe auf Bezahlen. Du kommst direkt zur sicheren Whop-Kasse: Karte, Google Pay oder Apple Pay, ohne Telegram.',
+      hi: 'टिप्स कहाँ चाहिए यह चुनें, फिर Pay दबाएं। आप सीधे हमारे सुरक्षित Whop चेकआउट पर जाते हैं: कार्ड, Google Pay या Apple Pay, Telegram की ज़रूरत नहीं।' } },
   { id: 'payfail', act: 'talk', w: ['failed', 'did not work', 'not work', 'declined', 'error', 'problem paying', 'echec', 'echoue', 'fallo', 'falhou', 'فشل', 'imeshindwa', 'bai yi aiki ba', 'ko ṣiṣẹ', 'adaghị', 'fehler', 'विफल'],
     a: { en: 'If your payment did not go through, nothing was taken from you. Try again, or send us the payment message and we check it for you.',
       fr: "Si le paiement n'est pas passé, rien ne vous a été prélevé. Réessayez ou envoyez-nous le message de paiement.",
@@ -1899,18 +1899,18 @@ const KB = [
       de: 'Nein, zum Bezahlen brauchst du kein Telegram. Bezahle auf Whop und wähle, wo deine Tipps kommen: Telegram oder E-Mail. Telegram ist am schnellsten.',
       hi: 'नहीं, भुगतान के लिए Telegram ज़रूरी नहीं। Whop पर भुगतान करें और चुनें कि टिप्स कहाँ आएं: Telegram या ईमेल। Telegram सबसे तेज़ है।' } },
   { id: 'when', w: ['when', 'what time', 'time do', 'morning', 'kick off', 'kickoff', 'hour', 'quand', 'heure', 'cuando', 'hora', 'quando', 'متى', 'الساعة', 'lini', 'saa ngapi', 'yaushe', 'lokaci', 'igba wo', 'akoko', 'mgbe', 'oge', 'wann', 'uhrzeit', 'कब', 'समय'],
-    a: { en: 'VIP picks are posted every day around 05:00 GMT, before kick-off. Tell me your country and I will show you the time where you are.',
-      fr: "Les pronostics VIP sont publiés chaque jour vers 05:00 GMT, avant le coup d'envoi. Dites-moi votre pays et je vous donne l'heure chez vous.",
-      es: 'Los pronósticos VIP se publican cada día sobre las 05:00 GMT, antes del inicio. Dime tu país y te digo la hora donde estás.',
-      pt: 'Os palpites VIP são publicados todos os dias por volta das 05:00 GMT, antes do início. Diga-me o seu país e digo-lhe a hora aí.',
-      ar: 'تنشر توقعات VIP يوميا حوالي الساعة 05:00 بتوقيت جرينتش قبل المباريات. أخبرني ببلدك لأقول لك الوقت عندك.',
-      sw: 'Utabiri wa VIP huwekwa kila siku saa 05:00 GMT, kabla ya mechi. Niambie nchi yako nikuambie saa ya kwako.',
-      ha: 'Ana saka hasashen VIP kowace rana kusan 05:00 GMT, kafin wasa. Gaya mini kasarka in gaya maka lokacin ku.',
-      yo: 'A n fi asọtẹlẹ VIP sita lojoojumọ ni nkan bi 05:00 GMT, ṣaaju ere. Sọ orilẹ-ede rẹ fun mi ki n sọ akoko ibẹ.',
-      ig: 'A na-etinye amụma VIP kwa ụbọchị n’ihe dị ka 05:00 GMT, tupu egwuregwu. Gwa m obodo gị ka m gwa gị oge.',
-      pcm: 'VIP picks dey drop every day around 05:00 GMT, before kick-off. Tell me your country make I give you the time for your side.',
-      de: 'VIP-Tipps kommen täglich gegen 05:00 GMT, vor Anpfiff. Sag mir dein Land, dann nenne ich dir die Uhrzeit bei dir.',
-      hi: 'VIP टिप्स हर दिन लगभग 05:00 GMT पर आते हैं, मैच से पहले। अपना देश बताएं, मैं आपके यहां का समय बता दूंगा।' } },
+    a: { en: 'VIP picks are posted every day around 05:00 GMT, before kick-off.',
+      fr: "Les pronostics VIP sont publiés chaque jour vers 05:00 GMT, avant le coup d'envoi.",
+      es: 'Los pronósticos VIP se publican cada día sobre las 05:00 GMT, antes del inicio.',
+      pt: 'Os palpites VIP são publicados todos os dias por volta das 05:00 GMT, antes do início.',
+      ar: 'تنشر توقعات VIP يوميا حوالي الساعة 05:00 بتوقيت جرينتش قبل المباريات.',
+      sw: 'Utabiri wa VIP huwekwa kila siku saa 05:00 GMT, kabla ya mechi.',
+      ha: 'Ana saka hasashen VIP kowace rana kusan 05:00 GMT, kafin wasa.',
+      yo: 'A n fi asọtẹlẹ VIP sita lojoojumọ ni nkan bi 05:00 GMT, ṣaaju ere.',
+      ig: 'A na-etinye amụma VIP kwa ụbọchị n’ihe dị ka 05:00 GMT, tupu egwuregwu.',
+      pcm: 'VIP picks dey drop every day around 05:00 GMT, before kick-off.',
+      de: 'VIP-Tipps kommen täglich gegen 05:00 GMT, vor Anpfiff.',
+      hi: 'VIP टिप्स हर दिन लगभग 05:00 GMT पर आते हैं, मैच से पहले।' } },
   { id: 'howmany', w: ['how many picks', 'how many games', 'number of picks', 'combien de pronostics', 'cuantos', 'quantos', 'كم توقع', 'utabiri mangapi', 'hasashe nawa', 'melo', 'ole', 'wie viele', 'कितने'],
     a: { en: 'Only our highest-confidence picks of the day. Fewer picks, longer checks.',
       fr: 'Uniquement nos pronostics les plus sûrs du jour. Moins de pronostics, plus de vérifications.',
