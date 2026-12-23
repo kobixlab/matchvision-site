@@ -690,15 +690,15 @@ function renderWon(){try{const j=WONJ||{};const lim=wonDay();
   const all=ro.concat(wk,v).slice(0,4);
   $('wonBox').innerHTML=all.map(x=>`<div class="sh rv"><svg width="14" height="14" style="color:var(--gold)"><use href="#i-cr"/></svg><span style="color:var(--gold)">${esc(x.k)}</span></div><div class="wonc rv"><img src="${APP+esc(x.img)}" alt="${esc(x.k)}" loading="lazy"><p>${esc(x.t)}</p></div>`).join('');reveal();}catch(e){}}
 wonSlips();
-(function(){function room(){document.querySelectorAll('.g5').forEach(c=>{const h=c.querySelector('.h'),p=c.querySelector('.s5');if(!h||!p||!p.offsetWidth)return;
-    h.style.paddingRight='';const pr=Math.ceil(h.getBoundingClientRect().right-p.getBoundingClientRect().left+10);h.style.paddingRight=Math.max(pr,0)+'px';});}
-  ['liveBox','resBox'].forEach(id=>{const el=$(id);if(el&&'MutationObserver' in window)new MutationObserver(()=>requestAnimationFrame(room)).observe(el,{childList:true,subtree:true});});
-  window.addEventListener('resize',room);setTimeout(room,600);})();   /* 8.3.1 #542 the name runs up to the pill, then ... */
+function room(){document.querySelectorAll('.g5').forEach(c=>{const h=c.querySelector('.h'),p=c.querySelector('.s5');if(!h||!p||!p.offsetWidth)return;
+    h.style.paddingRight='';const pr=Math.ceil(h.getBoundingClientRect().right-p.getBoundingClientRect().left+10);h.style.paddingRight=Math.max(pr,0)+'px';});}   /* 8.3.1 #542 the name runs up to the pill, then ... */
 document.addEventListener('click',e=>{if(e.target.closest('#moreLive')){allLive=!allLive;render();}});
 document.addEventListener('click',e=>{const w=e.target.closest('.whyl,.mvr');if(!w)return;e.stopPropagation();e.preventDefault();const k=w.dataset.why;openWhy[k]=!openWhy[k];if(feed)render();},true);   /* 8.4.0 #552 tap = the reason opens under the pick, tap again = closes */
-(function(){function fit(){return;   /* 8.4.1 #562: no shrinking (his word), the members app layout instead */
-  const cv=document.createElement('canvas').getContext('2d');document.querySelectorAll('.g5 .gcp').forEach(t=>{const cw=t.clientWidth;if(!cw)return;t.style.fontSize='';const cs=getComputedStyle(t);const w=()=>{cv.font=`${cs.fontWeight} ${t.style.fontSize||cs.fontSize} ${cs.fontFamily}`;return cv.measureText(t.textContent).width;};let f=17;while(w()>cw-2&&f>11){f-=.5;t.style.fontSize=f+'px';}});}
-  ['liveBox','resBox'].forEach(id=>{const el=$(id);if(el&&'MutationObserver' in window)new MutationObserver(()=>requestAnimationFrame(fit)).observe(el,{childList:true,subtree:true});});window.addEventListener('resize',fit);document.addEventListener('click',()=>setTimeout(fit,30));})();   /* 8.4.0 #552: a long pick gets smaller instead of being cut, like the apps */
+(function(){let ep=0;const R=document.createRange(),wide=(e,tight)=>{R.selectNodeContents(e);return R.getBoundingClientRect().width>e.getBoundingClientRect().width+(tight?.02:-.5);};
+  function fit(){room();document.querySelectorAll('.g5 .gcp,.sl5 .s5p,.g5 .c5 b,.g5 .h b').forEach(t=>{if(!t.clientWidth)return;const tight=!t.matches('.gcp,.s5p'),key=()=>ep+'|'+t.clientWidth+'|'+t.parentElement.clientWidth+'|'+t.textContent;
+    if(t._fk===key())return;t.style.removeProperty('font-size');let f=parseFloat(getComputedStyle(t).fontSize)||16;while(f>9&&wide(t,tight)){f-=.5;t.style.setProperty('font-size',f+'px','important');}t._fk=key();});}
+  let q=0;const later=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;fit();});};new MutationObserver(later).observe(document.body,{childList:true,subtree:true});window.addEventListener('resize',later);document.addEventListener('click',()=>setTimeout(fit,30));
+  try{document.fonts.addEventListener('loadingdone',()=>{ep++;fit();});}catch(e){}fit();})();   /* 9.2.2 S14.26: same as the VIP App: a line that would be cut ("...") gets just small enough to show every word, once, and never moves again */
 $('rChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rDay=+b.dataset.r;document.querySelectorAll('#rChips button').forEach(x=>x.classList.toggle('on',x===b));renderResults();renderWon();});
 
 /* the bot's small site file first (fast), the full app feed if it is not there */
