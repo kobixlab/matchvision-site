@@ -19,7 +19,7 @@ window.setInterval=function(fn,ms,...a){if(typeof fn!=='function'||!(ms>=500))re
 <link rel="manifest" href="manifest-members.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Match Vision VIP 4.80</title>
+<title>Match Vision VIP 4.81</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -1364,7 +1364,7 @@ html body .mg5 .cpill.cf-g,html body .cpill.cf-g{color:#22C55E!important;border-
 html body .mg5 .cpill.cf-l,html body .cpill.cf-l{color:#DFFB51!important;border-color:rgba(223,251,81,.55)!important;background:rgba(223,251,81,.12)!important}
 html body .mg5 .cpill.cf-y,html body .cpill.cf-y{color:#FACC15!important;border-color:rgba(250,204,21,.5)!important;background:rgba(250,204,21,.12)!important}
 html body .mg5 .cpill.cf-r,html body .cpill.cf-r{color:#F97316!important;border-color:rgba(249,115,22,.55)!important;background:rgba(249,115,22,.12)!important}</style>
-<script>window.MV_VER="4.80";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
+<script>window.MV_VER="4.81";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
 <script>/* 4.37 #556: every picture keeps its space while it loads (its shape is remembered on the phone the first time it shows) */
 (function(){var R={};try{R=JSON.parse(localStorage.getItem('mvPicR')||'{}')||{};}catch(e){}var key=function(s){return String(s||'').split('?')[0].slice(-160);};
 function put(im){try{var r=R[key(im.getAttribute('src'))];if(r&&!im.style.aspectRatio)im.style.aspectRatio=r;}catch(e){}}var sv=0;
@@ -1575,7 +1575,7 @@ try{if(!localStorage.getItem('mv_mem_moved')){for(const k of Object.keys(localSt
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.80';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.80' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.81';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.81' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -1676,7 +1676,7 @@ async function unlockWith(lock,pin){const enc=new TextEncoder();
    mvapp/premium/members.json (the laptop sends them, 4.89.7). Read at most every 2 minutes; an old feed's list stays until then. */
 let premMem=null,premMemT=0;
 async function premMembers(){if(!prem)return;if(mbxKey()&&Date.now()-premMemT>120000){premMemT=Date.now();try{const r=await mbx('mvapp/premium/members.json',true);if(r.ok){const j=await r.json();if(Array.isArray(j.members))premMem=j.members;}}catch(e){}}if(premMem&&prem)prem.members=premMem;}
-async function unlockPremium(quiet,pin){premErr='';try{if(window.__mvTgP)await window.__mvTgP;const r=await fetchT(MV_API+'/api/vip?t='+Date.now(),{headers:MVH(),cache:'no-store'},12000);/* 4.29 (#478): 12 s limit */if(r.ok){const b=await r.json();if(b&&b.days){prem=b;prem.__h='member';try{const u=mvTgId();if(u)localStorage.setItem('mvPremS',JSON.stringify({id:u,b:b}));}catch(_){}return true;}}}catch(e){if(prem&&prem.__h==='member'&&mvSavedPrem())return false;/* 4.37 #554: a dropped network never takes the member's VIP off the screen */}prem=null;return false;const lock=feed&&feed.premium_lock;const p=pin||store.get(K.pin);if(!lock||!p){prem=null;return false;}if(!pin&&prem&&prem.__h&&prem.__h===lock.h){await premMembers();return true;}   // 3.74: opened already
+async function unlockPremium(quiet,pin){premErr='';try{if(window.__mvTgP)await window.__mvTgP;const r=await fetchT(MV_API+'/api/vip?t='+Date.now(),{headers:MVH(),cache:'no-store'},12000);/* 4.29 (#478): 12 s limit */if(r.ok){const b=await r.json();if(b&&b.days){prem=b;prem.__h='member';try{const u=mvTgId();if(u)localStorage.setItem('mvPremS',JSON.stringify({id:u,b:b}));}catch(_){}return true;}}else if(r.status>=500||r.status===429)throw new Error(r.status);}catch(e){const _p=mvSavedPrem();if(_p){if(!prem||prem.__h!=='member')prem=_p;return false;}premErr='wait';/* S14.140: a server error at opening keeps this member's saved VIP, or says it is loading *//* 4.37 #554: a dropped network never takes the member's VIP off the screen */}prem=null;return false;const lock=feed&&feed.premium_lock;const p=pin||store.get(K.pin);if(!lock||!p){prem=null;return false;}if(!pin&&prem&&prem.__h&&prem.__h===lock.h){await premMembers();return true;}   // 3.74: opened already
   try{const body=await unlockWith(lock,p);if(!body){prem=null;premErr='Wrong PIN. Use the PIN typed in Connect > App on the laptop.';if(pin)store.del(K.pin);return false;}prem=body;prem.__h=lock.h;if(pin)store.set(K.pin,pin);await premMembers();return true;}
   catch(e){prem=null;premErr='This phone could not open the lock ('+e.message+').';return false;}}
 
@@ -2907,7 +2907,7 @@ document.querySelector('.bottom-nav').onclick=e=>{const b=e.target.closest('.nav
  await loadFeed(true);clearTimeout(_t8);liveTick(true);})();
 setInterval(()=>{if(document.visibilityState==='visible')liveTick(false);},window.MV_LIVE_MS||5000);
 setInterval(()=>{if(document.visibilityState==='visible')loadFeed(true);},120000);
-setInterval(()=>{if(document.visibilityState==='visible'&&tab==='home'&&!subRender&&!$('sheet').classList.contains('open'))renderHome(true);},60000);
+setInterval(()=>{try{renderHeader();}catch(e){}if(document.visibilityState==='visible'&&tab==='home'&&!subRender&&!$('sheet').classList.contains('open'))renderHome(true);},60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){loadFeed(true);liveTick(true);}});
 window.addEventListener('online',()=>{loadFeed(true);liveTick(true);});
 function checkAppShellVersion(){const worker=navigator.serviceWorker&&navigator.serviceWorker.controller;if(!worker)return;const ch=new MessageChannel();
@@ -3418,7 +3418,8 @@ const _tk7=premTicketHTML;premTicketHTML=function(td){const P=(td&&td.picks)||[]
 /* 4.42 #575 (Philip 19 Dec, picked; 20 Dec 04:58 "the percentage will change to the tick"): once a game is decided his tick / cross
    takes the place of the confidence % on every row (banker, bonus, single, VIP, Rollover, ranked, games); not decided = the % stays */
 (function(){function tk(){document.querySelectorAll('.bkr .pvpc').forEach(p=>{const r=p.closest('.bkr');const lg=r&&r.querySelector(':scope > .leg, .leg');
-  if(!lg||!/\b(won|vw|lost)\b/.test(lg.className))return;lg.classList.add('t575');p.replaceWith(lg);});}
+  if(!lg||!/\b(won|vw|lost)\b/.test(lg.className))return;lg.classList.add('t575');p.replaceWith(lg);});
+  /* S14.142: a pick without a % keeps its tick in the same place */document.querySelectorAll('.bkr>.leg.won,.bkr>.leg.vw,.bkr>.leg.lost').forEach(l=>{const h=l.parentNode.querySelector(':scope > .pvhd');if(h&&!h.querySelector('.pvpc,.leg')){l.classList.add('t575');h.append(l);}});}
  new MutationObserver(tk).observe(document.documentElement,{childList:true,subtree:true});setInterval(tk,1000);tk();
  const s=document.createElement('style');s.textContent='html body .bkr .pvhd .leg.t575{position:static!important;margin:0 0 0 6px!important;flex:none}';document.head.appendChild(s);})();
 /* 4.42 #578 #586 (Philip 20 Dec 04:45 "the VIP is still showing the old style ... they may combine them ... the VIP should be the
@@ -3516,18 +3517,18 @@ const MVS_BTN='<button class="mvlb-s" type="button">'+MVS_IC+'Search</button>';
    el.addEventListener('click',e=>{if(!e.target.closest('.mvlb-r')||el.dataset.busy)return;el.dataset.busy='1';draw();loadFeed(false);liveTick(true);setTimeout(()=>{delete el.dataset.busy;draw();},9000);});}
   if(el.dataset.s){if(mvSrDraw)mvSrDraw();return;}if(_new===true)last='';if(!feed){el.style.display='none';return;}el.style.display='';
   let okS=0;try{okS=+localStorage.getItem('mvLiveOk')||0;}catch(_){}const sv=source==='saved'&&okS&&Date.now()-okS<=5*60e3;   /* 4.37 #554: a quick reopen keeps the LIVE line it had */
-  const ok=Math.max(feedOkAt||0,afOkAt||0,sv?okS:0);const old=(source!=='online'&&!sv)||!ok||Date.now()-ok>5*60e3;let html;
+  const ok=Math.max(feedOkAt||0,afOkAt||0,sv?okS:0);const off=navigator.onLine===false;const old=off||(source!=='online'&&!sv)||!ok||Date.now()-ok>5*60e3;let html;
   if(!old&&source==='online'){try{localStorage.setItem('mvLiveOk',String(ok));}catch(_){}}
   if(!old){let _lv=false;try{_lv=days().some(d=>(d.matches||[]).some(m=>{const L=liveOf(m,d);return !!L&&['LIVE','HT'].includes(L.st);}));}catch(_){}html='<div class="mvlb k'+(_lv?'':' q')+'"><span class="mvlb-l"><span class="mvlb-d"></span>'+(_lv?'<em>LIVE</em> ':'')+'Updated '+hm(ok)+'</span>'+MVS_BTN+'</div>';}   /* 4.56 S6.8 APPS-16: red LIVE only while a game plays, else a still green dot */
   else{const _fu=String(feed.updated||''),_ft=Date.parse(/[zZ]$|[+-]\d\d:?\d\d$/.test(_fu)?_fu:_fu+'Z');const since=(ok&&source==='online')?hm(ok):(_fu?(isNaN(_ft)?_fu.slice(11,16):hm(_ft)):'');   /* S7.17 APPS-15: the phone's own clock, like Updated */
-   html='<div class="mvlb g"><span class="mvlb-l"><span class="mvlb-d"></span>'+(since?'Not updated since '+since:'Not updated yet')+'</span><b class="mvlb-r">'+(el.dataset.busy?'UPDATING…':'REFRESH')+'</b></div>';}
+   html='<div class="mvlb g"><span class="mvlb-l"><span class="mvlb-d"></span>'+(off?'No internet'+(since?' \u00b7 Updated '+since:''):since?'Not updated since '+since:'Not updated yet')+'</span><b class="mvlb-r">'+(el.dataset.busy?'UPDATING…':'REFRESH')+'</b></div>';}
   if(html!==last){el.innerHTML=html;last=html;}}catch(e){}}
- window.__mvLB=draw;setInterval(()=>draw(),3000);})();
+ window.__mvLB=draw;setInterval(()=>draw(),3000);['offline','online'].forEach(k=>window.addEventListener(k,()=>draw()));})();
 renderHome=function(){const el=$('p-home');if(!feed){el.innerHTML=M8L;return;}const d=pickDay();if(!d){el.innerHTML=M8L;return;}
   const vp=(d.posts||[]).find(x=>x.group==='video');const im=vp&&(vp.thumb||(vp.images||[])[0]);   /* 4.46 #568: the light picture first */const lk=typeof d.video_link==='string'?d.video_link.trim():'';const id=ytId(lk);
   const th=im?media(im):id?`https://img.youtube.com/vi/${id}/hqdefault.jpg`:'';const td=premDay(d);
   let h=th?(lk?`<a class="mvcard" href="${esc(lk)}" target="_blank" rel="noopener"><img src="${esc(th)}" alt=""></a>`:`<div class="mvcard"><img src="${esc(th)}" alt=""></div>`):'';
-  try{if(td)h+=rollHTML(td)||'';}catch(e){}try{if(d.banker&&d.banker.games)h+=bankerBlock(d,bankerState(d));}catch(e){}try{h+=bonusBlock(d)||'';}catch(e){}try{h+=topPin(d,false)||'';}catch(e){}try{if(td)h+=premTicketHTML(td)||'';}catch(e){}try{if(td)h+=top10Block(td,false)||'';}catch(e){}
+  try{if(td)h+=rollHTML(td)||'';}catch(e){}try{if(d.banker&&d.banker.games)h+=bankerBlock(d,bankerState(d));}catch(e){}try{h+=bonusBlock(d)||'';}catch(e){}try{h+=topPin(d,false)||'';}catch(e){}if(!prem&&premErr==='wait')h+='<div class="card"><p class="empty">Your VIP picks are loading. We try again by itself.</p></div>';try{if(td)h+=premTicketHTML(td)||'';}catch(e){}try{if(td)h+=top10Block(td,false)||'';}catch(e){}
   el.innerHTML=h||'<div class="card"><p class="empty">The picks come here soon.</p></div>';};
 /* Games: every game card, live first */
 renderVideo=function(){const el=$('p-video');if(!feed){el.innerHTML=M8L;return;}const d=pickDay();if(!d){el.innerHTML=M8L;return;}
@@ -3540,7 +3541,7 @@ renderVideo=function(){const el=$('p-video');if(!feed){el.innerHTML=M8L;return;}
 /* Ranked */
 renderHistory=function(){const el=$('p-history');if(!feed){el.innerHTML=M8L;return;}const d=pickDay();if(!d){el.innerHTML=M8L;return;}
   let w=0,o=0;for(const x of days())for(const m of ((x.results||{}).matches||[])){const p=(m.picks||[])[rkL];if(p&&p.won!=null){o++;if(p.won)w++;}}const pct=o?Math.round(w/o*100):0;
-  let rows=(d.matches||[]).map(m=>({m,p:(m.picks||[])[rkL]})).filter(r=>r.p).sort((a,b)=>(b.p.chance||0)-(a.p.chance||0));
+  let rows=(d.matches||[]).map(m=>({m,p:(m.picks||[])[rkL]})).filter(r=>r.p);const _pp=r=>['PST','CANC'].includes((liveOf(r.m,d)||{}).st)?1:0;/* S14.142: postponed last */rows.sort((a,b)=>_pp(a)-_pp(b)||(b.p.chance||0)-(a.p.chance||0));
   if(rkNS)rows=rows.filter(r=>stOf(r.m,d)==='up');
   const body=rows.map(r=>{const m=r.m,L=liveOf(m,d);const s=pickState(r.p,rkL,m,d,L);const cv=Math.round((r.p.chance||0)*100);const k=cv>=80?'cg':cv>=70?'cl':cv>=60?'cy':'cr';const lv=L&&['LIVE','HT'].includes(L.st);const fin=stOf(m,d)==='fin';
     return `<div class="bkr one rk${k}" data-rk="${m.n}" data-rf="1"><span class="pcr">${crestHTML(m.hc,m.home)}${crestHTML(m.ac,m.away)}</span><span class="t"><b><span class="pkn">${esc(pk(r.p.text,m))}</span></b><small class="rowl"><span class="tmn">${esc(one(m.home))}</span>${L&&L.gh!=null&&(lv||fin)?`<b class="sc ${lv?'lv':''}">${L.gh}-${L.ga}</b>`:'<i class="vsx">vs</i>'}<span class="tmn">${esc(one(m.away))}</span></small></span>

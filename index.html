@@ -411,13 +411,13 @@ html body .g5.csw.csw{border:1px solid #22C55E!important;box-shadow:none!importa
   <a class="lg" href="#"><img src="icons/icon-192.png" alt="Match Vision"></a>
   <nav><a href="vip/#t-terms">Terms</a><a href="vip/#t-refund">Refunds</a><a href="vip/#t-play">Responsible Play</a><a href="vip/#t-privacy">Privacy</a><a href="vip/#faq">FAQ</a></nav>
   <div class="age"><span>Adults only. Predictions are based on data and analysis. No outcome is guaranteed.</span></div>
-  <div class="cp2">© 2026 Match Vision · Home <span id="homeVer">9.3.7</span></div>
+  <div class="cp2">© 2026 Match Vision · Home <span id="homeVer">9.3.8</span></div>
   <a class="top" href="#">Back to top ↑</a>
 </footer>
 </div>
 
 <script>
-const PAGE_VERSION='9.3.7';   // 9.1.2 S11 WEB-10: the footer shows this number by itself
+const PAGE_VERSION='9.3.8';   // 9.1.2 S11 WEB-10: the footer shows this number by itself
 try{document.getElementById('homeVer').textContent=PAGE_VERSION;}catch(e){}   // 8.1.0 (#196): reads the small site file + today's softened cards from the bot
 const APP='https://kwabenaphill.github.io/matchvision-app/';
 const $=id=>document.getElementById(id);
@@ -641,7 +641,7 @@ function slipsOf(d){if(d.slips)return d.slips;const ms=d.matches||[],R=((d.resul
   if(d.bonus&&(d.bonus.picks||[]).length){const rows=d.bonus.picks.map(g=>{const m=ms.find(x=>nm(x.home)===nm(g.home)&&nm(x.away)===nm(g.away));return m?{n:m.n,text:g.text,odds:g.odds,p:pc(g.p),won:g.won!=null?g.won:won(m.n,g.text),void:!!g.void}:null;});
     if(rows.every(Boolean)&&rows.every(r=>done(r.n)))out.bonus={total:d.bonus.total,picks:rows};}
   const tp=d.top_picks||[];if(d.one_single===true&&tp.length===1&&done(tp[0].n))out.single={picks:[{n:tp[0].n,text:tp[0].text,odds:tp[0].odds,p:pc(tp[0].p),won:won(tp[0].n,tp[0].text),void:vd(tp[0].n,tp[0].text)}]};
-  const bk=d.banker;if(bk&&(bk.games||[]).length&&bk.games.every(g=>done(g.n)))out.banker={total:bk.total,picks:bk.games.map(g=>({n:g.n,text:(g.pick||{}).text,odds:g.odds,p:pc((g.pick||{}).p),won:won(g.n,(g.pick||{}).text)}))};
+  const bk=d.banker;if(bk&&(bk.games||[]).length&&bk.games.every(g=>done(g.n)))out.banker={total:bk.total,picks:bk.games.map(g=>({n:g.n,text:(g.pick||{}).text,odds:g.odds,p:pc((g.pick||{}).p),won:won(g.n,(g.pick||{}).text),void:vd(g.n,(g.pick||{}).text)}))};   /* 9.3.8 S14.127: money back = the ash tick */
   return Object.keys(out).length?out:null;}
 function slipCard(d,kind,s){const ms=d.matches||[];
   let w=0,l=0,nv=0;const rows=(s.picks||[]).map((g,i)=>{const m=ms.find(x=>x.n===g.n)||{};const L=m.n?liveOf(d,m):null;const pi=(m.picks||[]).findIndex(p=>p.text===g.text);const mp=pi>=0?m.picks[pi]:null;
