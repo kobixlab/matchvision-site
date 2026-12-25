@@ -408,13 +408,13 @@ html body .g5.csw.csw{border:1px solid #22C55E!important;box-shadow:none!importa
   <a class="lg" href="#"><img src="icons/icon-192.png" alt="Match Vision"></a>
   <nav><a href="vip/#t-terms">Terms</a><a href="vip/#t-refund">Refunds</a><a href="vip/#t-play">Responsible Play</a><a href="vip/#t-privacy">Privacy</a><a href="vip/#faq">FAQ</a></nav>
   <div class="age"><span>Adults only. Predictions are based on data and analysis. No outcome is guaranteed.</span></div>
-  <div class="cp2">© 2026 Match Vision · Home <span id="homeVer">9.3.3</span></div>
+  <div class="cp2">© 2026 Match Vision · Home <span id="homeVer">9.3.4</span></div>
   <a class="top" href="#">Back to top ↑</a>
 </footer>
 </div>
 
 <script>
-const PAGE_VERSION='9.3.3';   // 9.1.2 S11 WEB-10: the footer shows this number by itself
+const PAGE_VERSION='9.3.4';   // 9.1.2 S11 WEB-10: the footer shows this number by itself
 try{document.getElementById('homeVer').textContent=PAGE_VERSION;}catch(e){}   // 8.1.0 (#196): reads the small site file + today's softened cards from the bot
 const APP='https://kwabenaphill.github.io/matchvision-app/';
 const $=id=>document.getElementById(id);
@@ -521,7 +521,7 @@ function evalRule(r,L){if(!r||!L||L.gh==null||L.ga==null||['NS','PST','CANC'].in
     case 'ts':{const g=r.s==='h'?h:a;return out(g>r.v,g>r.v,false);}case 'hc':{const g=r.s==='h'?h:a,o=r.s==='h'?a:h;return out(g+r.v>o,false,false);}default:return null;}}
 function pickState(d,m,p,i,L){const r=resOf(d,m);const rp=r&&r.picks&&r.picks[i];if(rp){if(rp.void)return 'v';if(rp.won===true)return 'w';if(rp.won===false)return 'l';}
   {const e=evalRule(p.rule,L);if(e&&!(L.st==='FT'&&(e==='up'||e==='dn')))return e;}/* 8.8.0 S2.7: a finished game never stays up/down, it is judged from the score */if(p.live===true)return 'w';if(p.live===false)return 'l';   /* 8.4.2 #563: the laptop's own mark, like the members app */
-  if(L&&L.st==='FT'&&L.gh!=null)return settleAny(p.text,m.home,m.away,L);return null;}
+  if(L&&L.st==='FT'&&L.gh!=null)return settleAny(p.text,m.home,m.away,L);return L&&['PST','CANC'].includes(L.st)?'v':null;}   /* 9.3.4 S14.63: a postponed game = the ash tick, counts as won like our posts */
 function subOf(p,i){const r=p.rule||{};if(r.t==='stat')return /card/i.test(p.text)?'Cards':'Corners';return KIND[r.t]||'Prediction';}
 function crest(src){if(!src)return '<img alt="">';const sm=crestSm(src);return `<img src="${APP+esc(sm)}"${sm!==src?` data-big="${APP+esc(src)}"`:''} alt="" decoding="async" onerror="if(this.dataset.big){var b=this.dataset.big;this.removeAttribute('data-big');this.src=b;}else{this.style.visibility='hidden'}">`;}   /* 8.3.3 #539 the live and results cards: the small crest first too */
 function pickRow(d,m,p,i,L,fin){const s=fin?pickState(d,m,p,i,L):null;
@@ -583,7 +583,7 @@ function crestSm(p){return /^media\/crests\/[^/]+\.png$/.test(p)?p.replace(/^med
 function crestHTML(path,name){const ini=words(name).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';if(!path)return `<span class="ini">${esc(ini)}</span>`;const sm=crestSm(path);return `<img src="${APP+esc(sm)}"${sm!==path?` data-big="${APP+esc(path)}"`:''} alt="" decoding="async" onerror="if(this.dataset.big){var b=this.dataset.big;this.removeAttribute('data-big');this.src=b;}else{this.outerHTML='<span class=&quot;ini&quot;>${esc(ini)}</span>'}">`;}
 function marketOf(p,i){if(i===0)return 'Safest pick';const r=p.rule||{};if(r.t==='stat')return /card/i.test(p.text)?'Cards':'Corners';return KIND[r.t]||'Prediction';}
 function cardState(p,i,m,d,L){const r=resOf(d,m);const rp=r&&r.picks&&r.picks[i];if(rp){if(rp.void)return 'v';if(rp.won===true)return 'w';if(rp.won===false)return 'l';}
-  const e=evalRule(p.rule,L);if(e)return e;if(L&&L.st==='FT'&&L.gh!=null)return settleAny(p.text,m.home,m.away,L);return null;}
+  const e=evalRule(p.rule,L);if(e)return e;if(L&&L.st==='FT'&&L.gh!=null)return settleAny(p.text,m.home,m.away,L);return L&&['PST','CANC'].includes(L.st)?'v':null;}   /* 9.3.4 S14.63: a postponed game = the ash tick, counts as won like our posts */
 function mvCard(m,d,total,mini){const L=liveOf(d,m);const live=L&&['LIVE','HT'].includes(L.st),fin=L&&L.st==='FT';const o=m.odds||[];
   const u=x=>`calc(var(--u)*${x})`;const lg=mvxLg(m);
   const ko=(typeof koT==='function')?`${koT(m.kickoff,m.date||d.date)} ${koZ()}`:`${esc(m.kickoff||'--:--')} GMT`;
@@ -597,7 +597,7 @@ function mvCard(m,d,total,mini){const L=liveOf(d,m);const live=L&&['LIVE','HT'].
       <span class="ab px" style="font-size:${u(mvxFit(t,37,34))}">${esc(t)}</span><span class="ab rt">${p.odds?`<span class="od">${Number(p.odds).toFixed(2)}</span>`:''}<span class="ck ${s}">${tick(s)}</span></span></div>`;}).join('');
   return `<div class="mvx mvc-x${lg?'':' nolg'}" ${mini?'':`data-m="${m.n}" data-dk="${d.date}"`}><div class="in">
     ${lg?`<div class="ab lgi"><img src="${esc(lg)}" alt="" onerror="this.closest('.mvx').classList.add('nolg');this.parentNode.remove()"></div>`:''}
-    <div class="ab lgn">${esc(m.league||'')}</div><div class="ab ko">${(typeof L!=='undefined'&&L&&L.st==='PST')?'POSTPONED (void)':'Kick-off '+ko}</div>
+    <div class="ab lgn">${esc(m.league||'')}</div><div class="ab ko">${(typeof L!=='undefined'&&L&&L.st==='PST')?'POSTPONED':'Kick-off '+ko}</div>
     <div class="ab mv"><img src="${APP}media/mv-mark.webp" alt="MV."></div><div class="ab mn">MATCH <em>${m.n}/${total}</em></div>
     <div class="ab csl">CORRECT SCORE</div><div class="ab sc">${scs}</div>${lv}
     ${team(m.home,m.hc,312,o[0])}${team(m.away,m.ac,966,o[2])}${rows}</div></div>`;}
