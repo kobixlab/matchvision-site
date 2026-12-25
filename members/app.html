@@ -19,7 +19,7 @@ window.setInterval=function(fn,ms,...a){if(typeof fn!=='function'||!(ms>=500))re
 <link rel="manifest" href="manifest-members.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Match Vision VIP 4.83</title>
+<title>Match Vision VIP 4.84</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -1224,7 +1224,7 @@ html body .mg5 .cpill.cf-g,html body .cpill.cf-g{color:#22C55E!important;border-
 html body .mg5 .cpill.cf-l,html body .cpill.cf-l{color:#DFFB51!important;border-color:rgba(223,251,81,.55)!important;background:rgba(223,251,81,.12)!important}
 html body .mg5 .cpill.cf-y,html body .cpill.cf-y{color:#FACC15!important;border-color:rgba(250,204,21,.5)!important;background:rgba(250,204,21,.12)!important}
 html body .mg5 .cpill.cf-r,html body .cpill.cf-r{color:#F97316!important;border-color:rgba(249,115,22,.55)!important;background:rgba(249,115,22,.12)!important}</style>
-<script>window.MV_VER="4.83";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
+<script>window.MV_VER="4.84";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
 <script> 
 (function(){var R={};try{R=JSON.parse(localStorage.getItem('mvPicR')||'{}')||{};}catch(e){}var key=function(s){return String(s||'').split('?')[0].slice(-160);};
 function put(im){try{var r=R[key(im.getAttribute('src'))];if(r&&!im.style.aspectRatio)im.style.aspectRatio=r;}catch(e){}}var sv=0;
@@ -1317,11 +1317,11 @@ html body .rkb .rktot em{font-size:12.3px!important}
 .mvlb em{font-style:normal!important;color:#FF3B30!important;font-weight:900!important;letter-spacing:.06em!important}
 .mvlb.k{background:#111!important;border:1px solid #262626!important;color:#d8d8d8!important}
 .mvlb.g{background:#e9c46a!important;border:0!important;color:#111!important;font-weight:800!important}
-.mvlb-d{display:inline-block!important;flex:none!important;width:8px!important;height:8px!important;border-radius:50%!important;background:#FF3B30!important;animation:mvlbp 1.4s infinite!important}
+.mvlb-d{display:inline-block!important;flex:none!important;width:8px!important;height:8px!important;border-radius:50%!important;background:#FF3B30!important;animation:mvlbp 1.6s ease-in-out infinite!important}
 .mvlb.g .mvlb-d{background:#111!important;animation:none!important}
 .mvlb.q .mvlb-d{background:#22C55E!important;animation:none!important}
 .mvlb-r{flex:none!important;background:#111!important;color:#e9c46a!important;border-radius:999px!important;padding:6px 13px!important;font-size:11.5px!important;font-weight:900!important;letter-spacing:.06em!important;cursor:pointer!important}
-@keyframes mvlbp{0%{box-shadow:0 0 0 0 rgba(255,59,48,.6)}100%{box-shadow:0 0 0 7px rgba(255,59,48,0)}}
+@keyframes mvlbp{50%{opacity:.35}}
 </style>
 <style id="mv-428">
 html body .mvx .cr{background:none!important;border-color:transparent!important;color:inherit!important;box-shadow:none!important}
@@ -1426,7 +1426,7 @@ try{if(!localStorage.getItem('mv_mem_moved')){for(const k of Object.keys(localSt
 
 
 
-const VERSION='4.83';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.83' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.84';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.84' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}

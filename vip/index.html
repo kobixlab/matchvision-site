@@ -830,6 +830,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
         <li>We never sell or share your details.</li>
         <li>This page remembers where you want your games and your chat language, on your own phone only.</li>
         <li>Payments made through a payment provider are handled by that provider. We never see or keep your card details.</li>
+        <li>Comments on our YouTube videos: we keep the name and the comment for up to 30 days, only to answer.</li>
         <li>Want your details removed? Message our VIP help.</li>
       </ul></div></details>
     </div>
@@ -1008,7 +1009,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 
 
-const PAGE_VERSION = '8.12.13';   
+const PAGE_VERSION = '8.12.14';   
 
 
 
@@ -1477,7 +1478,7 @@ try { const w = localStorage.getItem('vp-way'); if (w && WAYS.some(function (x) 
 if (!DOOR1) $('notg').hidden = true;   
 render();
 if (WA) { const w = $('wa'); w.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hello, I Want To Join Vision Premium'); w.classList.remove('off'); w.removeAttribute('aria-disabled'); w.querySelector('small').textContent = '+' + WA; }
-fetch('https://open.er-api.com/v6/latest/USD').then(function (r) { return r.json(); }).then(function (d) {
+if (SHOW_COUNTRY) fetch('https://open.er-api.com/v6/latest/USD').then(function (r) { return r.json(); }).then(function (d) {
   if (d && d.rates) { Object.keys(rates).forEach(function (k) { if (d.rates[k]) rates[k] = d.rates[k]; }); render(); if (!sheet.hidden) fill(); }
 }).catch(function () {});
 
