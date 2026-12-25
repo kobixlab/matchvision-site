@@ -19,7 +19,7 @@ window.setInterval=function(fn,ms,...a){if(typeof fn!=='function'||!(ms>=500))re
 <link rel="manifest" href="manifest-members.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Match Vision VIP 4.79</title>
+<title>Match Vision VIP 4.80</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -1364,7 +1364,7 @@ html body .mg5 .cpill.cf-g,html body .cpill.cf-g{color:#22C55E!important;border-
 html body .mg5 .cpill.cf-l,html body .cpill.cf-l{color:#DFFB51!important;border-color:rgba(223,251,81,.55)!important;background:rgba(223,251,81,.12)!important}
 html body .mg5 .cpill.cf-y,html body .cpill.cf-y{color:#FACC15!important;border-color:rgba(250,204,21,.5)!important;background:rgba(250,204,21,.12)!important}
 html body .mg5 .cpill.cf-r,html body .cpill.cf-r{color:#F97316!important;border-color:rgba(249,115,22,.55)!important;background:rgba(249,115,22,.12)!important}</style>
-<script>window.MV_VER="4.79";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
+<script>window.MV_VER="4.80";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
 <script>/* 4.37 #556: every picture keeps its space while it loads (its shape is remembered on the phone the first time it shows) */
 (function(){var R={};try{R=JSON.parse(localStorage.getItem('mvPicR')||'{}')||{};}catch(e){}var key=function(s){return String(s||'').split('?')[0].slice(-160);};
 function put(im){try{var r=R[key(im.getAttribute('src'))];if(r&&!im.style.aspectRatio)im.style.aspectRatio=r;}catch(e){}}var sv=0;
@@ -1575,7 +1575,7 @@ try{if(!localStorage.getItem('mv_mem_moved')){for(const k of Object.keys(localSt
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.79';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.79' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.80';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.80' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -2927,16 +2927,15 @@ function faqPick(text){const R=FAQJ.rules,KB=FAQJ.entries,t=faqNorm(text),ws=t.t
   sc.sort((a,b)=>b[0]-a[0]);if(!sc.length)return null;
   const cv=sc.length>1&&R.covers[[sc[0][1].id,sc[1][1].id].sort().join('|')];if(cv)sc=[[Math.max(sc[0][0],sc[1][0]),cv===sc[0][1].id?sc[0][1]:sc[1][1]]].concat(sc.slice(2));
   if(sc.filter(x=>x[0]>=2).length>=3&&sc[0][0]<2*sc[2][0])return null;const b=sc[0][0],n=sc.length>1?sc[1][0]:0;if(b<2||(n&&!(b-n>=1.5||b>=1.6*n)))return null;return sc[0][1];}
-const FAQH={en:['how','what','when','can','the','price','pay','refund','picks','much','do','is','are','my','your'],fr:['combien','comment','je','vous','quand','prix','paiement','pronostic','bonjour','merci'],es:['cuanto','como','puedo','cuando','precio','pago','gracias','hola'],pt:['quanto','como','posso','quando','preco','pagamento','obrigado','ola'],sw:['bei','naweza','lini','asante','habari','malipo','kiasi'],ha:['nawa','yaya','yaushe','nagode','sannu','kudin','biya'],yo:['elo','bawo','igba','ese','pele','owo','san'],ig:['ego','kedu','mgbe','daalu','ndewo','ugwo'],pcm:['abeg','wetin','dey','wahala','sabi','na','make','fit'],de:['wie','viel','kostet','wann','danke','hallo','bezahlen','kann']};
+const FAQH={"en":["how","what","when","can","the","price","pay","refund","picks","much","do","is","are","my","your","hello","hi","hey","who","which","where","did","lost","won","record","it"],"fr":["combien","comment","je","vous","quand","prix","paiement","pronostic","pronostics","bonjour","merci","cest","payer","carte","sans","hier","gagnants","remboursement","historique"],"es":["cuanto","cuesta","como","puedo","cuando","precio","pago","pagar","gracias","hola","llegan","los","tarjeta","sin","reembolso","historial"],"pt":["quanto","custa","como","posso","quando","preco","pago","pagar","pagamento","obrigado","ola","chegam","os","cartao","sem","reembolso","historico","palpites"],"sw":["bei","naweza","lini","asante","habari","malipo","kiasi","gani","nalipaje","lipa","kulipa","ngapi","rekodi"],"ha":["nawa","yaya","yaushe","nagode","sannu","kudin","biya","yadda","ake","tarihi"],"yo":["elo","bawo","igba","ese","pele","owo","san","mo","ni"],"ig":["ego","ole","kedu","mgbe","daalu","ndewo","ugwo","kwuo"],"pcm":["abeg","wetin","dey","wahala","sabi","na","make","fit","una","wey","e be","i go pay","i no"],"de":["wie","viel","kostet","wann","danke","hallo","bezahlen","bezahle","kann","ich","kommen","tipps"]};
 const faqN2=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
-const faqHits=(text,words)=>{const t=' '+faqN2(text)+' ',ws=t.trim().split(' ');let n=0;words.forEach(w=>{const k=faqN2(w);if(!k)return;if(k.indexOf(' ')>=0){if(t.indexOf(' '+k+' ')>=0)n+=2;return;}if(t.indexOf(' '+k+' ')>=0){n+=1;return;}if(ws.some(x=>faqNear(x,k)))n+=1;});return n;};
-const faqLang=text=>{if(/[\u0600-\u06FF]/.test(text))return 'ar';if(/[\u0900-\u097F]/.test(text))return 'hi';let best=null,score=0;Object.keys(FAQH).forEach(k=>{const n=faqHits(text,FAQH[k])*(k==='en'?0.5:1);if(n>score){score=n;best=k;}});return score>=1?best:null;};
+const faqLang=(text,now)=>{if(/[\u0600-\u06FF]/.test(text))return 'ar';if(/[\u0900-\u097F]/.test(text))return 'hi';let best=null,score=0;const t=' '+faqN2(text)+' ';Object.keys(FAQH).forEach(k=>{const n=FAQH[k].filter(w=>t.indexOf(' '+w+' ')>=0).length*(k==='en'?0.5:1);if(n>score||(n&&n===score&&k===now)){score=n;best=k;}});return score>=1?best:null;};   /* 4.80 S14.88: whole words only, a draw keeps the language */
 const faqFill=s=>{const R=(feed&&feed.premium_record)||{},W=+R.won||0,N=+R.of||0,U=(prem&&+prem.price_usd)||19;return String(s).replace('{P}','$'+U).replace(/\{U\}/g,U).replace('{W}',W).replace('{N}',N).replace('{R}',N?Math.round(W*100/N):0).replace('{D}',+R.days||0);};
 function mvAsk(){let lang=(navigator.language||'en').slice(0,2).toLowerCase();
   openSheet(`<div class="modal-title">Ask A Question</div><div id="faqMsgs" class="faqm"><div class="faqa">Ask about your picks, the VIP, your link or your membership.</div></div><form id="faqF" class="faqf"><input id="faqQ" type="text" autocomplete="off" enterkeyhint="send" placeholder="Type Your Question"><button type="submit">Ask</button></form>`,e=>{if(e.target.closest('[data-faqbot]')){e.preventDefault();openBot();}});
   faqLoad();const box=$('faqMsgs');
   $('faqF').onsubmit=async e=>{e.preventDefault();const q=$('faqQ').value.trim();if(!q)return;$('faqQ').value='';box.insertAdjacentHTML('beforeend',`<div class="faqq">${esc(q)}</div>`);
-    const j=await faqLoad();let k=null;if(j){const d=faqLang(q);if(d)lang=d;k=faqPick(q);}const a=k&&(k.a[lang]||k.a.en);
+    const j=await faqLoad();let k=null;if(j){const d=faqLang(q,lang);if(d)lang=d;k=faqPick(q);if(k&&k.id==='record'&&!((feed&&feed.premium_record)||{}).of)k=j.entries.find(x=>x.id==='results');}const a=k&&(k.a[lang]||k.a.en);
     box.insertAdjacentHTML('beforeend',a?`<div class="faqa">${esc(faqFill(a))}${k.act==='talk'?'<br><button class="faqb" data-faqbot="1">Ask The Team</button>':''}</div>`:`<div class="faqa">We are not sure about that one. Ask the team in the bot, they answer you there.<br><button class="faqb" data-faqbot="1">Ask The Team</button></div>`);
     box.scrollTop=1e9;};}
 window.mvFaqPick=q=>faqLoad().then(j=>j?faqPick(q):null);   /* for the tests */
