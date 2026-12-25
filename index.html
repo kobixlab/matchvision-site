@@ -408,13 +408,13 @@ html body .g5.csw.csw{border:1px solid #22C55E!important;box-shadow:none!importa
   <a class="lg" href="#"><img src="icons/icon-192.png" alt="Match Vision"></a>
   <nav><a href="vip/#t-terms">Terms</a><a href="vip/#t-refund">Refunds</a><a href="vip/#t-play">Responsible Play</a><a href="vip/#t-privacy">Privacy</a><a href="vip/#faq">FAQ</a></nav>
   <div class="age"><span>Adults only. Predictions are based on data and analysis. No outcome is guaranteed.</span></div>
-  <div class="cp2">© 2026 Match Vision · Home <span id="homeVer">9.3.4</span></div>
+  <div class="cp2">© 2026 Match Vision · Home <span id="homeVer">9.3.5</span></div>
   <a class="top" href="#">Back to top ↑</a>
 </footer>
 </div>
 
 <script>
-const PAGE_VERSION='9.3.4';   // 9.1.2 S11 WEB-10: the footer shows this number by itself
+const PAGE_VERSION='9.3.5';   // 9.1.2 S11 WEB-10: the footer shows this number by itself
 try{document.getElementById('homeVer').textContent=PAGE_VERSION;}catch(e){}   // 8.1.0 (#196): reads the small site file + today's softened cards from the bot
 const APP='https://kwabenaphill.github.io/matchvision-app/';
 const $=id=>document.getElementById(id);
@@ -510,7 +510,8 @@ function settleAny(text,home,away,L){const gh=+L.gh,ga=+L.ga,hh=L.hh!=null?+L.hh
 function resOf(d,m){return ((d.results&&d.results.matches)||[]).find(x=>x.n===m.n)||null;}
 /* 9.2.0 S14.11: the minute runs by itself between two looks, up to 45 and 90, the same as the apps */
 function runMin(L){const t=tsOf(L);if(L.st!=='LIVE'||!L.min||!t||L.src==='you')return L;const add=Math.floor((Date.now()-t)/6e4);if(add<=0)return L;return Object.assign({},L,{min:Math.min(+L.min+add,L.min<=45?45:Math.max(90,+L.min))});}
-function liveOf(d,m){const L=m.live;if(L&&L.gh!=null)return runMin(L);const r=resOf(d,m);if(r&&r.score){const s=String(r.score).match(/(\d+)\s*-\s*(\d+)/);if(s)return {st:'FT',gh:+s[1],ga:+s[2]};}return L||null;}
+/* 9.3.5 S14.74 (his 16 Nov word, Somalia v Ghana): FULL TIME only when it is possible, 105 minutes after the kick-off, the same as both apps */
+function liveOf(d,m){const L=m.live;if(L&&L.gh!=null){const k=koOf(d,m);return L.st==='FT'&&L.src!=='you'&&k&&Date.now()-k<105*60e3?Object.assign({},L,{st:'LIVE',min:L.min||90}):runMin(L);}const r=resOf(d,m);if(r&&r.score){const s=String(r.score).match(/(\d+)\s*-\s*(\d+)/);if(s)return {st:'FT',gh:+s[1],ga:+s[2]};}return L||null;}
 /* 8.4.0 #553 (Philip 19 Dec 13:44): the apps' live rules (index.html evalRule, word for word): a pick already won ticks during the game, up = winning now, down = losing now */
 function evalRule(r,L){if(!r||!L||L.gh==null||L.ga==null||['NS','PST','CANC'].includes(L.st))return null;const fin=L.st==='FT',h=L.gh,a=L.ga,tot=h+a;
   const out=(now,sureW,sureL)=>sureW?'w':sureL?'l':fin?(now?'w':'l'):(now?'up':'dn');
@@ -605,7 +606,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-card]');if
   const d=(feed.days||[]).find(x=>x.date===dt);const m=d&&(d.matches||[]).find(x=>String(x.n)===n);if(m)cardSheet(d,m);});
 /* 8.4.0 #555 (Philip 19 Dec 13:48): a list is written again only when something in it changed (no blink, no slide) */
 function setHTML(el,h){if(el&&el.__h!==h){el.innerHTML=h;el.__h=h;}}
-function renderLive(d){const ms=(d.matches||[]).filter(m=>{const L=m.live;return L&&['LIVE','HT'].includes(L.st);})
+function renderLive(d){const ms=(d.matches||[]).filter(m=>{const L=liveOf(d,m);return L&&['LIVE','HT'].includes(L.st);})
    .sort((a,b)=>(b.live.st==='HT'?45.5:+b.live.min||0)-(a.live.st==='HT'?45.5:+a.live.min||0));
   $('tabLive').textContent=ms.length||'';
   const ls=liveSlipsHTML(d);$('bonus').dataset.live=(d.live_slips||[]).includes('tg')?1:'';
