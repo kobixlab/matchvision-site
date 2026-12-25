@@ -408,13 +408,13 @@ html body .g5.csw.csw{border:1px solid #22C55E!important;box-shadow:none!importa
   <a class="lg" href="#"><img src="icons/icon-192.png" alt="Match Vision"></a>
   <nav><a href="vip/#t-terms">Terms</a><a href="vip/#t-refund">Refunds</a><a href="vip/#t-play">Responsible Play</a><a href="vip/#t-privacy">Privacy</a><a href="vip/#faq">FAQ</a></nav>
   <div class="age"><span>Adults only. Predictions are based on data and analysis. No outcome is guaranteed.</span></div>
-  <div class="cp2">© 2026 Match Vision · Home <span id="homeVer">9.3.5</span></div>
+  <div class="cp2">© 2026 Match Vision · Home <span id="homeVer">9.3.6</span></div>
   <a class="top" href="#">Back to top ↑</a>
 </footer>
 </div>
 
 <script>
-const PAGE_VERSION='9.3.5';   // 9.1.2 S11 WEB-10: the footer shows this number by itself
+const PAGE_VERSION='9.3.6';   // 9.1.2 S11 WEB-10: the footer shows this number by itself
 try{document.getElementById('homeVer').textContent=PAGE_VERSION;}catch(e){}   // 8.1.0 (#196): reads the small site file + today's softened cards from the bot
 const APP='https://kwabenaphill.github.io/matchvision-app/';
 const $=id=>document.getElementById(id);
@@ -511,7 +511,7 @@ function resOf(d,m){return ((d.results&&d.results.matches)||[]).find(x=>x.n===m.
 /* 9.2.0 S14.11: the minute runs by itself between two looks, up to 45 and 90, the same as the apps */
 function runMin(L){const t=tsOf(L);if(L.st!=='LIVE'||!L.min||!t||L.src==='you')return L;const add=Math.floor((Date.now()-t)/6e4);if(add<=0)return L;return Object.assign({},L,{min:Math.min(+L.min+add,L.min<=45?45:Math.max(90,+L.min))});}
 /* 9.3.5 S14.74 (his 16 Nov word, Somalia v Ghana): FULL TIME only when it is possible, 105 minutes after the kick-off, the same as both apps */
-function liveOf(d,m){const L=m.live;if(L&&L.gh!=null){const k=koOf(d,m);return L.st==='FT'&&L.src!=='you'&&k&&Date.now()-k<105*60e3?Object.assign({},L,{st:'LIVE',min:L.min||90}):runMin(L);}const r=resOf(d,m);if(r&&r.score){const s=String(r.score).match(/(\d+)\s*-\s*(\d+)/);if(s)return {st:'FT',gh:+s[1],ga:+s[2]};}return L||null;}
+function liveOf(d,m){const L=m.live;if(m.postponed&&(!L||!L.st||L.st==='NS'))return {st:'PST'};if(L&&L.gh!=null){const k=koOf(d,m);return L.st==='FT'&&L.src!=='you'&&k&&Date.now()-k<105*60e3?Object.assign({},L,{st:'LIVE',min:L.min||90}):runMin(L);}const r=resOf(d,m);if(r&&r.score){const s=String(r.score).match(/(\d+)\s*-\s*(\d+)/);if(s)return {st:'FT',gh:+s[1],ga:+s[2]};}return L||null;}
 /* 8.4.0 #553 (Philip 19 Dec 13:44): the apps' live rules (index.html evalRule, word for word): a pick already won ticks during the game, up = winning now, down = losing now */
 function evalRule(r,L){if(!r||!L||L.gh==null||L.ga==null||['NS','PST','CANC'].includes(L.st))return null;const fin=L.st==='FT',h=L.gh,a=L.ga,tot=h+a;
   const out=(now,sureW,sureL)=>sureW?'w':sureL?'l':fin?(now?'w':'l'):(now?'up':'dn');
@@ -531,11 +531,11 @@ function pickRow(d,m,p,i,L,fin){const s=fin?pickState(d,m,p,i,L):null;
   return `<div class="pk ${s==='l'?'lost':''}"><span class="pn">${i+1}</span><div class="gm"><b>${i===0?'<span class="tag">SAFEST</span>':''}${esc(p.text)}${ch}</b><small>${esc(subOf(p,i))}</small></div>${p.odds?`<span class="od">${Number(p.odds).toFixed(2)}</span>`:''}${ic}</div>`;}
 function card(d,m){const L=liveOf(d,m);const st=L&&L.st;const live=st==='LIVE',ht=st==='HT',lv=live||ht;const fin=st==='FT';
   const key=d.date+'-'+m.n,sc=L&&L.gh!=null?`${L.gh}-${L.ga}`:'';const changed=prevScore[key]&&prevScore[key]!==sc;prevScore[key]=sc;
-  const lab=live?`● LIVE ${L.min?L.min+"'":''}`:ht?'● HALF TIME':fin?'FULL TIME':'KICK-OFF';
+  const off=st==='PST'||st==='CANC';const lab=live?`● LIVE ${L.min?L.min+"'":''}`:ht?'● HALF TIME':fin?'FULL TIME':st==='PST'?'POSTPONED':st==='CANC'?'CANCELLED':'KICK-OFF';
   const ok=fin&&m.score&&sc===String(m.score).replace(/\s/g,'');
-  const rows=(m.picks||[]).slice(0,3).map((p,i)=>{const s=(fin||lv)?pickState(d,m,p,i,L):null;const cv=p.chance?Math.round(p.chance*100):0;const k=cv>=80?'g':cv>=70?'':cv>=60?'y':'r';   /* 8.4.4 #564: his #396 rule */
+  const rows=(m.picks||[]).slice(0,3).map((p,i)=>{const s=(fin||lv||off)?pickState(d,m,p,i,L):null;const cv=p.chance?Math.round(p.chance*100):0;const k=cv>=80?'g':cv>=70?'':cv>=60?'y':'r';   /* 8.4.4 #564: his #396 rule */
     return `<div class="r5 ${s==='l'?'lost':''}" data-card="${esc(key)}"><span class="n">${i+1}</span><div class="t"><b class="gcp">${esc(shortPk(p.text,m))}</b><small>${cv?`<span class="c ${k}">${cv}%</span>`:''}${p.why?`<span class="whyl" data-why="${esc(key)}-${i}">Why this pick<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`:''}</small>${p.why&&openWhy[key+'-'+i]?`<div class="mvr" data-why="${esc(key)}-${i}"><div class="tt">WHY THIS PICK</div><p>${esc(p.why)}</p></div>`:''}</div>${p.odds?`<span class="o">${Number(p.odds).toFixed(2)}</span>`:''}<span class="k ${s==='w'?'w':s==='v'?'w v':s==='l'?'l':s==='up'?'up':s==='dn'?'dn':''}">${s==='up'?'↑':s==='dn'?'↓':s?'':'<i></i>'}</span></div>`;}).join('');
-  return `<div class="g5 rv${ok?' csw':''}"><div class="h">${m.lc?`<span class="lg">${crest(m.lc)}</span>`:''}<div><b>${esc(m.league||'')}</b><small>Match ${m.n} · ${esc(localTime(m.date||d.date,m.kickoff))}</small></div></div><span class="s5 ${lv?'lv':fin?'ft':''}">${lab}</span>
+  return `<div class="g5 rv${ok?' csw':''}"><div class="h">${m.lc?`<span class="lg">${crest(m.lc)}</span>`:''}<div><b>${esc(m.league||'')}</b><small>Match ${m.n} · ${esc(localTime(m.date||d.date,m.kickoff))}</small></div></div><span class="s5 ${lv?'lv':fin||off?'ft':''}">${lab}</span>
    <div class="w5"><button class="c5" data-card="${esc(key)}" aria-label="The match card"><i>${crest(m.hc)}</i><b>${esc(shortTeam(m.home))}</b></button><span class="m5 ${lv?'lv':''}"><b class="${changed?'fl':''}">${sc||esc(localTime(m.date||d.date,m.kickoff))}</b>${m.score?`<em>Predicted ${esc(m.score)}${ok?'<i>✓</i>':''}</em>`:''}</span><button class="c5" data-card="${esc(key)}" aria-label="The match card"><i>${crest(m.ac)}</i><b>${esc(shortTeam(m.away))}</b></button></div>
    ${rows}</div>`;}
 /* 8.4.0 #552: the apps' short team names (feed short_names, only names over 14 letters, like shortTeam in both apps) */
@@ -664,9 +664,10 @@ function nsHTML(d){const ns=(d.matches||[]).filter(m=>{const L=liveOf(d,m);retur
      const g=c.firstElementChild;if(g)g.insertAdjacentHTML('beforeend','<div class="nslk"><svg width="14" height="14"><use href="#i-lk"/></svg>3 picks in today\'s video on YouTube</div>');return c.innerHTML;}).join('');}
 function renderResults(){if(!feed)return;const d=resDay();   /* 8.8.0 S2.18 */
  const box=$('resBox');if(!d){box.innerHTML='<div class="empty"><b>No results yet</b></div>';return;}
-  const ms=(d.matches||[]).filter(m=>{const L=liveOf(d,m);return L&&L.st==='FT';});
+  const isOff=m=>['PST','CANC'].includes((liveOf(d,m)||{}).st);   /* 9.3.6 S14.89: a postponed or cancelled game shows in Results too, last, picks = refund */
+  const ms=(d.matches||[]).filter(m=>{const L=liveOf(d,m);return L&&L.st==='FT'||isOff(m);});
   const fr=m=>{const L=liveOf(d,m);if(m.score&&L&&L.gh!=null&&String(m.score).replace(/\s/g,'')===`${L.gh}-${L.ga}`)return 0;const st=(m.picks||[]).slice(0,3).map((p,i)=>pickState(d,m,p,i,L));const w=st.filter(x=>x==='w'||x==='v').length,l=st.filter(x=>x==='l').length;return !l&&w?1:w?2:3;};   /* 8.4.0 #557: the members app order: correct score win, all won, some won, all lost, then kick-off */
-  const rk=m=>{const L=liveOf(d,m);const st=(m.picks||[]).slice(0,3).map((p,i)=>pickState(d,m,p,i,L));const ok=x=>x==='w'||x==='v';return [fr(m)===0?0:1,-st.filter(ok).length,st.filter(x=>x==='l').length,ok(st[0])?0:1,ok(st[1])?0:1];};
+  const rk=m=>{if(isOff(m))return [2,0,0,0,0];const L=liveOf(d,m);const st=(m.picks||[]).slice(0,3).map((p,i)=>pickState(d,m,p,i,L));const ok=x=>x==='w'||x==='v';return [fr(m)===0?0:1,-st.filter(ok).length,st.filter(x=>x==='l').length,ok(st[0])?0:1,ok(st[1])?0:1];};
   const rc=(a,b)=>{const x=rk(a),y=rk(b);for(let i=0;i<x.length;i++)if(x[i]!==y[i])return x[i]-y[i];return 0;};   /* 8.4.6 #566 (Philip 19 Dec 19:49): correct score win first, then the most picks won (pick 1, pick 2), nothing won last, like both apps */
   setHTML(box,slipsHTML(d)+(ms.length?ms.slice().sort((a,b)=>rc(a,b)||fr(a)-fr(b)||String(a.kickoff).localeCompare(String(b.kickoff))||a.n-b.n).map(m=>card(d,m)).join(''):`<div class="empty rv"><b>No finished games yet</b><p>Results show here as soon as each game ends.</p></div>`)+(rDay===0?nsHTML(d):''));reveal();}
 

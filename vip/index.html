@@ -303,6 +303,10 @@ body[data-hero="a"] .hero[data-v="a"],body[data-hero="b"] .hero[data-v="b"],body
 .paybtn svg{flex:none;width:24px;height:24px}
 /* 7.4.2 (Philip 8 Dec 08:28): the whole pay button 20% bigger: 74 px tall, Pay 21 px, chip 14.5 px, arrow 24 px */
 .paybtn{min-height:74px;padding:0 22px;gap:12px}
+/* 8.12.8 S14.87: the price is never cut; on a small phone the method chip gives way, not the price */
+.paybtn .pt{flex:none;overflow:visible}.paychip{flex:0 1 auto;min-width:0;margin-left:auto;overflow:hidden}
+@media(max-width:400px){.paybtn{padding:0 16px;gap:9px}.paychip{padding:0 9px;font-size:13px;letter-spacing:0}}
+@media(max-width:345px){.paybtn{padding:0 13px;gap:7px}.paybtn .pt{font-size:19px}.paychip{padding:0 7px;font-size:11.5px}.paybtn svg{width:20px;height:20px}}
 .agree{color:var(--sub);font-size:12.5px;text-align:center;line-height:1.5}
 .stabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
 .stab{padding:9px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font:inherit;font-weight:800;font-size:14px;cursor:pointer;color:var(--ink)}
@@ -667,7 +671,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
     <div class="grp">Results</div>
     <div class="gcard"><a href="#results">Recent VIP wins</a><a href="#record" data-recd>Our VIP record</a></div>
     <div class="grp">About</div>
-    <div class="gcard"><a href="#new">New features</a><a href="#why">What you get</a><a href="#how">How it works</a><a href="#faq">Questions and answers</a></div>
+    <div class="gcard"><a href="#why">What you get</a><a href="#how">How it works</a><a href="#faq">Questions and answers</a></div>
     <div class="grp">Contact</div>
     <div class="gcard"><a href="#contact">Follow and contact us</a></div>
     <div class="legal">
@@ -1081,7 +1085,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '8.12.7';   // 8.12.7 S14.54 only our own pay links behind Join and Pay; 8.12.6 8.12.6 S14.46 no word leaves its card on a phone, S14.40 the win dates on one line; 8.12.5 S14.5 no "choose your country" in the chat's other languages or in Privacy; 8.12.4 S14.2 VIP Singles, not VIP Result; 8.12.3 S14.1 the Rollover from 3 straight wins; 8.12.1 (Philip 22 Dec): the bottom Pay Now opens Whop once, Back returns to the page; 8.11.0 (S10.16, Philip 22 Dec): My Way Is Not Here replaces the MoMo row; no MoMo in the answers
+const PAGE_VERSION = '8.12.8';   // 8.12.8 S14.87 the price never cut on Pay, S14.91 a dead menu line gone; 8.12.7 S14.54 only our own pay links behind Join and Pay; 8.12.6 8.12.6 S14.46 no word leaves its card on a phone, S14.40 the win dates on one line; 8.12.5 S14.5 no "choose your country" in the chat's other languages or in Privacy; 8.12.4 S14.2 VIP Singles, not VIP Result; 8.12.3 S14.1 the Rollover from 3 straight wins; 8.12.1 (Philip 22 Dec): the bottom Pay Now opens Whop once, Back returns to the page; 8.11.0 (S10.16, Philip 22 Dec): My Way Is Not Here replaces the MoMo row; no MoMo in the answers
 //   // 7.7.0 (S1.2, Philip 20 Dec): Other Ways To Pay (Binance) slides down under his pay buttons; Ghana MoMo button (switches from the bot).     // 7.6.0 (#462 #463, 16 Dec 03:00 night build): the VIP app section right under payment, pay badges, his small rows.   // 7.5.4 (#257, Philip 12 Dec 13:43 "this is an international thing"): pick times in each visitor's own time
 // was 7.5.3:   // 7.5.3 (#247, Philip 12 Dec 12:37): the video music 20% lower
 //   // 7.5.2 (#242, Philip 12 Dec 05:29-05:32): the video without units (WE SHOW EVERY RESULT)
