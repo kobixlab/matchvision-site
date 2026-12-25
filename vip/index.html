@@ -26,9 +26,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap">
 <style>
-/* Join page 4.2 (14 Nov 2026): VIP record (not banker), animated MV logo, 3 hero styles (?hero=a|b|c),
-   Title Case, pay bar always on, FAQ + Terms + Refunds + Responsible Play + Privacy. Match Vision black + lime. */
-/* 8.12.12 S14.163: until our heading letters are here, the phone's own letters in the same width: the Join button does not move */
 @font-face{font-family:"Sora Reserve";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold");size-adjust:107%}
 @font-face{font-family:"Sora Reserve R";src:local("Roboto Bold"),local("Roboto-Bold"),local("Roboto");size-adjust:109%}
 :root{
@@ -52,8 +49,6 @@ h1,h2,h3{margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:12px}
 .wrap{max-width:520px;margin:0 auto;padding:0 var(--padR) 0 var(--padL);display:flex;flex-direction:column;gap:58px}
-
-/* ===== Header ===== */
 .top{position:sticky;top:0;z-index:20;background:rgba(243,247,228,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);
   border-bottom:1px solid transparent;will-change:transform;
   transition:transform .28s cubic-bezier(.2,.7,.2,1),border-color .2s ease,box-shadow .2s ease}
@@ -68,15 +63,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lw{font-family:var(--h);font-weight:800;font-size:21px;color:var(--lime);letter-spacing:-.03em}
 .brand .lg{position:absolute;left:50%;top:50%;width:54px;height:30px;transform:translate(-50%,-50%)}
 .brand .lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-/* The MV logo builds itself once: M wipes in, V slides into place, the dot drops in and bounces */
 .lg .lm{clip-path:inset(0 100% 0 0);animation:lgM .55s .25s cubic-bezier(.65,0,.35,1) forwards}
 .lg .lv{opacity:0;transform:translateX(14px) skewX(-12deg);animation:lgV .5s .7s cubic-bezier(.2,.8,.2,1) forwards}
 .lg .ld{opacity:0;transform:translateY(-24px) scale(.6);animation:lgD .6s 1.1s cubic-bezier(.3,1.6,.5,1) forwards}
 @keyframes lgM{to{clip-path:inset(0 0 0 0)}}
 @keyframes lgV{to{opacity:1;transform:none}}
 @keyframes lgD{to{opacity:1;transform:none}}
-
-/* ===== Menu ===== */
 .drawer{position:fixed;inset:0;z-index:40;display:flex}
 .shade{position:absolute;inset:0;background:#0D0D0D70;animation:fade .2s ease}
 .drawer .panel{position:relative;width:min(84vw,330px);height:100%;background:var(--dark);color:#fff;padding:18px 14px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:2px;animation:slide .28s cubic-bezier(.2,.7,.2,1);overflow-y:auto}
@@ -89,9 +81,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .drawer a:hover{background:var(--dark3)}
 .drawer .sep{height:1px;background:#2A2A2E;margin:10px 12px}
 .drawer a.small{font-size:15px;color:#C9C9CE;padding:11px 12px}
-/* 5.2: one screen, grouped, the part he is on is lime */
 .drawer .grp{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8A8A90;margin:12px 12px 4px}
-/* D2 (his pick 20 Nov): every group in its own rounded card with thin lines between the rows */
 .drawer .gcard{background:#FFFFFF0A;border:1px solid #FFFFFF14;border-radius:14px;overflow:hidden}
 .drawer .gcard a{border-radius:0}
 .drawer .gcard a+a{border-top:1px solid #FFFFFF14}
@@ -105,8 +95,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .drawer .legal a::after{display:none}
 @keyframes slide{from{transform:translateX(-100%)}}
 @keyframes fade{from{opacity:0}}
-
-/* ===== Common ===== */
 section{display:flex;flex-direction:column;gap:20px}
 .eyebrow{align-self:flex-start;display:inline-flex;align-items:center;gap:9px;background:var(--dark);color:var(--lime);border-radius:999px;padding:8px 15px 8px 12px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 8px 20px #0D0D0D1F}
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px #DFFB5133}
@@ -125,16 +113,12 @@ section{display:flex;flex-direction:column;gap:20px}
 .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:ping 1.8s cubic-bezier(0,0,.2,1) infinite}
 @keyframes ping{75%,100%{transform:scale(2.6);opacity:0}}
 .chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
-
-/* ===== Hero (3 styles) ===== */
 .hero{padding-top:18px}
 .hero[data-v]{display:none}
 body[data-hero="a"] .hero[data-v="a"],body[data-hero="b"] .hero[data-v="b"],body[data-hero="c"] .hero[data-v="c"]{display:flex}
 .trust{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:13.5px;font-weight:600}
 .trust span{display:inline-flex;align-items:center;gap:7px}
 .trust svg{width:16px;height:16px}
-
-/* A: clean and light */
 .hero.a{flex-direction:column;align-items:center;text-align:center;gap:22px}
 .hero.a .chip{background:var(--paper);border:1px solid var(--line);box-shadow:0 6px 18px #0D0D0D0F}
 .hero.a h1{font-family:var(--h);font-weight:800;font-size:clamp(34px,9.6vw,48px);line-height:1.08;letter-spacing:-.04em}
@@ -142,8 +126,6 @@ body[data-hero="a"] .hero[data-v="a"],body[data-hero="b"] .hero[data-v="b"],body
 .hero.a .lead{max-width:32ch}
 .hero.a .ctas{display:flex;flex-direction:column;gap:10px;width:100%;max-width:340px}
 .hero.a .trust{justify-content:center;color:var(--sub)}
-
-/* B: dark card, strongest contrast */
 .hero.b{flex-direction:column}
 .hero.b .card{position:relative;overflow:hidden;background:var(--dark);color:#fff;border-radius:30px;padding:28px 22px 24px;display:flex;flex-direction:column;gap:20px;box-shadow:0 24px 50px #0D0D0D38;isolation:isolate}
 .hero.b .card{background:linear-gradient(160deg,#1A1C14 0%,#111111 45%,#0B0B0B 100%);border:1px solid #FFFFFF14}
@@ -176,8 +158,6 @@ body[data-hero="a"] .hero[data-v="a"],body[data-hero="b"] .hero[data-v="b"],body
 .join2 .jp{font-family:var(--b,Inter),sans-serif;font-weight:700;font-size:13px;opacity:.75;margin-top:2px}
 .join2 i{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;flex:none;margin:0}.join2 i svg{width:18px;height:18px}
 .hero.b .trust svg{color:var(--lime)}
-
-/* C: headline + the latest VIP ticket */
 .hero.c{flex-direction:column;gap:22px}
 .hero.c .chip{align-self:flex-start;background:var(--dark);color:var(--lime)}
 .hero.c h1{font-family:var(--h);font-weight:800;font-size:clamp(34px,9.6vw,48px);line-height:1.06;letter-spacing:-.045em}
@@ -188,8 +168,6 @@ body[data-hero="a"] .hero[data-v="a"],body[data-hero="b"] .hero[data-v="b"],body
 .hero.c .ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hero.c .btn{padding:0 14px;font-size:15.5px}
 .hero.c .trust{color:var(--sub)}
-
-/* ===== VIP record ===== */
 .kpis{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:stretch}
 .kpi{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 10px;text-align:center;box-shadow:0 10px 24px #0D0D0D0D;display:flex;flex-direction:column;justify-content:center;transition:transform .2s ease,box-shadow .2s ease}
 .kpi:hover{transform:translateY(-3px);box-shadow:0 16px 30px #0D0D0D1A}
@@ -228,20 +206,16 @@ body[data-hero="a"] .hero[data-v="a"],body[data-hero="b"] .hero[data-v="b"],body
 .dayinfo.hint{display:inline-flex;align-self:flex-start;width:auto;justify-content:flex-start;color:#D4D4D8;
   font-weight:600;border-radius:999px;padding:9px 15px;background:#FFFFFF0D;border:1px solid #FFFFFF1A}
 .dayinfo.hint::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);flex:none;
-  animation:hintdot 1.9s ease-in-out infinite}                      /* A2, his pick 20 Nov */
+  animation:hintdot 1.9s ease-in-out infinite}                      
 @keyframes hintdot{0%,100%{box-shadow:0 0 0 4px #DFFB5126}50%{box-shadow:0 0 0 9px #DFFB510F}}
 .dayinfo button{border:0;background:var(--lime);color:var(--ink);font-weight:800;font-size:13px;border-radius:10px;padding:8px 12px;flex:none}
-
-/* ===== Latest results gallery ===== */
 .rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--padL)) 0 calc(-1 * var(--padR));padding:8px 9% 22px;scrollbar-width:none;scroll-behavior:smooth}
 .rail::-webkit-scrollbar{display:none}
-/* 6.9.8 (Philip 1 Dec 23:24, laptop: the middle card was dim and the side card bright): the cards are measured from the
-   rail itself, and on a wide screen the rail leaves room so the first and last card can sit in the middle too */
 .rail{position:relative}
 @media (min-width:600px){.rail{padding-left:calc(50% - 220px);padding-right:calc(50% - 220px)}.shot{flex-basis:440px}}
 .shot{flex:0 0 86%;max-width:440px;scroll-snap-align:center;border:0;padding:0;background:var(--dark);border-radius:22px;overflow:hidden;box-shadow:0 18px 36px #0D0D0D2E;text-align:left;transform:scale(.9);opacity:.55;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s ease}
 .shot.on{transform:none;opacity:1}
-.shot img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#1B1B1D;color:transparent}   /* 6.9.6: never zoomed or cut */
+.shot img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#1B1B1D;color:transparent}   
 .shot div{white-space:nowrap;display:flex;justify-content:space-between;align-items:center;padding:13px 14px;color:#fff;font-size:15px;font-weight:800;gap:8px;letter-spacing:-.015em}
 .shot div span{background:var(--win);color:#fff;border-radius:999px;padding:5px 9px;font-size:12.5px;white-space:nowrap;flex:none}
 .shot div span.pp{background:var(--part);color:var(--ink)}
@@ -253,8 +227,6 @@ body[data-hero="a"] .hero[data-v="a"],body[data-hero="b"] .hero[data-v="b"],body
 .dots{display:flex;gap:6px}
 .dots i{width:7px;height:7px;border-radius:9px;background:#0D0D0D2E;transition:width .3s ease,background .3s ease}
 .dots i.on{width:22px;background:var(--ink)}
-
-/* ===== Checkout ===== */
 .checkout{background:var(--paper);border:1px solid var(--line);border-radius:28px;box-shadow:0 22px 48px #0D0D0D14;overflow:hidden}
 .step{padding:22px 20px;display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line)}
 .step:first-child{border-top:0}
@@ -271,7 +243,6 @@ body[data-hero="a"] .hero[data-v="a"],body[data-hero="b"] .hero[data-v="b"],body
 .picker .chg{flex:none;font-size:13px;font-weight:800;background:var(--dark);color:var(--lime);border-radius:999px;padding:8px 13px}
 .price{background:var(--dark);color:#fff;padding:24px 20px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
 .price::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#DFFB5133,transparent 70%)}
-/* B3 (his pick 20 Nov): the glow sits behind the price, with a small VIP badge over it */
 .price::before{content:"";position:absolute;left:-40px;bottom:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#DFFB5140,transparent 68%)}
 .price>*{position:relative}
 .price .vip{align-self:flex-start;background:var(--lime);color:var(--ink);font-family:var(--h);font-weight:800;font-size:11px;letter-spacing:.12em;border-radius:999px;padding:4px 11px;margin-bottom:2px}
@@ -298,15 +269,12 @@ body[data-hero="a"] .hero[data-v="a"],body[data-hero="b"] .hero[data-v="b"],body
 .m .tag{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#0D0D0D12;color:var(--sub);border-radius:999px;padding:4px 8px;flex:none}
 .paybtn{width:100%;min-height:62px;font-size:17.5px;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
 .paybtn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
-/* 7.4.0 (Philip 8 Dec 00:02, style 5C): one line, "Pay $19" on the left, the method in an ink-edged chip on the right */
 .paybtn{justify-content:flex-start;padding:0 18px;white-space:nowrap}
 .paybtn .pt{flex:1;font-size:21px;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .paychip{display:inline-flex;align-items:center;height:31px;padding:0 12px;border:1.5px solid var(--ink);border-radius:11px;font-family:inherit;font-size:14.5px;font-weight:700;line-height:1;letter-spacing:.4px;color:var(--ink);flex:none;white-space:nowrap}
 .paychip[hidden]{display:none}
 .paybtn svg{flex:none;width:24px;height:24px}
-/* 7.4.2 (Philip 8 Dec 08:28): the whole pay button 20% bigger: 74 px tall, Pay 21 px, chip 14.5 px, arrow 24 px */
 .paybtn{min-height:74px;padding:0 22px;gap:12px}
-/* 8.12.8 S14.87: the price is never cut; on a small phone the method chip gives way, not the price */
 .paybtn .pt{flex:none;overflow:visible}.paychip{flex:0 1 auto;min-width:0;margin-left:auto;overflow:hidden}
 @media(max-width:400px){.paybtn{padding:0 16px;gap:9px}.paychip{padding:0 9px;font-size:13px;letter-spacing:0}}
 @media(max-width:345px){.paybtn{padding:0 13px;gap:7px}.paybtn .pt{font-size:19px}.paychip{padding:0 7px;font-size:11.5px}.paybtn svg{width:20px;height:20px}}
@@ -319,15 +287,12 @@ body[data-hero="a"] .hero[data-v="a"],body[data-hero="b"] .hero[data-v="b"],body
 .ssoon b{font-size:20px}.ssoon span:last-child{color:#FFFFFFB3;font-size:14px;line-height:1.5}
 #record [hidden]{display:none!important}
 section[hidden],.wrap>section[hidden]{display:none!important}
-/* 6.9.6 (Philip 1 Dec 21:03): every country's flag is a picture from one small sheet (vip/flags.webp), so no flag ever shows as letters */
 .fl.fs{display:inline-block;background:url(flags.webp) no-repeat;background-size:1600% 1300%;flex:none}
 .momo-note{display:block;text-align:center;margin:12px 0 0;color:var(--lime);font-weight:800;font-size:14px;text-decoration:underline;text-underline-offset:3px}.momo-note[hidden]{display:none}
 .fn2{display:flex;align-items:center;gap:11px;margin:0 0 12px;padding:10px 12px 10px 14px;border-left:4px solid #0D0D0D;background:#DFFB5166;border-radius:0 10px 10px 0;font-size:13.5px;line-height:1.45;color:var(--ink);font-weight:500}.fn2 b{color:var(--ink);font-weight:800}.dot5{width:9px;height:9px;flex:none;border-radius:50%;background:var(--win);box-shadow:0 0 0 4px #16A34A2E}
 .agree button{border:0;background:none;padding:0;font-weight:700;text-decoration:underline;color:var(--ink)}
 .safe{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--sub);font-size:12.5px;text-align:center}
 .safe svg{width:15px;height:15px;flex:none}
-
-/* ===== Cards, steps, FAQ ===== */
 .feats{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.feat p{flex:1;min-width:0}
 .feat{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;transition:transform .2s ease,box-shadow .2s ease}
 .feat:hover{transform:translateY(-3px);box-shadow:0 12px 26px #0D0D0D12}
@@ -351,8 +316,6 @@ section[hidden],.wrap>section[hidden]{display:none!important}
 .acc details[open] .body{animation:open .3s ease}
 @keyframes open{from{opacity:0;transform:translateY(-6px)}}
 .terms .badge18{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--loss);color:#fff;font-size:11px;font-weight:800;margin-right:8px;vertical-align:middle}
-
-/* ===== Contact + footer ===== */
 .socials{display:flex;flex-direction:column;background:var(--dark);border-radius:22px;padding:6px 18px;color:#fff}
 .soc{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid #2A2A2E;text-decoration:none;font-weight:700;font-size:15px;min-width:0}
 .soc:last-child{border-bottom:0}
@@ -364,8 +327,6 @@ section[hidden],.wrap>section[hidden]{display:none!important}
 .socials .soc svg{width:26px;height:26px;padding:0;background:none;border-radius:0}
 .socials .soc small{color:var(--sub);font-size:13px;font-weight:600;text-align:right;margin:0}
 .socials .soc.off{display:none}
-/* 5.2: icons only (no @names). Each icon opens its own link; the name under it stays for screen readers. */
-/* 5.4 (his word 20 Nov 15:20): JUST THE LOGOS, one row, nothing else */
 .socials.icons{display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:center;gap:10px;background:none;padding:2px 0 0}
 .socials.icons .soc{position:relative;display:grid;place-items:center;width:60px;height:60px;padding:0;
   border-radius:50%;background:var(--paper);border:1px solid var(--line);box-shadow:0 8px 20px #0D0D0D0D}
@@ -379,8 +340,6 @@ footer .flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px}
 footer .flinks button{border:0;background:none;padding:0;font-weight:700;color:var(--ink2);font-size:13px}
 footer .brand{width:96px;height:48px}
 footer .brand img{position:absolute;left:50%;top:50%;width:58px;transform:translate(-50%,-50%)}
-
-/* ===== Sticky pay bar (always on) ===== */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:10px var(--padR) calc(10px + env(safe-area-inset-bottom,0px)) var(--padL);
   background:rgba(17,17,17,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;box-shadow:0 -10px 30px #0D0D0D26;
   transform:translateY(0);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
@@ -407,12 +366,9 @@ body.lock .bar{visibility:hidden}
 .bar .p{flex:1 1 0;min-width:0;overflow:hidden}
 .bar .p b{font-family:var(--h);font-size:27px;font-weight:800;color:var(--lime);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.02;display:block}
 .fitin{display:inline;white-space:nowrap}
-/* 6.4: the bar's own span rule was turning the little measuring span into a block, so nothing could be measured */
 .bar .p b .fitin,.price .big .fitin{display:inline;white-space:nowrap;font-size:inherit;color:inherit;margin:0}
 .bar .p span{display:block;font-size:12px;color:#C8C8CC;white-space:nowrap;margin-top:1px}
 .bar .btn{min-height:50px;padding:0 18px;font-size:16px;flex:none;box-shadow:none}
-
-/* ===== Sheets and viewer ===== */
 .sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
 .sheet .box{position:relative;width:100%;max-width:540px;max-height:88vh;background:var(--paper);border-radius:26px 26px 0 0;display:flex;flex-direction:column;animation:rise .3s cubic-bezier(.2,.7,.2,1);padding-bottom:env(safe-area-inset-bottom,0px)}
 @keyframes rise{from{transform:translateY(100%)}}
@@ -437,9 +393,6 @@ body.lock .bar{visibility:hidden}
 .viewer .vx{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;width:44px;height:44px;border-radius:12px;border:0;background:#FFFFFF1A;color:#fff;font-size:20px}
 .viewer .vn{display:flex;gap:10px;margin-top:14px}
 .viewer .vn button{width:52px;height:44px;border-radius:12px;border:0;background:#FFFFFF1A;color:#fff;font-size:20px}
-
-
-/* ===== Record sheet ===== */
 .rows{overflow-y:auto;padding:4px 14px 18px;display:grid;gap:8px}
 .rrow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--bg);border:0;text-align:left;width:100%}
 .rrow .d{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
@@ -450,8 +403,6 @@ body.lock .bar{visibility:hidden}
 .rrow .go{flex:none;width:30px;height:30px;border-radius:10px;background:var(--dark);display:grid;place-items:center}
 .rrow .go svg{width:15px;height:15px;color:var(--lime)}
 .rsum{margin:0 20px 6px;font-size:13.5px;color:var(--sub)}
-
-/* ===== Help chat (like KOBI) ===== */
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:16;width:58px;height:58px;border-radius:50%;border:0;background:var(--lime);color:var(--ink);display:grid;place-items:center;box-shadow:0 12px 30px #0D0D0D40,0 0 0 4px #FFFFFFB3;transform:scale(0) rotate(-30deg);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
 .fab.show{transform:none}
 .fab svg{width:26px;height:26px}
@@ -489,8 +440,6 @@ body.lock .fab{visibility:hidden}
 .cin input:focus{border-color:var(--lime)}
 .cin button{width:48px;border-radius:14px;border:0;background:var(--lime);color:var(--ink);display:grid;place-items:center}
 .cin button svg{width:20px;height:20px}
-
-/* ===== Motion ===== */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 .hero.a>*,.hero.c>*,.hero.b .card>*{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
@@ -504,7 +453,6 @@ body.lock .fab{visibility:hidden}
 @keyframes tilt{from{opacity:0;transform:rotate(-8deg) translateY(30px)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.cal button,.lg img{opacity:1!important;transform:none!important;clip-path:none!important}}
-/* #556 (Philip 19 Dec 13:53 "No glitch, everything should run smoothly and fast"): the page opens with everything already in place */
 .rv{opacity:1!important;transform:none!important;transition:none!important}
 .hero.a>*,.hero.c>*,.hero.b .card>*,.hero.c .ticket,.bar{animation:none!important}
 .lg .lm,.lg .lv,.lg .ld{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important}
@@ -522,7 +470,6 @@ body.lock .fab{visibility:hidden}
 .hero.b .recl{display:flex;align-items:center;justify-content:center;gap:8px;border-top:1px solid #FFFFFF1A;padding:14px;color:var(--lime);font:700 15px var(--h);text-decoration:none}
 .hero.b .recl svg{width:17px;height:17px}
 .hero.b .trust{justify-content:center}
-
 .hero.b .l7{padding:14px 14px 12px}
 .hero.b .l7h{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;font-weight:700;color:#C8C8CC;margin-bottom:10px;letter-spacing:.02em}
 .hero.b .l7r b{font:800 17px var(--h);color:var(--lime)}
@@ -537,7 +484,6 @@ body.lock .fab{visibility:hidden}
 .hero.b .yd b{display:block;font:800 19px var(--h);color:#fff;letter-spacing:-.02em}
 .hero.b .ys{display:flex;justify-content:space-between;padding:4px 16px 14px;font-size:12.5px;color:#B5B5BA;font-weight:600}
 .hero.b .ys b{font:800 14px var(--h);color:var(--lime)}
-
 .hero.b .stats.t3 a{align-items:flex-start}
 .hero.b .stats .ic{font-style:normal;width:30px;height:30px;border-radius:10px;background:#DFFB511F;color:var(--lime);display:grid;place-items:center;margin-bottom:8px}.hero.b .stats .ic svg{width:17px;height:17px}
 .hero.b .stats.t4 a{background:#F4F6EA;border-color:#F4F6EA}
@@ -563,11 +509,7 @@ body.lock .fab{visibility:hidden}
 .bstats span{font-size:12px;font-weight:600;color:#B5B5BA;margin-top:2px;white-space:nowrap}
 .taphint{font-size:13px;font-weight:600;color:#C8C8CC;margin:0 0 12px;display:flex;align-items:center;gap:8px}
 .taphint::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px #DFFB5126}
-
-/* ===== 6.5 (Philip 22 Nov 2026, his picks from the previews) ===== */
-/* VIP1 follow: icons centred, row lined up with the heading */
 .socials.icons{justify-content:flex-start}.socials.icons .soc{grid-template-columns:1fr}
-/* VIP2 currency button + country list: style 3 Square flag tile */
 .curbtn{border-radius:12px;background:#2A2A2E;border:1px solid #FFFFFF1F;padding:5px 10px 5px 5px;gap:8px;font-size:14px}
 .curbtn span#curflag{background:#fff;border-radius:8px;padding:5px;display:flex}
 .curbtn span#curflag .fl{width:24px;height:17px;border-radius:2px}
@@ -575,65 +517,43 @@ body.lock .fab{visibility:hidden}
 .list .f{background:#F3F7E4;border-radius:10px;padding:6px;display:flex}
 .list button.on .n::after{content:'  ✓';color:#5E7A00}
 .list .grp{color:#0D0D0D}
-/* VIP3 hint: style 5 Icon tile row */
 .dayinfo.hint{align-self:stretch}.dayinfo.hint{display:flex;align-self:stretch;border-radius:16px;padding:10px 12px;gap:12px;background:#FFFFFF0D;color:#fff;font-weight:700}.dayinfo.hint::before{display:none}.dayinfo.hint .hi{width:36px;height:36px;border-radius:11px;background:#DFFB51;color:#0D0D0D;display:grid;place-items:center;flex:none}.dayinfo.hint .hi svg{width:20px;height:20px}
-/* VIP4 side menu: style 2 Icons + soft cards */
 .drawer .gcard a{justify-content:flex-start}.drawer .gcard a::after{margin-left:auto}.drawer .gcard a[href="#results"]::before{content:"";flex:none;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23DFFB51%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%2021h8M12%2017v4M7%204h10v5a5%205%200%200%201-10%200V4ZM7%206H4v1a3%203%200%200%200%203%203M17%206h3v1a3%203%200%200%201-3%203%22/%3E%3C/svg%3E") no-repeat center/20px;margin-right:12px;}.drawer .gcard a[href="#record"]::before{content:"";flex:none;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23DFFB51%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%223%22/%3E%3Cpath%20d%3D%22M3%2010h18M8%203v4M16%203v4%22/%3E%3C/svg%3E") no-repeat center/20px;margin-right:12px;}.drawer .gcard a[href="#why"]::before{content:"";flex:none;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23DFFB51%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%202.7%205.5%206%20.9-4.4%204.2%201%206L12%2016.8%206.7%2019.6l1-6L3.3%209.4l6-.9L12%203Z%22/%3E%3C/svg%3E") no-repeat center/20px;margin-right:12px;}.drawer .gcard a[href="#how"]::before{content:"";flex:none;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23DFFB51%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%206h11M9%2012h11M9%2018h11M4%206h.01M4%2012h.01M4%2018h.01%22/%3E%3C/svg%3E") no-repeat center/20px;margin-right:12px;}.drawer .gcard a[href="#faq"]::before{content:"";flex:none;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23DFFB51%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22/%3E%3Cpath%20d%3D%22M9.5%209a2.5%202.5%200%201%201%203.5%202.3c-.6.3-1%20.9-1%201.6V14M12%2017.5h.01%22/%3E%3C/svg%3E") no-repeat center/20px;margin-right:12px;}.drawer .gcard a[href="#contact"]::before{content:"";flex:none;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23DFFB51%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M21%2012a8%208%200%200%201-11.8%207L4%2020l1.1-4.7A8%208%200%201%201%2021%2012Z%22/%3E%3C/svg%3E") no-repeat center/20px;margin-right:12px;}.drawer .gcard{background:#FFFFFF08;border-color:#FFFFFF0F;border-radius:16px}
 .drawer .gcard a{padding:14px 14px;font-weight:600;font-size:15.5px}
 .drawer a::after{width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%236E6E74%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22m9%206%206%206-6%206%22/%3E%3C/svg%3E") no-repeat center/16px!important;border-radius:0}
 .drawer a.go2{border-radius:16px;font-size:16px}.drawer a.go2::after{width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%230D0D0D%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22m9%206%206%206-6%206%22/%3E%3C/svg%3E") no-repeat center/18px!important}
 .drawer .grp{color:#6E6E74;font-size:11px;margin:18px 6px 6px}
-/* VIP5 trust line: style 5 One strip */
 .hero.b .trust{gap:0;width:100%;background:#FFFFFF0A;border:1px solid #FFFFFF14;border-radius:14px;padding:11px 0;flex-wrap:nowrap}.hero.b .trust span{flex:1;justify-content:center;color:#fff}.hero.b .trust span+span{border-left:1px solid #FFFFFF1A}
-/* VIP13 Join button: style 2 Price pill + Sora 18 */
 .hero.b .join2 .jt .cr{top:50%;bottom:auto;height:34px;transform:translateY(-50%)}.hero.b .join2 .jp{display:inline-block;align-self:flex-start;opacity:1;background:#0D0D0D;color:#DFFB51;font-size:13px;padding:4px 10px;border-radius:999px;margin-top:6px}.hero.b .join2 .jt{font-family:Sora,sans-serif;font-size:18px;font-weight:800;letter-spacing:-.02em}
-/* VIP14 Tap For Sound: top right, original colours, a little smaller */
 .vnote{display:none!important}.vsound{left:auto;right:10px;top:10px;bottom:auto;transform:none;font:800 11px Sora,Inter,sans-serif;padding:3px 10px 3px 3px;gap:6px}.vsound i{width:22px;height:22px}.vsound svg{width:13px;height:13px}
-/* VIP15 header: smaller logo left, menu right */
 .top .in{flex-direction:row-reverse;padding-top:12px;padding-bottom:12px}.top .mid{display:none}.brand{width:62px;height:38px;border-radius:12px}.brand .lg{width:38px;height:22px}.iconbtn{width:38px;height:38px;border-radius:12px}.iconbtn svg{width:19px;height:19px}
-/* VIP16 pay note: style 1 Soft box, lime lock */
 .safe{justify-content:flex-start;text-align:left;background:#F3F7E4;border:1px solid #0D0D0D12;border-radius:14px;padding:10px 12px;gap:10px;color:#0D0D0D;font-weight:600}.safe svg{width:30px;height:30px;box-sizing:border-box;padding:7px;border-radius:9px;background:#DFFB51;color:#0D0D0D}
-/* VIP17 footer: style 5 Dark + back to top */
 footer .b18{display:none}footer .up{display:none}
 footer .brand{width:62px;height:38px;border-radius:12px}footer .brand img{width:38px}footer{background:#111;color:#8A8A90;border-radius:24px 24px 0 0;padding:26px 18px 30px;margin:0 calc(-1*var(--padL,18px));gap:16px}footer .flinks button{color:#fff;font-weight:600}footer .brand{background:#1C1C1F}footer .b18{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#E5484D;color:#fff;font:800 8.5px Inter,sans-serif;margin-right:6px;vertical-align:middle}footer .up{border:0;background:#DFFB51;color:#0D0D0D;border-radius:999px;padding:9px 16px;font:800 12.5px Inter,sans-serif}
 footer .up{display:inline-block;cursor:pointer}footer .b18{display:inline-grid}
 footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bottom:calc(30px + 150px + env(safe-area-inset-bottom,0px))}
-/* VIP18 help chat: style 4 Question list */
 .chat .ch{gap:10px;padding:12px}.chat .who b{font-size:14px;white-space:nowrap;letter-spacing:-.01em}.chat .who small{font-size:11px;white-space:nowrap}.chat .who{min-width:0}@media(max-width:430px){.chat .who small span{display:none}}@media(max-width:374px){.chat .ch{gap:8px}}.chat .lang{padding:6px 8px;font-size:11.5px}.chat .cx{width:34px;height:34px}.chat .av{width:38px;height:38px;border-radius:12px}.chat .av img{width:27px}.chips{flex-direction:column;overflow:visible;gap:0;padding:0 12px 6px}.chips button{text-align:left;border:0;border-top:1px solid #FFFFFF12;border-radius:0;background:none;padding:11px 4px;font-weight:600;display:flex;justify-content:space-between}.chips button::after{content:'›';color:#DFFB51;font-size:18px;line-height:1}.chips button:first-child{border-top:0}
-/* VIP19 terms: style 5 One card + icons */
 .terms .acc{gap:0;background:#fff;border:1px solid #0D0D0D12;border-radius:18px;overflow:hidden}.terms .acc details{border:0;border-radius:0}.terms .acc details+details{border-top:1px solid #0D0D0D0F}.terms #t-terms summary::before{content:"";flex:none;width:28px;height:28px;border-radius:9px;background:#DFFB51 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%230D0D0D%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%203h7l5%205v13H7zM14%203v5h5M10%2013h6M10%2017h6%22/%3E%3C/svg%3E") no-repeat center/15.400000000000002px;margin-right:4px}.terms #t-refund summary::before{content:"";flex:none;width:28px;height:28px;border-radius:9px;background:#DFFB51 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%230D0D0D%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2012a8%208%200%201%200%202.3-5.6M4%204v4h4%22/%3E%3C/svg%3E") no-repeat center/15.400000000000002px;margin-right:4px}.terms #t-privacy summary::before{content:"";flex:none;width:28px;height:28px;border-radius:9px;background:#DFFB51 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%230D0D0D%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%225%22%20y%3D%2211%22%20width%3D%2214%22%20height%3D%2210%22%20rx%3D%222%22/%3E%3Cpath%20d%3D%22M8%2011V8a4%204%200%200%201%208%200v3%22/%3E%3C/svg%3E") no-repeat center/15.400000000000002px;margin-right:4px}.terms summary{justify-content:flex-start}.terms summary::after{margin-left:auto}.terms .badge18{width:28px;height:28px;margin-right:4px}.terms summary::after{content:"";background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%238A8F7A%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22m6%209%206%206%206-6%22/%3E%3C/svg%3E") no-repeat center/18px;width:22px;height:22px}.terms details[open] summary::after{content:"";background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%238A8F7A%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22m6%209%206%206%206-6%22/%3E%3C/svg%3E") no-repeat center/18px;transform:rotate(180deg)}
-.terms #t-play summary::before{content:"";flex:none;width:28px;height:28px;border-radius:9px;background:#DFFB51 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%230D0D0D%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%204%206v6c0%205%203.5%208%208%209%204.5-1%208-4%208-9V6l-8-3Z%22/%3E%3C/svg%3E") no-repeat center/15.4px;margin-right:4px}   /* S13.3: his icon tile like the other rows, no age number */
-/* 6.5.1 Join button fits on every phone (long money like CDF 46,000) */
+.terms #t-play summary::before{content:"";flex:none;width:28px;height:28px;border-radius:9px;background:#DFFB51 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%230D0D0D%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%204%206v6c0%205%203.5%208%208%209%204.5-1%208-4%208-9V6l-8-3Z%22/%3E%3C/svg%3E") no-repeat center/15.4px;margin-right:4px}   
 .hero.b .join2{gap:10px;padding:14px 16px 14px 18px}.hero.b .join2 .jt{flex:1 1 auto;min-width:0;font-size:clamp(14px,4.3vw,18px);padding-left:40px}.hero.b .join2 .jt .cr{left:0;height:30px}.hero.b .join2 i{flex:none}.hero.b .join2 .jp{max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:clip}@media (max-width:340px){.hero.b .join2 .jt{padding-left:0}.hero.b .join2 .jt .cr{display:none}}
-/* 6.5.1 follow buttons: dark style */
 .socials.icons .soc{background:#111;border-color:#111;box-shadow:0 8px 20px #0D0D0D26}.socials.icons .soc[aria-label$="TikTok"] path,.socials.icons .soc[aria-label$=" X"] path{fill:#fff}
-/* 6.6 VIP25 header: menu left, logo right, dark pill in the middle */
 .top .in{flex-direction:row;gap:8px}.top .mid{display:flex;justify-content:center;opacity:1;transform:none;min-width:0}.hero.b .chip{display:none}.hc{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border-radius:999px;font:700 clamp(10px,2.95vw,12px) Inter,sans-serif;letter-spacing:-.01em;padding:7px 10px;max-width:100%;overflow:hidden;background:#0D0D0D;color:#DFFB51}.hc i{width:7px;height:7px;border-radius:50%;background:#22C55E;flex:none;box-shadow:0 0 0 3px #22C55E2E}
-/* 6.6 VIP26 help chat: after the first question, one small sliding row */
 .chat.asked .chips{flex-direction:row;overflow-x:auto;gap:8px;padding:8px 12px 6px;flex-wrap:nowrap}.chat.asked .chips button{flex:none;display:inline-block;border:1px solid #FFFFFF24;border-radius:999px;padding:7px 12px;background:#FFFFFF0A;font-size:12.5px;font-weight:700}.chat.asked .chips button::after{display:none}
-/* 6.6 VIP27 follow buttons: 6 in one row (Threads added) */
 .socials.icons{gap:10px;flex-wrap:nowrap}.socials.icons .soc{width:clamp(44px,12.4vw,52px);height:clamp(44px,12.4vw,52px)}.socials.icons .soc svg{width:44%;height:44%}
-/* VIP20 what you get: style 1 One dark card */
 #why .feats{gap:0;background:#111;border-radius:22px;padding:6px 16px;color:#fff}#why .feat{background:none;border:0;border-radius:0;padding:16px 0}#why .feat+.feat{border-top:1px solid #FFFFFF14}#why .feat svg{background:#DFFB51;color:#0D0D0D;width:40px;height:40px;padding:10px}#why .feat span{color:#A1A1AA}#why .feat:hover{transform:none;box-shadow:none}
-/* VIP21 questions: style 2 One card + lime ? */
 #faq .acc{gap:0;background:#fff;border:1px solid #0D0D0D12;border-radius:18px;overflow:hidden}#faq .acc details{border:0;border-radius:0}#faq .acc details+details{border-top:1px solid #0D0D0D0F}#faq .acc summary{justify-content:flex-start}#faq .acc summary::after{margin-left:auto}#faq .acc summary::before{content:"?";flex:none;width:28px;height:28px;border-radius:9px;background:#DFFB51;color:#0D0D0D;display:grid;place-items:center;font:800 14px Sora,sans-serif}#faq .acc summary::after{content:"";background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%238A8F7A%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22m6%209%206%206%206-6%22/%3E%3C/svg%3E") no-repeat center/18px;width:22px;height:22px}#faq .acc details[open] summary::after{content:"";background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%238A8F7A%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22m6%209%206%206%206-6%22/%3E%3C/svg%3E") no-repeat center/18px;transform:rotate(180deg)}
-/* 7.1.0 #37 the Join words (Philip 5 Dec 23:14), the same words as the channel join post */
 .promo .pc{background:linear-gradient(160deg,#1A1C14 0%,#111111 45%,#0B0B0B 100%);color:#fff;border-radius:30px;padding:26px 22px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;border:1px solid #FFFFFF14;box-shadow:0 24px 50px #0D0D0D38}
 .promo p{margin:0}
 .promo .p1{font-family:var(--h);font-weight:800;font-size:clamp(22px,6.4vw,28px);letter-spacing:-.02em;color:var(--lime)}
 .promo .p2{font-size:17px;font-weight:600}
 .promo .p3{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:16.5px;font-weight:600}
 .promo .p4{font-family:var(--h);font-size:26px;font-weight:800}
-
-/* 7.6.0 #385 (Philip 14 Dec 13:04, his pick 2): YOUR VIP APP, the 4 tabs side by side */
 #app .row4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}#app .row4 figure{margin:0;text-align:center}#app .row4 img{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 18px #0D0D0D40)}
 #app .row4 b{display:block;font-size:14px;margin-top:6px}#app .row4 span{display:block;font-size:12px;color:var(--sub);line-height:1.3}
 @media (min-width:900px){#app .row4{gap:22px}#app .row4 b{font-size:18px}#app .row4 span{font-size:14px}}
-
-/* 7.6.0 (#463, Philip 16 Dec 02:08 style 3): pay badges + small rows for where the games come */
 .paywith{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 2px}
 .paywith button{font:700 13px Inter,system-ui,sans-serif;color:#555;border:1.5px solid #ddd;border-radius:999px;padding:6px 12px;background:#fff;cursor:pointer}
-@media (max-width:400px){.paywith{gap:6px;flex-wrap:nowrap}.paywith button{font-size:12px;padding:6px 9px;white-space:nowrap}footer .flinks{gap:8px 12px}footer .flinks button{font-size:12px;white-space:nowrap}}   /* S6.18 WEB-18: one row at 360 / 375 px */
+@media (max-width:400px){.paywith{gap:6px;flex-wrap:nowrap}.paywith button{font-size:12px;padding:6px 9px;white-space:nowrap}footer .flinks{gap:8px 12px}footer .flinks button{font-size:12px;white-space:nowrap}}   
 .paywith button.on{border:2px solid #111;background:#E2FB52;color:#111}
 .owp{margin:12px 0 2px;border:0;border-radius:14px;background:#141414;overflow:hidden}.owp[hidden],.owr[hidden]{display:none}
 .owh{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 14px;border:0;background:none;font:700 14px Inter,system-ui,sans-serif;color:#fff;cursor:pointer;justify-content:center;gap:8px;white-space:nowrap}
@@ -651,7 +571,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
 #ways .m .fast{font:800 10px Inter,system-ui,sans-serif;background:#E2FB52;color:#111;border-radius:999px;padding:2px 7px;margin-left:7px;vertical-align:2px}
 #ways .m[aria-checked="true"]{border:2px solid #111}
 </style>
-<style>/* 8.12.0 S11 (Philip 22 Dec, his pick 5 of PREVIEW C): the bottom bar = one lime pill, the price and Pay Now together */.bar .in{gap:8px!important;border:1.5px solid #DFFB5166;border-radius:999px;padding:5px 5px 5px 8px!important;background:#151515}#barPrice{display:none!important}#barPay{flex:1!important;display:flex!important;justify-content:space-between!important;align-items:center!important;border-radius:999px!important;min-height:48px!important;padding:0 18px!important}#barPay .pr{font-family:var(--h);font-weight:800}#barPay .pr small{font-weight:600;font-size:12px;color:#3A3A30}/* S11 (Philip 22 Dec "make it like the darker part, like the Fewer Picks"): Everything You Need To Know dark */#faq .acc{background:#111;border:1px solid #FFFFFF14;box-shadow:0 18px 40px #0D0D0D30;border-radius:24px}#faq .acc details{background:transparent}#faq .acc details+details{border-top:1px solid #FFFFFF14}#faq .acc summary{color:#fff;padding:18px 20px}#faq .acc .body,#faq .acc .body p{color:#B9BCC4}#faq .acc summary::before{background:#DFFB51;color:#0D0D0D}#faq .acc summary::after{filter:brightness(1.8)}#faqMore{background:#111;color:#fff;border-color:#111}</style>
+<style>.bar .in{gap:8px!important;border:1.5px solid #DFFB5166;border-radius:999px;padding:5px 5px 5px 8px!important;background:#151515}#barPrice{display:none!important}#barPay{flex:1!important;display:flex!important;justify-content:space-between!important;align-items:center!important;border-radius:999px!important;min-height:48px!important;padding:0 18px!important}#barPay .pr{font-family:var(--h);font-weight:800}#barPay .pr small{font-weight:600;font-size:12px;color:#3A3A30}#faq .acc{background:#111;border:1px solid #FFFFFF14;box-shadow:0 18px 40px #0D0D0D30;border-radius:24px}#faq .acc details{background:transparent}#faq .acc details+details{border-top:1px solid #FFFFFF14}#faq .acc summary{color:#fff;padding:18px 20px}#faq .acc .body,#faq .acc .body p{color:#B9BCC4}#faq .acc summary::before{background:#DFFB51;color:#0D0D0D}#faq .acc summary::after{filter:brightness(1.8)}#faqMore{background:#111;color:#fff;border-color:#111}</style>
 </head>
 <body data-hero="b">
 <header class="top" id="top">
@@ -684,7 +604,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
 </div>
 
 <main class="wrap">
-  <!-- Hero A: clean and light -->
+  
   <section class="hero a" data-v="a">
     <div class="chip"><span class="dot"></span>Vision Premium · Private VIP Room</div>
     <h1>Football Picks With <span class="pill">Proof You<br>Can Check</span> Before You Pay</h1>
@@ -696,13 +616,13 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
     <div class="trust"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/></svg>Secure Payment</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Monthly Access</span></div>
   </section>
 
-  <!-- Hero B: dark card -->
+  
     <section class="hero b" data-v="b">
     <div class="card">
       <div class="chip"><span class="dot"></span>Vision Premium · Private VIP Room</div>
       <h1>Stop Guessing. <em>Get Our Top Safest Picks</em> Every Day.</h1>
       <div class="vbox" id="vbox">
-        <video id="vvid" muted autoplay loop playsinline preload="none" poster="video/poster.jpg?v=8.6.1" data-src="video/vision-premium-small.mp4?v=8.12.12" data-full="video/vision-premium-phone.mp4?v=8.6.2"></video>
+        <video id="vvid" muted autoplay loop playsinline preload="none" poster="video/poster.jpg?v=8.6.1" data-src="video/vision-premium-small.mp4?v=8.12.13" data-full="video/vision-premium-phone.mp4?v=8.6.2"></video>
         <button class="vsound" id="vsound" type="button"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4Z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></i>Tap For Sound</button>
         <div class="vnote" id="vnote">Playing On Mute · Starts Over With Sound</div>
       </div>
@@ -714,7 +634,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
     </div>
   </section>
 
-  <!-- Hero C: headline + latest VIP ticket -->
+  
   <section class="hero c" data-v="c">
     <div class="chip"><span class="dot"></span>Vision Premium</div>
     <h1>Football Picks With <u>Proof You Can Check</u> Before You Pay</h1>
@@ -726,8 +646,8 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
     </div>
   </section>
 
-  <!-- 7.1.0 #37 Join words (Philip 5 Dec 23:14). On the website the Tap To Join line is the join button. -->
-  <section id="promo" class="promo" aria-label="Join Vision Premium Today" hidden><!-- 7.2.0 (#103, Philip 7 Dec 13:45): off, the join button at the top already does it (kept, not deleted) -->
+  
+  <section id="promo" class="promo" aria-label="Join Vision Premium Today" hidden>
     <div class="pc">
       <p class="p1">👑 <b>JOIN VISION PREMIUM TODAY</b></p>
       <p class="p2">✔ Bet Like You Did The Homework.</p>
@@ -737,8 +657,8 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
     </div>
   </section>
 
-  <!-- VIP record -->
-  <!-- Recent VIP wins -->
+  
+  
   <section id="results">
     <h2 class="title">Recent Wins From The VIP Room</h2>
     <div class="rail" id="rail"></div>
@@ -767,9 +687,9 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
   </section>
 
 
-  <!-- Join -->
+  
   <section id="join">
-    <h2 class="title">Join In 3 Simple Steps</h2>
+    <h2 class="title">Join In 2 Simple Steps</h2>
     <div class="checkout">
       <div class="step">
         <div class="step-h"><i>1</i>Select Your Country</div>
@@ -786,7 +706,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
         <div class="usd" id="usd">In US Dollars</div>
         <div class="fine" id="fine">One price for everyone. Renews every month, cancel any time.</div>
       </div>
-      <div class="step" hidden style="display:none">   <!-- 7.6.0 (#463): every way pays in the same bot / Whop, the choice is the badges under Pay -->
+      <div class="step" hidden style="display:none">   
         <div class="step-h"><i>3</i>Choose How To Pay</div>
         <div class="methods" id="methods" role="radiogroup" aria-label="Payment Method"></div>
       </div>
@@ -820,7 +740,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
     </div>
   </section>
 
-  <!-- FAQ -->
+  
   <section id="faq">
     <h2 class="title">Everything You Need To Know</h2>
     <div class="acc" id="faqList">
@@ -845,8 +765,8 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
   </section>
 
 
-  <!-- What you get -->
-  <!-- 7.6.0 #385: Your VIP App -->
+  
+  
 
 
   <section id="why">
@@ -862,7 +782,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
     </div>
   </section>
 
-  <!-- How it works -->
+  
   <section id="how">
     <span class="eyebrow">How It Works</span>
     <h2 class="title">From Payment To Your First Picks</h2>
@@ -875,7 +795,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
     <a class="btn dark shine" href="#join" style="align-self:center">Start Winning Today <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </section>
 
-  <!-- Terms -->
+  
   <section id="terms" class="terms">
     <h2 class="title">Terms, Refunds And Privacy</h2>
     <div class="acc">
@@ -915,7 +835,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
     </div>
   </section>
 
-  <!-- Contact -->
+  
   <section id="contact">
     <h2 class="title">Follow and contact us</h2>
     <div class="socials icons">
@@ -993,31 +913,31 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
 </div>
 
 <script>
-/* ===== SETTINGS PHILIP CAN CHANGE ===== */
-const MVA = 'https://kwabenaphill.github.io/matchvision-app/';   // live data (results, pictures) comes from the Match Vision app site
-let USD_PRICE = 19;                          // S6.14 WEB-24: join/vip.json price wins. The one price: 19 US dollars a month (7.3.0, was 28) (Whop, 6.8)
-// 5.2 (Philip 20 Nov): HIS OWN round price per currency. No live rate, no messy decimals. Change a number here
-// and the whole page follows it (big price, bar, Join button, chat answers). A currency that is NOT in this list
-// still follows today's rate and is rounded.
-// 6.8 (Philip 1 Dec): "the price is $19 ... in each country round it for them": only USD is fixed, every other
-// money follows today's rate and is rounded by nice(). The $20 list was { NGN: 30000, GHS: 250, KES: 2600 ... }.
+ 
+const MVA = 'https://kwabenaphill.github.io/matchvision-app/';   
+let USD_PRICE = 19;                          
+
+
+
+
+
 const PRICES = { USD: 19 };
-// The small currency switcher next to the price in the bottom bar (first one = the default for a new visitor).
+
 const SWITCH = [['US', 'USD'], ['NG', 'NGN'], ['GH', 'GHS'], ['KE', 'KES'], ['ZA', 'ZAR'], ['GB', 'GBP'], ['EU', 'EUR']];
-const FIXED = {};                    // one country, one fixed price (not used now: PRICES does it per currency)
+const FIXED = {};                    
 const BOT = 'https://t.me/MatchVision707Bot';
-// 7.1.0 (Philip 6 Dec, #37): the Join words box under the top card, same words as the channel join post.
-// 7.0.0 (Philip 2 Dec 23:xx): the times on this page: the TOP 10 MOST CONFIDENT at 04:00, the VIP games at 05:00.
-// 6.9.9 (Philip 2 Dec 15:22, "door 1"): Telegram payers pay INSIDE the VIP bot. Their own Whop link carries their
-// Telegram, so the private VIP link comes by itself, nothing to type. A website Whop payment has no Telegram and
-// waited for an email (2 Dec: 2 paid, 1 got in). Only Email payers still pay on the page. false = 6.9.8 as it was.
-const DOOR1 = false;   // job P (Philip 21 Dec): every Pay / Join / Pay Now button opens Whop straight. true = pay inside the VIP bot (7.7.0)
-// job P: no country step, $19 for everyone, an old saved country is ignored. true = the country picker and the currency button come back
+
+
+
+
+
+const DOOR1 = false;   
+
 const SHOW_COUNTRY = false;
-// job P: the VIP bot's PAY NOW opens this page as /vip/?w=<the member's own Whop link>#join. Pay and Join then use that link, so the
-// payment links to their Telegram by itself.
-// 8.12.7 (S14.54): only OUR OWN link is used: one our bot signed (&s=), or one it sent before 25 Dec 2026 (PAY_OLD = fingerprints).
-// Before, any Whop link was taken, so a stranger could put his own shop behind our Pay buttons. Anything else = our normal link.
+
+
+
+
 const qs = new URLSearchParams(location.search);
 let W = '';
 const PAY_KEY = { kty: 'EC', crv: 'P-256', x: 'hSZhPvICtAzggehM1BDIiD0sf4NKIIj7ig6K27b3q68', y: 'yvr9ymMH03UB1sxs2C5OXJ0gtyf0pCDKNgFfoB2KHEY' };
@@ -1032,30 +952,30 @@ const PAY_OLD = '+AJrOxuTL9YgloCu +CXU3LsDR99fC53X +JqQ1O/GlQKUmng2 +Qf4HBKxR2Dt
   }
   if (ours) { W = u; joinLinks(); $('paybtn').href = payLink(); }
 } catch (e) { console.warn('pay link', e); } })();
-// 6.9 (Philip 1 Dec: "If the person clicks pay, just pay"): Pay goes STRAIGHT to Whop, no Telegram needed.
-// One fixed Whop link per delivery way (made by the bot, 4.28.0): Whop keeps the choice on the membership, and
-// after paying Whop sends them to paid.html, which tells them the last step for that way.
-// Ghana Mobile Money stays with the VIP bot (Whop does not take MoMo).
+
+
+
+
 const WHOP = { room: 'https://whop.com/checkout/ch_0rjgdATp3SnpNJU/', pm: 'https://whop.com/checkout/ch_XXurW46Z9Er4Mra/', wa: 'https://whop.com/checkout/ch_YIgZT1iFcJa1NPB/', email: 'https://whop.com/checkout/ch_0NjQUGmydDBwkiV/',
-  any: 'https://whop.com/checkout/ch_e8bDZqgzBNjUncI/' };   // 6.9.4: the big Join buttons (they choose after paying)
-function joinLinks() {   // 6.9.4 (Philip 1 Dec 19:50): every Join button goes STRAIGHT to Whop
+  any: 'https://whop.com/checkout/ch_e8bDZqgzBNjUncI/' };   
+function joinLinks() {   
   if (!WHOP.any) return;
   document.querySelectorAll('a[href="#join"]:not(#momoNote), a.join-go').forEach(function (a) {
-    a.classList.add('join-go'); a.href = DOOR1 ? BOT + '?start=vip_room' : (W || WHOP.any);   // job P a.target = '_blank'; a.rel = 'noopener';
+    a.classList.add('join-go'); a.href = DOOR1 ? BOT + '?start=vip_room' : (W || WHOP.any);   
   });
-  const n = document.getElementById('momoNote'); if (n) n.hidden = true;   // 6.9.9: everyone pays with Whop (no MoMo)
+  const n = document.getElementById('momoNote'); if (n) n.hidden = true;   
 }
-// 6.9.6 (Philip 1 Dec 21:03): "Every VIP Day, Wins And Losses" is OFF the page for now (kept, not deleted).
-// "We will add it in the near future when we finish building everything." true = the record is back, as it was.
+
+
 const SHOW_RECORD = false;
-// Recent Wins: only the NEW style VIP cards (square, from 10 Nov 2026), newest first, at most WINS_MAX of them.
+
 const WINS_FROM = '2026-11-10', WINS_MAX = 10;
-const HERO = 'b';                             // default hero style: 'a' light, 'b' dark card, 'c' latest VIP ticket
-// Payment methods. live: true = can be used now. link: '' = Pay opens the VIP bot, which gives each person their own
-// Whop link (card, Google Pay, Apple Pay; 6.8, Philip's choice 1 Dec) or the Ghana MoMo way.
-// When Paystack / Flutterwave is ready, put the checkout link in "link" and set live: true.
+const HERO = 'b';                             
+
+
+
 const METHODS = {
-  momo:  { name: 'Mobile Money',         sub: 'MTN MoMo', live: false, link: '', icon: 'phone' },   // 6.9.9: Whop only
+  momo:  { name: 'Mobile Money',         sub: 'MTN MoMo', live: false, link: '', icon: 'phone' },   
   mobile:{ name: 'Mobile Money',         sub: 'Your Mobile Money wallet',                live: false, link: '', icon: 'phone' },
   mpesa: { name: 'M-Pesa',               sub: 'Pay from your M-Pesa',                    live: false, link: '', icon: 'phone' },
   card:  { name: 'Debit Or Credit Card', sub: 'Visa, Mastercard',                        live: true,  link: '', icon: 'card' },
@@ -1064,13 +984,13 @@ const METHODS = {
   apay:  { name: 'Apple Pay',            sub: 'Fast pay on iPhone',                      live: true,  link: '', icon: 'wallet' },
   bank:  { name: 'Bank Transfer',        sub: 'Pay from your bank app',                  live: false, link: '', icon: 'bank' }
 };
-const SHOW_SOON = false;   // 6.9.1 (Philip 1 Dec 17:25): only the ways that work now (was true since 6.5.1, 22 Nov); true = show the Soon ones again
-const WA = '';   // WhatsApp number with country code, digits only (Philip adds it)
-// 6.7 (Philip 30 Nov): "Receive your games your way". The choice goes to the VIP bot in the Pay link (?start=vip_<way>).
+const SHOW_SOON = false;   
+const WA = '';   
+
 const WAYS = [
-  ['room',  'VIP Room<span class="fast">Fastest</span>', 'Our private VIP room on Telegram', 'tg'],   // 7.6.0 (#463 his style 3)
+  ['room',  'VIP Room<span class="fast">Fastest</span>', 'Our private VIP room on Telegram', 'tg'],   
   ['pm',    'Private Message', 'Straight to your Telegram chats',  'chat'],
-  // ['wa', 'WhatsApp', 'Sent to your WhatsApp number', 'wa'],   // 6.9 (Philip 1 Dec): off until the Match Vision WhatsApp is ready
+  
   ['email', 'Email', 'Sent to your email inbox', 'mail']
 ];
 const WICON = {
@@ -1080,27 +1000,27 @@ const WICON = {
   mail: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
 };
 let way = 'room';
-/* ====================================== */
+ 
 
 const $ = function (id) { return document.getElementById(id); };
 document.body.dataset.hero = /^[abc]$/.test(qs.get('hero') || '') ? qs.get('hero') : HERO;
 $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
-// 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
-// The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '8.12.12';   // 8.12.12 S14.163, S14.165: no jump, a light silent film (the big one after a tap); 8.12.11 S14.88 the chat answers price and pay questions in 12 languages, the picked language stays; 8.12.10 S14.102 (his word 25 Dec) the old top back: the whole label on every phone, only shorter where it was really cut (320 px); 8.12.9 S14.90 + S14.96 small phones and bigger letters: the top label and Tell Us Your Way fit; 8.12.8 S14.87 the price never cut on Pay, S14.91 a dead menu line gone; 8.12.7 S14.54 only our own pay links behind Join and Pay; 8.12.6 8.12.6 S14.46 no word leaves its card on a phone, S14.40 the win dates on one line; 8.12.5 S14.5 no "choose your country" in the chat's other languages or in Privacy; 8.12.4 S14.2 VIP Singles, not VIP Result; 8.12.3 S14.1 the Rollover from 3 straight wins; 8.12.1 (Philip 22 Dec): the bottom Pay Now opens Whop once, Back returns to the page; 8.11.0 (S10.16, Philip 22 Dec): My Way Is Not Here replaces the MoMo row; no MoMo in the answers
-//   // 7.7.0 (S1.2, Philip 20 Dec): Other Ways To Pay (Binance) slides down under his pay buttons; Ghana MoMo button (switches from the bot).     // 7.6.0 (#462 #463, 16 Dec 03:00 night build): the VIP app section right under payment, pay badges, his small rows.   // 7.5.4 (#257, Philip 12 Dec 13:43 "this is an international thing"): pick times in each visitor's own time
-// was 7.5.3:   // 7.5.3 (#247, Philip 12 Dec 12:37): the video music 20% lower
-//   // 7.5.2 (#242, Philip 12 Dec 05:29-05:32): the video without units (WE SHOW EVERY RESULT)
-// 7.5.1 (#160, Philip 9 Dec 23:03): the new full HD Vision Premium video
-let VIP_T = '05:00';   // S6.14 WEB-24: the VIP singles time, GMT (join/vip.json times.vip)
+
+
+const PAGE_VERSION = '8.12.13';   
+
+
+
+
+let VIP_T = '05:00';   
 function localHM(hm) { const t = String(hm).split(':'); const d = new Date(); d.setUTCHours(+t[0], +t[1], 0, 0);
   try { return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); } catch (e) { return hm + ' GMT'; } }
 document.querySelectorAll('time.lt').forEach(function (e) { e.textContent = localHM(e.dataset.gmt); });
-(function () { const e = document.getElementById('pv'); if (e) e.textContent = PAGE_VERSION; })();   // 6.9.3: the footer shows the real page version
+(function () { const e = document.getElementById('pv'); if (e) e.textContent = PAGE_VERSION; })();   
 (function () {
   try {
-    const mine = Date.parse(document.lastModified);   // S7.20 WEB-19: ask the date first (no bytes); read the page only when it is newer
+    const mine = Date.parse(document.lastModified);   
     fetch(location.pathname + '?fresh=' + Date.now(), { method: 'HEAD', cache: 'no-store' }).then(function (r) {
       const srv = Date.parse((r.ok && r.headers.get('last-modified')) || '');
       return srv > mine + 2000 ? fetch(location.pathname + '?fresh=' + Date.now(), { cache: 'no-store' }) : null;
@@ -1116,7 +1036,7 @@ document.querySelectorAll('time.lt').forEach(function (e) { e.textContent = loca
   } catch (e) {}
 })();
 
-// ---------- Countries and money ----------
+
 const C = [
  ['US','United States','USD',1,'p'],['GB','United Kingdom','GBP',0.79,'p'],['GH','Ghana','GHS',15,'p'],['NG','Nigeria','NGN',1500,'p'],
  ['KE','Kenya','KES',130,'p'],['ZA','South Africa','ZAR',18,'p'],['EU','Europe','EUR',0.9,'p'],['CA','Canada','CAD',1.4,'p'],
@@ -1171,7 +1091,7 @@ const C = [
 ];
 const MOMO_LANDS = ['UG','TZ','ZM','RW','CM','CI','SN','BJ','BF','ML','NE','TG','GN','GA','CD','MW','MZ','SL','LR','GM','BI','SS'];
 function methodsFor(code) {
-  if (code === 'GH') return ['momo', 'ghcard', 'gpay', 'apay', 'bank'];   // 6.8: Whop takes these in Ghana too
+  if (code === 'GH') return ['momo', 'ghcard', 'gpay', 'apay', 'bank'];   
   if (code === 'KE') return ['mpesa', 'card', 'gpay', 'apay'];
   if (MOMO_LANDS.indexOf(code) >= 0) return ['mobile', 'card', 'gpay', 'apay'];
   return ['card', 'gpay', 'apay', 'bank'];
@@ -1187,10 +1107,10 @@ const CURNAMES = { USD: 'US Dollar', NGN: 'Nigerian Naira', GHS: 'Ghanaian Cedi'
   MZN: 'Mozambican Metical', BWP: 'Botswana Pula', NAD: 'Namibian Dollar', ETB: 'Ethiopian Birr',
   CDF: 'Congolese Franc', SLL: 'Sierra Leonean Leone', GMD: 'Gambian Dalasi', LRD: 'Liberian Dollar' };
 const curName = function (c) { return CURNAMES[c] || (NAMES[c] && NAMES[c] !== c ? NAMES[c] : c); };
-// 5.7 (Philip 20 Nov): Windows does not draw flag emojis (it shows "US"), Android does. So the flags that sit
-// next to the price are drawn here as pictures: the same on every phone, laptop and browser.
+
+
 const FLAGSVG = {"US": "<svg class=\"fl\" viewBox=\"0 0 21 15\" aria-hidden=\"true\"><rect width=\"21\" height=\"15\" fill=\"#fff\"/><g fill=\"#B22234\"><rect width=\"21\" height=\"1.15\"/><rect y=\"2.3\" width=\"21\" height=\"1.15\"/><rect y=\"4.6\" width=\"21\" height=\"1.15\"/><rect y=\"6.9\" width=\"21\" height=\"1.15\"/><rect y=\"9.2\" width=\"21\" height=\"1.15\"/><rect y=\"11.5\" width=\"21\" height=\"1.15\"/><rect y=\"13.8\" width=\"21\" height=\"1.15\"/></g><rect width=\"9\" height=\"8.05\" fill=\"#3C3B6E\"/><g fill=\"#fff\"><circle cx=\"1.6\" cy=\"1.4\" r=\".5\"/><circle cx=\"4.5\" cy=\"1.4\" r=\".5\"/><circle cx=\"7.4\" cy=\"1.4\" r=\".5\"/><circle cx=\"3\" cy=\"3.3\" r=\".5\"/><circle cx=\"5.9\" cy=\"3.3\" r=\".5\"/><circle cx=\"1.6\" cy=\"5.2\" r=\".5\"/><circle cx=\"4.5\" cy=\"5.2\" r=\".5\"/><circle cx=\"7.4\" cy=\"5.2\" r=\".5\"/><circle cx=\"3\" cy=\"7\" r=\".5\"/><circle cx=\"5.9\" cy=\"7\" r=\".5\"/></g></svg>", "NG": "<svg class=\"fl\" viewBox=\"0 0 21 15\" aria-hidden=\"true\"><rect width=\"21\" height=\"15\" fill=\"#fff\"/><rect width=\"7\" height=\"15\" fill=\"#008751\"/><rect x=\"14\" width=\"7\" height=\"15\" fill=\"#008751\"/></svg>", "GH": "<svg class=\"fl\" viewBox=\"0 0 21 15\" aria-hidden=\"true\"><rect width=\"21\" height=\"5\" fill=\"#CE1126\"/><rect y=\"5\" width=\"21\" height=\"5\" fill=\"#FCD116\"/><rect y=\"10\" width=\"21\" height=\"5\" fill=\"#006B3F\"/><path fill=\"#000\" d=\"M10.5 5.2l.85 2.6h2.73l-2.21 1.6.84 2.6-2.21-1.61-2.21 1.61.84-2.6-2.21-1.6h2.73z\"/></svg>", "KE": "<svg class=\"fl\" viewBox=\"0 0 21 15\" aria-hidden=\"true\"><rect width=\"21\" height=\"4.3\" fill=\"#000\"/><rect y=\"4.3\" width=\"21\" height=\"1\" fill=\"#fff\"/><rect y=\"5.3\" width=\"21\" height=\"4.4\" fill=\"#BB0000\"/><rect y=\"9.7\" width=\"21\" height=\"1\" fill=\"#fff\"/><rect y=\"10.7\" width=\"21\" height=\"4.3\" fill=\"#006600\"/><ellipse cx=\"10.5\" cy=\"7.5\" rx=\"2.1\" ry=\"4.2\" fill=\"#fff\"/><ellipse cx=\"10.5\" cy=\"7.5\" rx=\"1.4\" ry=\"3.4\" fill=\"#BB0000\"/><rect x=\"10.1\" y=\"3.6\" width=\".8\" height=\"7.8\" fill=\"#000\"/></svg>", "ZA": "<svg class=\"fl\" viewBox=\"0 0 21 15\" aria-hidden=\"true\"><rect width=\"21\" height=\"7.5\" fill=\"#DE3831\"/><rect y=\"7.5\" width=\"21\" height=\"7.5\" fill=\"#002395\"/><path d=\"M0 0l9 7.5L0 15z\" fill=\"#fff\"/><path d=\"M0 1.7l7 5.8-7 5.8z\" fill=\"#000\"/><path d=\"M0 4.9h21v5.2H0z\" fill=\"none\"/><path d=\"M6.2 5.1h14.8v4.8H6.2L2.2 7.5z\" fill=\"#007A4D\" stroke=\"#fff\" stroke-width=\".9\"/><path d=\"M6.6 5.9h14.4v3.2H6.6L3.6 7.5z\" fill=\"#007A4D\"/></svg>", "GB": "<svg class=\"fl\" viewBox=\"0 0 21 15\" aria-hidden=\"true\"><rect width=\"21\" height=\"15\" fill=\"#012169\"/><path d=\"M0 0l21 15M21 0L0 15\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M0 0l21 15M21 0L0 15\" stroke=\"#C8102E\" stroke-width=\"1.8\"/><path d=\"M10.5 0v15M0 7.5h21\" stroke=\"#fff\" stroke-width=\"5\"/><path d=\"M10.5 0v15M0 7.5h21\" stroke=\"#C8102E\" stroke-width=\"3\"/></svg>", "EU": "<svg class=\"fl\" viewBox=\"0 0 21 15\" aria-hidden=\"true\"><rect width=\"21\" height=\"15\" fill=\"#003399\"/><g fill=\"#FFCC00\"><circle cx=\"10.5\" cy=\"3.9\" r=\".62\"/><circle cx=\"12.3\" cy=\"4.37\" r=\".62\"/><circle cx=\"13.6\" cy=\"5.7\" r=\".62\"/><circle cx=\"14.1\" cy=\"7.5\" r=\".62\"/><circle cx=\"13.6\" cy=\"9.3\" r=\".62\"/><circle cx=\"12.3\" cy=\"10.63\" r=\".62\"/><circle cx=\"10.5\" cy=\"11.1\" r=\".62\"/><circle cx=\"8.7\" cy=\"10.63\" r=\".62\"/><circle cx=\"7.4\" cy=\"9.3\" r=\".62\"/><circle cx=\"6.9\" cy=\"7.5\" r=\".62\"/><circle cx=\"7.4\" cy=\"5.7\" r=\".62\"/><circle cx=\"8.7\" cy=\"4.37\" r=\".62\"/></g></svg>"};
-const FLAGSHEET = "USGBGHNGKEZAEUCADZAOARAUATBHBDBEBJBWBRBFBICMCNCOCDCIHRCYCZDKEGETFIFRGAGMDEGRGNHKHUINIDIEILITJMJPKWLBLRLUMWMYMLMTMUMXMAMZNANLNZNENOOMPKPHPLPTQARORWSASNSLSGSKSIKRSSESSECHTZTHTGTTTNTRUGUAAEZMZWAFALADAGAMAZBSBBBYBZBTBOBABNBGKHCVCFTDCLKMCGCRDJDMDOECSVGQEREESZFJGEGDGTGWGYHTHNISIQJOKZKIXKKGLALVLSLYLILTMOMGMVMHMRFMMDMCMNMEMMNRNPNIMKPWPSPAPGPYPEPRRUKNLCVCWSSMSTRSSCSBSOLKSDSRTWTJTLTOTMTVUYUZVUVAVEVNYE";   // 6.9.6: 2 letters per country, in vip/flags.webp order (16 a row)
+const FLAGSHEET = "USGBGHNGKEZAEUCADZAOARAUATBHBDBEBJBWBRBFBICMCNCOCDCIHRCYCZDKEGETFIFRGAGMDEGRGNHKHUINIDIEILITJMJPKWLBLRLUMWMYMLMTMUMXMAMZNANLNZNENOOMPKPHPLPTQARORWSASNSLSGSKSIKRSSESSECHTZTHTGTTTNTRUGUAAEZMZWAFALADAGAMAZBSBBBYBZBTBOBABNBGKHCVCFTDCLKMCGCRDJDMDOECSVGQEREESZFJGEGDGTGWGYHTHNISIQJOKZKIXKKGLALVLSLYLILTMOMGMVMHMRFMMDMCMNMEMMNRNPNIMKPWPSPAPGPYPEPRRUKNLCVCWSSMSTRSSCSBSOLKSDSRTWTJTLTOTMTVUYUZVUVAVEVNYE";   
 const FI = {}; for (let k = 0; k < FLAGSHEET.length; k += 2) FI[FLAGSHEET.substr(k, 2)] = k / 2;
 function flagHTML(code) {
   if (FLAGSVG[code]) return FLAGSVG[code];
@@ -1218,7 +1138,7 @@ function money(v, cur) {
 }
 function priceOf(c) {
   if (FIXED[c[0]] !== undefined) return { text: money(FIXED[c[0]], c[2]), fixed: true };
-  if (PRICES[c[2]] !== undefined) return { text: money(PRICES[c[2]], c[2]), fixed: true };   // 5.2: his own round price
+  if (PRICES[c[2]] !== undefined) return { text: money(PRICES[c[2]], c[2]), fixed: true };   
   const v = c[2] === 'USD' ? USD_PRICE : nice(USD_PRICE * (rates[c[2]] || 1));
   return { text: money(v, c[2]), fixed: false };
 }
@@ -1232,20 +1152,20 @@ const ICON = {
 function payLink() {
   const m = method && METHODS[method];
   if (m && m.link) return m.link;
-  if (DOOR1 && way !== 'email') return BOT + '?start=vip_' + way;   // 6.9.9: Telegram ways pay inside the bot
-  if (method !== 'momo' && WHOP[way]) return (W && way !== 'email') ? W : WHOP[way];   // 6.9: straight to Whop (job P: their own link from the bot)
+  if (DOOR1 && way !== 'email') return BOT + '?start=vip_' + way;   
+  if (method !== 'momo' && WHOP[way]) return (W && way !== 'email') ? W : WHOP[way];   
   return BOT + '?start=vip_' + way;
 }
 function fitText(el, max, min) {
-  // 6.3 (Philip 20 Nov): the amount is wrapped in its own little span, because only a plain span really hugs the
-  // words. The span is measured and the size steps down until it fits the space it has. Short money stays big,
-  // long money (UGX 83,000, Rp 370,000) shrinks just enough. Nothing is ever cut.
+  
+  
+  
   if (!el || !el.parentElement) return;
   const box = el.parentElement;
   const cs = getComputedStyle(box);
-  const es = getComputedStyle(el);                // 6.5.1: the price pill has its own padding, so it is taken off too
+  const es = getComputedStyle(el);                
   const room = box.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0) - (parseFloat(es.paddingLeft) || 0) - (parseFloat(es.paddingRight) || 0) - 2;
-  if (room <= 10) return;                          // not on the screen yet: leave it as it is
+  if (room <= 10) return;                          
   let inner = el.querySelector('.fitin');
   if (!inner) {
     const words = el.textContent;
@@ -1263,9 +1183,9 @@ function fitText(el, max, min) {
   }
 }
 function fitPrices() {
-  fitText($('baramt'), 27, 14);                    // the bottom bar
-  fitText($('amt'), 44, 24);                       // step 2, the big price
-  fitText($('heroPrice'), 17, 10);                 // under Join Vision Premium
+  fitText($('baramt'), 27, 14);                    
+  fitText($('amt'), 44, 24);                       
+  fitText($('heroPrice'), 17, 10);                 
 }
 addEventListener('resize', fitPrices);
 addEventListener('scroll', function () { fitPrices(); }, { passive: true });
@@ -1287,7 +1207,7 @@ function render() {
   amtEl.innerHTML = '<span class="fitin"></span>';
   amtEl.firstChild.textContent = p.text;
   $('barsub').textContent = 'a month';
-  fitPrices();                                     // 6.0: measured, so ANY money fits (UGX 83,000, ARS 31,000 ...)
+  fitPrices();                                     
   $('curflag').innerHTML = flagHTML(cur[0]); $('curcode').textContent = cur[2];
   const list = methodsFor(cur[0]).filter(function (k) { return SHOW_SOON || METHODS[k].live; });
   if (!method || list.indexOf(method) < 0 || !METHODS[method].live) method = list.filter(function (k) { return METHODS[k].live; })[0] || null;
@@ -1298,7 +1218,7 @@ function render() {
       (m.live ? '<span class="rd"></span>' : '<span class="tag">Soon</span>') + '</button>';
   }).join('');
   const m = method && METHODS[method];
-  $('paytext').textContent = 'Pay ' + p.text;      // 7.4.0 (style 5C): one line, the method in its own chip
+  $('paytext').textContent = 'Pay ' + p.text;      
   $('paychip').textContent = m ? ((method === 'card' || method === 'ghcard') ? 'CARD' : method === 'momo' ? 'MOMO' : m.name.toUpperCase()) : '';
   $('paychip').hidden = !m;
   $('ways').innerHTML = WAYS.map(function (w) {
@@ -1310,17 +1230,17 @@ function render() {
   $('safetext').textContent = method === 'momo' ? 'Our VIP assistant on Telegram gives you the MoMo number. Send the payment screenshot there and we confirm it.'
     : (DOOR1 && way !== 'email') ? 'Pay inside our Telegram VIP bot: your private VIP link comes there by itself, nothing to type.'
     : (m && m.link) ? 'Secure checkout. Your private VIP link comes right after payment.'
-    : (method !== 'momo' && WHOP[way]) ? 'Secure checkout on Whop.'   // job P: one line at phone size
+    : (method !== 'momo' && WHOP[way]) ? 'Secure checkout on Whop.'   
     : 'Our VIP assistant on Telegram confirms your MoMo and sends your private link.';
   try { localStorage.setItem('vp-cc', cur[0]); localStorage.setItem('vp-way', way); } catch (e) {}
 }
 
 (function () { const box = $('vbox'), v = $('vvid'); if (!box || !v) return;
   let inView = true, now = '', ready = false;
-  window.addEventListener('load', function () {   // 6.9.2: the film waits until the page is on screen (faster first view)
+  window.addEventListener('load', function () {   
     setTimeout(function () { ready = true; if (inView && !box.classList.contains('sound')) { load(); v.play().catch(function () {}); } }, 1500);
   });
-  function load(full) {                          // S14.165: on mute the small film (1.5 MB), the big one with sound only after a tap
+  function load(full) {                          
     const want = full ? v.dataset.full : now || v.dataset.src;
     if (now === want) return;
     now = v.src = want; v.load();
@@ -1340,8 +1260,8 @@ $('methods').addEventListener('click', function (e) {
   const b = e.target.closest('.m'); if (!b || b.classList.contains('soon')) return;
   method = b.dataset.m; render();
 });
-// 7.7.0 (S1.2, his v2 pick): the bot says which extra ways are on. MoMo = Ghana only, his own account (SITE_MOMO_ON);
-// Binance = his Binance Pay ID is set. Off = the page is exactly as before.
+
+
 function setPay(pay) {
   pay = pay || {};
   const pw = $('paywith');
@@ -1349,16 +1269,16 @@ function setPay(pay) {
     METHODS.momo.live = true; METHODS.momo.link = BOT + '?start=momo';
     const b = document.createElement('button'); b.type = 'button'; b.dataset.pw = 'momo'; b.textContent = '📱 MoMo';
     pw.prepend(b);
-    method = null;                                // Ghana: MoMo first and chosen
+    method = null;                                
   }
-  $('owp').hidden = false;   // job P: always (Binance always listed, "let it be there")
+  $('owp').hidden = false;   
   render();
 }
 $('owh').addEventListener('click', function () {
   const open = $('owr').hidden;
   $('owr').hidden = !open; $('owh').setAttribute('aria-expanded', String(open));
 });
-$('paywith').addEventListener('click', function (e) {   // 7.6.0 (#463): the badges choose the pay way
+$('paywith').addEventListener('click', function (e) {   
   const b = e.target.closest('[data-pw]'); if (!b) return;
   const want = b.dataset.pw === 'card' ? ['card', 'ghcard'] : [b.dataset.pw];
   const t = [...document.querySelectorAll('#methods .m')].find(function (x) { return want.indexOf(x.dataset.m) >= 0; });
@@ -1369,11 +1289,11 @@ $('ways').addEventListener('click', function (e) {
   way = b.dataset.w; render();
 });
 
-// ---------- Locking the page while a sheet is open ----------
+
 let locks = 0;
 function lock(on) { locks = Math.max(0, locks + (on ? 1 : -1)); document.body.classList.toggle('lock', locks > 0); }
 
-// ---------- Country sheet ----------
+
 const sheet = $('sheet'), q = $('q');
 function row(c) { return '<button type="button" data-cc="' + c[0] + '"' + (c === cur ? ' class="on"' : '') + '><span class="f">' + flagHTML(c[0]) + '</span><span class="n">' + c[1] + '</span><span class="c">' + (c[2] === 'USD' ? '$' + USD_PRICE : '≈ ' + priceOf(c).text) + '</span></button>'; }
 function fill() {
@@ -1391,7 +1311,7 @@ function openSheet() { fill(); sheet.hidden = false; lock(true); }
 function closeSheet() { if (sheet.hidden) return; sheet.hidden = true; lock(false); q.value = ''; }
 if (SHOW_COUNTRY) [$('picker'), $('barPrice')].forEach(function (b) { b.addEventListener('click', openSheet); });
 
-// ---------- 5.2: the small currency switcher (7 currencies, his own prices) ----------
+
 const cursheet = $('cursheet');
 function fillCur() {
   $('curlist').innerHTML = SWITCH.map(function (x) {
@@ -1403,7 +1323,7 @@ function fillCur() {
 }
 function openCur() { fillCur(); cursheet.hidden = false; lock(true); }
 function closeCur() { if (cursheet.hidden) return; cursheet.hidden = true; lock(false); }
-if (SHOW_COUNTRY) $('curbtn').addEventListener('click', openSheet);   // 5.8 (his word): every country, with the search
+if (SHOW_COUNTRY) $('curbtn').addEventListener('click', openSheet);   
 cursheet.addEventListener('click', function (e) {
   if (e.target.closest('[data-close]') || e.target === cursheet) return closeCur();
   const b = e.target.closest('button[data-cc]'); if (!b) return;
@@ -1416,11 +1336,11 @@ $('list').addEventListener('click', function (e) {
 });
 sheet.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) closeSheet(); });
 
-// ---------- Menu ----------
+
 const drawer = $('drawer'), menu = $('menu');
 function setMenu(open) { if (drawer.hidden === !open) return; drawer.hidden = !open; menu.setAttribute('aria-expanded', String(open)); lock(open); }
 menu.addEventListener('click', function () { setMenu(true); markMenu(); });
-// 5.2: swipe the menu to the left to close it
+
 (function () { let x0 = null;
   drawer.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
   drawer.addEventListener('touchend', function (e) {
@@ -1428,7 +1348,7 @@ menu.addEventListener('click', function () { setMenu(true); markMenu(); });
     x0 = null;
   }, { passive: true });
 })();
-// 5.2: the part of the page he is on is lime in the menu
+
 function markMenu() {
   const links = [].slice.call(drawer.querySelectorAll('a[href^="#"]:not(.go2)'));
   let on = null;
@@ -1444,35 +1364,35 @@ drawer.addEventListener('click', function (e) {
   setMenu(false); if (a.dataset.open) { e.preventDefault(); openTerm(a.dataset.open); }
 });
 
-// ---------- Terms links open the right part ----------
+
 function openTerm(id) {
   const el = $(id); if (!el) return;
   if (el.tagName === 'DETAILS') el.open = true;
   setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
 }
 document.addEventListener('click', function (e) { const b = e.target.closest('[data-goto]'); if (b) { e.preventDefault(); openTerm(b.dataset.goto); } });
-if (/^#t-(terms|refund|play|privacy)$/.test(location.hash)) openTerm(location.hash.slice(1));   // S6.17: Home's footer links open their own part
-// S6.18 (WEB-18): titles, questions and captions stay on ONE line at phone size: the font gets a little smaller only when
-// the line would wrap (never under the minimum; still too long = two lines as before, never cut). Wide screens: unchanged.
+if (/^#t-(terms|refund|play|privacy)$/.test(location.hash)) openTerm(location.hash.slice(1));   
+
+
 const FIT = [['.title', 18], ['.acc summary', 12.5], ['.shot div', 12], ['.feat b', 13], ['#fine', 10.5], ['.step-h', 13]];
 function fitLines() {
   FIT.forEach(function (f) { let small = 99; document.querySelectorAll(f[0]).forEach(function (el) {
     if (!el.offsetWidth) return;
     el.style.fontSize = ''; el.style.whiteSpace = 'nowrap';
     let px = parseFloat(getComputedStyle(el).fontSize);
-    const tag = f[0] === '.shot div' && el.querySelector('span');   // S14.1: the room right of the tag stays
+    const tag = f[0] === '.shot div' && el.querySelector('span');   
     const over = function () { return el.scrollWidth > el.clientWidth + 1 || (tag && el.getBoundingClientRect().right - tag.getBoundingClientRect().right < 12); };
     while (over() && px > f[1]) { px -= 0.5; el.style.fontSize = px + 'px'; }
-    if (tag) small = Math.min(small, px);   // S14.40: the captions never go to two lines, all of them one size
+    if (tag) small = Math.min(small, px);   
     else if (over()) { el.style.whiteSpace = ''; el.style.fontSize = ''; }
   }); if (small < 99) document.querySelectorAll('.shot div').forEach(function (el) { el.style.fontSize = small + 'px'; }); });
 }
 fitLines(); addEventListener('resize', fitLines); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLines);
 $('faqMore').addEventListener('click', function () { setTimeout(fitLines, 30); });
 
-// ---------- Header line on scroll ----------
+
 const topbar = $('top');
-let lastY = 0, hideOn = 140;                      // 5.2: more room on the screen, the header comes back at once
+let lastY = 0, hideOn = 140;                      
 addEventListener('scroll', function () {
   const y = Math.max(0, scrollY);
   topbar.classList.toggle('scrolled', y > 24);
@@ -1481,16 +1401,16 @@ addEventListener('scroll', function () {
   else if (y < lastY - 6) topbar.classList.remove('up');
   lastY = y;
 }, { passive: true });
-// Pay bar: hidden while the top Join button is on screen (or below it), shows once they scroll past it
+
 (function () { const j = document.querySelector('.hero.b .join2'), joinSec = $('join'), bar = $('bar'); if (!bar) return;
   function seen(el) { if (!el) return false; const r = el.getBoundingClientRect(); return r.top < innerHeight - 40 && r.bottom > 70; }
-  function chk() {                                  // 5.2: no double pay button - the bar goes while a payment is in view
+  function chk() {                                  
     const hide = (j && j.getBoundingClientRect().bottom > 0) || seen(joinSec);
     bar.classList.toggle('hid', hide); document.body.classList.toggle('nobar', hide);
   }
   addEventListener('scroll', chk, { passive: true }); addEventListener('resize', chk); chk(); })();
 
-// ---------- Image viewer ----------
+
 let shots = [], vi = 0;
 const viewer = $('viewer');
 function showShot(i) { if (!shots.length) return; vi = (i + shots.length) % shots.length; $('vimg').src = shots[vi].src; $('vimg').alt = shots[vi].title; $('vt').textContent = shots[vi].title; }
@@ -1505,10 +1425,10 @@ document.addEventListener('keydown', function (e) {
   if (!viewer.hidden && e.key === 'ArrowLeft') showShot(vi - 1);
   if (!viewer.hidden && e.key === 'ArrowRight') showShot(vi + 1);
 });
-// ---------- VIP cards: centred, slide by themselves, swipe any time ----------
+
 let cardAt = 0, auto = null, pausedUntil = 0;
-// 6.9.7 (Philip 1 Dec 21:33: "this card is not showing"): a VIP card picture that fails to load tries the full picture,
-// then tries again twice (1.5 s and 4 s later). The pictures load straight away (not lazy), and never show the alt words.
+
+
 function cardErr(img) {
   const t = +(img.dataset.t || 0); img.dataset.t = t + 1;
   if (t === 0 && img.dataset.full && img.src !== img.dataset.full) { img.src = img.dataset.full; return; }
@@ -1544,24 +1464,24 @@ function startAuto() {
 }
 $('heroTicket').addEventListener('click', function () { openViewer(0); });
 
-// ---------- Start ----------
-if (!SHOW_COUNTRY) {   // job P (WEB-29): no country step, no currency button, the saved country is not read
+
+if (!SHOW_COUNTRY) {   
   $('picker').closest('.step').style.display = 'none'; $('curbtn').style.display = 'none';
   document.querySelector('#join .title').textContent = 'Join In 2 Simple Steps';
   document.querySelector('#join .price .lbl').textContent = 'Step 1 · Your Price';
   $('ways').closest('.step').querySelector('.step-h i').textContent = '2';
 }
-$('owAmt').textContent = '$' + USD_PRICE;   // job P: the Binance amount = the one price
+$('owAmt').textContent = '$' + USD_PRICE;   
 if (SHOW_COUNTRY) try { const s = localStorage.getItem('vp-cc'); const f = s && C.find(function (c) { return c[0] === s; }); if (f) cur = f; } catch (e) {}
 try { const w = localStorage.getItem('vp-way'); if (w && WAYS.some(function (x) { return x[0] === w; })) way = w; } catch (e) {}
-if (!DOOR1) $('notg').hidden = true;   // job P: Email is one of the ways above, the extra Whop line is not needed
+if (!DOOR1) $('notg').hidden = true;   
 render();
 if (WA) { const w = $('wa'); w.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hello, I Want To Join Vision Premium'); w.classList.remove('off'); w.removeAttribute('aria-disabled'); w.querySelector('small').textContent = '+' + WA; }
 fetch('https://open.er-api.com/v6/latest/USD').then(function (r) { return r.json(); }).then(function (d) {
   if (d && d.rates) { Object.keys(rates).forEach(function (k) { if (d.rates[k]) rates[k] = d.rates[k]; }); render(); if (!sheet.hidden) fill(); }
 }).catch(function () {});
 
-// ---------- Motion helpers ----------
+
 function countUp(el, to, suffix) {
   const run = function () {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = to.toLocaleString('en') + suffix; return; }
@@ -1580,7 +1500,7 @@ function watch(els, cls) {
 document.querySelectorAll('.wrap>section:not(.hero), .feat, .flow li, .acc details, footer').forEach(function (e) { e.classList.add('rv'); });
 watch(document.querySelectorAll('.rv'), 'in');
 
-// ---------- VIP record: Vision Premium days only (never banker). Real numbers, wins and losses. ----------
+
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function words(iso) { const d = new Date(iso + 'T12:00:00Z'); return DAYS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()]; }
@@ -1609,22 +1529,22 @@ function showRecord(list) {
   $('cal').addEventListener('click', function (e) {
     const b = e.target.closest('button[data-i]'); if (!b) return;
     const r = days[+b.dataset.i];
-    const si = shots.findIndex(function (s) { return s.date === r.date; });   // 5.2: the card opens straight away,
-    if (si >= 0) openViewer(si);                                             // and the hint box never changes
+    const si = shots.findIndex(function (s) { return s.date === r.date; });   
+    if (si >= 0) openViewer(si);                                             
   });
-  // 7.5.0 (#142, Philip 9 Dec 11:02): a 3 slips VIP day shows in Recent Wins ONLY when all 3 slips won (its WON card)
-  const vipW = withImg.map(function (r, v) { return { r: r, v: v, k: 'vip' }; }).filter(function (x) { return (x.r.mode === 'singles' ? x.r.fwd === true : x.r.sof ? x.r.slips === x.r.sof : x.r.won === x.r.of) && x.r.date >= WINS_FROM; });   // 8.5.0 #571: VIP SINGLES days only on 4 of 5 / 5 of 5 with a profit
-  // 7.2.0 (#104, Philip 7 Dec 13:49): Top 10 (10 of 10 only) > VIP Weekly Acca won > Vision Premium won, in turns, newest first
+  
+  const vipW = withImg.map(function (r, v) { return { r: r, v: v, k: 'vip' }; }).filter(function (x) { return (x.r.mode === 'singles' ? x.r.fwd === true : x.r.sof ? x.r.slips === x.r.sof : x.r.won === x.r.of) && x.r.date >= WINS_FROM; });   
+  
   const XT = ((window.MVX || {}).t10 || []).filter(function (r) { return r.img && r.of && r.won === r.of; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
   const XW = ((window.MVX || {}).weekly || []).filter(function (r) { return r.img && r.of && r.won === r.of; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
   function xtra(r, kind, title) { shots.push({ src: MVA + r.img, title: title, date: r.date }); return { r: r, v: shots.length - 1, k: kind }; }
   const T = XT.map(function (r) { return xtra(r, 'Top 10 Picks', 'Top 10 Picks · ' + words(r.date) + ' · ' + r.won + ' Of ' + r.of + ' Won'); });
   const Wk = XW.map(function (r) { return xtra(r, 'VIP Weekly Acca', 'VIP Weekly Acca · ' + (r.week || words(r.date)) + ' · All Won'); });
-  // S14.1 (Philip 22 Dec): the Rollover shows only from 3 straight wins (one card, the newest day) and it is the first card; the bot takes it
-  // off at the first loss and puts it back when all days are won
+  
+  
   const Ro = ((window.MVX || {}).ro || []).filter(function (r) { return r.img && r.of && r.won === r.of && r.wins >= 3 && r.date >= WINS_FROM; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; }).map(function (r) { return xtra(r, 'Rollover', 'Rollover · ' + words(r.date) + ' · ' + roTag(r)); });
   function roTag(r) { return r.all ? 'All ' + r.wins + ' Won' : r.wins + ' Wins'; }
-  const wins = Ro[0] && Date.now() - Date.parse(Ro[0].r.date) < 8 * 864e5 ? [Ro.shift()] : [];   // first for a week, then in turn with the others
+  const wins = Ro[0] && Date.now() - Date.parse(Ro[0].r.date) < 8 * 864e5 ? [Ro.shift()] : [];   
   for (let i = 0; wins.length < WINS_MAX && (i < T.length || i < Wk.length || i < vipW.length || i < Ro.length); i++) {
     if (T[i]) wins.push(T[i]);
     if (Wk[i] && wins.length < WINS_MAX) wins.push(Wk[i]);
@@ -1632,18 +1552,18 @@ function showRecord(list) {
     if (Ro[i] && wins.length < WINS_MAX) wins.push(Ro[i]);
   }
   $('rail').innerHTML = wins.map(function (x, i) { const r = x.r;
-    const _u = x.k === 'vip' && r.won !== r.of && typeof r.units === 'number';   // S11 (Philip 22 Dec): a VIP day not all won shows its units, green
-    const c = r.won === r.of ? '' : _u ? (r.units >= 0 ? '' : 'll') : r.won === 0 ? 'll' : 'pp';  // green, red or amber
+    const _u = x.k === 'vip' && typeof r.units === 'number';   
+    const c = !_u && r.won === r.of ? '' : _u ? (r.units >= 0 ? '' : 'll') : r.won === 0 ? 'll' : 'pp';  
     return '<button type="button" class="shot" data-s="' + i + '" data-v="' + x.v + '"><img loading="eager" fetchpriority="low" decoding="async" src="' + MVA + (r.sm || r.img) + '" data-full="' + MVA + r.img + '" onerror="cardErr(this)" alt="' + (x.k === 'vip' ? 'Vision Premium' : x.k) + ' ' + words(r.date) + '"><div>' + (x.k === 'vip' ? '' : x.k + ' · ') + (x.k === 'Rollover' ? words(r.date).replace(/^\S+ /, '') : words(r.date)) + '<span class="' + c + '">' + (_u ? (r.units >= 0 ? '+' : '\u2212') + Math.abs(r.units).toFixed(2) + ' U' : x.k === 'Rollover' ? roTag(r) : r.won + '/' + r.of + ' Won') + '</span></div></button>';
   }).join('') || '<p class="lead">Our recent VIP wins show here.</p>';
   $('rail').onclick = function (e) { const b = e.target.closest('.shot'); if (!b) return; if (+b.dataset.s !== cardAt) { pausedUntil = Date.now() + 4000; goCard(+b.dataset.s); } else openViewer(+b.dataset.v); };
   $('dots').innerHTML = wins.map(function (_, i) { return '<i data-i="' + i + '"></i>'; }).join('');
   setTimeout(function () { goCard(0, false); markCard(); startAuto(); }, 60);
   recDays = days;
-  setTimeout(fitLines, 0);   // S6.18: the Recent Wins captions on one line
-  if (withImg[0]) { $('heroImg').dataset.full = MVA + withImg[0].img; $('heroImg').src = MVA + (withImg[0].sm || withImg[0].img); /* 6.9.2: the light phone copy first */ $('heroTag').textContent = 'Latest VIP Singles · ' + withImg[0].won + '/' + withImg[0].of + ' Won'; }
+  setTimeout(fitLines, 0);   
+  if (withImg[0]) { $('heroImg').dataset.full = MVA + withImg[0].img; $('heroImg').src = MVA + (withImg[0].sm || withImg[0].img);   $('heroTag').textContent = 'Latest VIP Singles · ' + withImg[0].won + '/' + withImg[0].of + ' Won'; }
 }
-// ---------- Every VIP day, in a list (from the numbers and the hero tiles) ----------
+
 let recDays = [];
 const recsheet = $('recsheet');
 const GO = '<span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg></span>';
@@ -1667,16 +1587,16 @@ recsheet.addEventListener('click', function (e) {
 });
 document.addEventListener('click', function (e) { const b = e.target.closest('[data-rec]'); if (b && recDays.length) { e.preventDefault(); openRecord(b.dataset.rec); } });
 
-// ---------- Pay Now (bar): to the country and payment part ----------
+
 $('barPay').addEventListener('click', function (e) {
   e.preventDefault();
-  const go = DOOR1 ? BOT + '?start=vip_room' : (W || WHOP.any);   // 6.9.9: door 1, the VIP bot (job P: Whop, their own link from the bot)
-  if (go) { location.href = go; return; }   // 8.12.1 (Philip 22 Dec): the same tab like the top button, Back returns here ('noopener' made window.open answer null, so both tabs went to Whop)
+  const go = DOOR1 ? BOT + '?start=vip_room' : (W || WHOP.any);   
+  if (go) { location.href = go; return; }   
   $('join').scrollIntoView({ behavior: 'smooth', block: 'start' });
   setTimeout(function () { const p = $('picker'); p.classList.remove('flash'); void p.offsetWidth; p.classList.add('flash'); }, 500);
 });
 
-// ---------- 6.9.6: the record is off the page for now (SHOW_RECORD). Its buttons lead to the Recent Wins instead.
+
 (function () {
   if (SHOW_RECORD) { $('record').hidden = false; return; }
   $('record').hidden = true;
@@ -1685,7 +1605,7 @@ $('barPay').addEventListener('click', function (e) {
   document.querySelectorAll('p[data-recl]').forEach(function (p) { p.textContent = p.dataset.recl; });
 })();
 
-// ---------- 6.9.5 (Philip 1 Dec): sport tabs on the record. Football = the VIP record; tennis and basketball start soon
+
 document.querySelectorAll('.stab').forEach(function (b) {
   b.addEventListener('click', function () {
     document.querySelectorAll('.stab').forEach(function (x) { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
@@ -1695,24 +1615,24 @@ document.querySelectorAll('.stab').forEach(function (b) {
   });
 });
 
-// ---------- FAQ: the first 6, then Show All ----------
+
 $('faqMore').addEventListener('click', function () {
   const l = $('faqList'), all = l.classList.toggle('all');
   this.textContent = all ? 'Show Fewer Questions' : 'Show All Questions';
 });
 
-// ---------- Help chat 5.2 (Philip 20 Nov, #1795169729980): many more answers, grouped by topic,
-// word matching that forgives typos and extra words, 12 languages (it answers in the language he writes in),
-// and the pick time in GMT plus his own country. Nothing here posts or pays: it only answers. ----------
+
+
+
 const chat = $('chat'), fab = $('fab');
 const LANGS = [['en', 'EN', 'English'], ['fr', 'FR', 'Français'], ['es', 'ES', 'Español'], ['pt', 'PT', 'Português'],
   ['ar', 'AR', 'العربية'], ['sw', 'SW', 'Kiswahili'], ['ha', 'HA', 'Hausa'], ['yo', 'YO', 'Yorùbá'],
   ['ig', 'IG', 'Igbo'], ['pcm', 'PCM', 'Pidgin'], ['de', 'DE', 'Deutsch'], ['hi', 'HI', 'हिन्दी']];
 let lang = 'en', chatCC = null;
-const LANG_MENU = ['en', 'fr', 'es', 'pt', 'pcm'];   // S8.19 (WEB-14): the menu shows only the languages that are really translated
+const LANG_MENU = ['en', 'fr', 'es', 'pt', 'pcm'];   
 try { const s = localStorage.getItem('vp-lang-pick'); if (s && LANGS.some(function (l) { return l[0] === s; })) lang = s; } catch (e) {}
 
-// Time zones for the countries people ask about most (real zones, so summer time is handled).
+
 const TZ = { NG: 'Africa/Lagos', GH: 'Africa/Accra', KE: 'Africa/Nairobi', ZA: 'Africa/Johannesburg', TZ: 'Africa/Dar_es_Salaam',
   UG: 'Africa/Kampala', RW: 'Africa/Kigali', ZM: 'Africa/Lusaka', ZW: 'Africa/Harare', MW: 'Africa/Blantyre',
   MZ: 'Africa/Maputo', BW: 'Africa/Gaborone', NA: 'Africa/Windhoek', CM: 'Africa/Douala', CI: 'Africa/Abidjan',
@@ -1730,9 +1650,9 @@ const TZ = { NG: 'Africa/Lagos', GH: 'Africa/Accra', KE: 'Africa/Nairobi', ZA: '
   AE: 'Asia/Dubai', SA: 'Asia/Riyadh', QA: 'Asia/Qatar', KW: 'Asia/Kuwait', BH: 'Asia/Bahrain', OM: 'Asia/Muscat',
   IL: 'Asia/Jerusalem', LB: 'Asia/Beirut', AU: 'Australia/Sydney', NZ: 'Pacific/Auckland' };
 
-function pickTime(code) {                              // 05:00 GMT shown in that country's own clock
+function pickTime(code) {                              
   const tz = TZ[code]; if (!tz) return null;
-  const d = new Date(), hm = VIP_T.split(':'); d.setUTCHours(+hm[0], +hm[1], 0, 0);   // S6.14 WEB-24: the bot's VIP time
+  const d = new Date(), hm = VIP_T.split(':'); d.setUTCHours(+hm[0], +hm[1], 0, 0);   
   try { return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: tz, hour12: false }).format(d); }
   catch (e) { return null; }
 }
@@ -1747,7 +1667,7 @@ const CC_WORDS = { NG: ['nigeria', 'naija', 'lagos', 'abuja'], GH: ['ghana', 'ac
   PH: ['philippines'], ID: ['indonesia'], MY: ['malaysia'], AE: ['dubai', 'uae', 'emirates'], SA: ['saudi'],
   QA: ['qatar'], BR: ['brazil', 'brasil'], MX: ['mexico'], AU: ['australia'], JM: ['jamaica'] };
 
-const T = {   // every button and line of the chat, in each language
+const T = {   
   en: { greet: 'Hi 👋 Welcome to Vision Premium. Ask me anything about the price, payment, picks or your join link.',
     ph: 'Ask me anything…', none: 'I do not have that one yet. Tap below and the Match Vision team will answer you.',
     pay: 'Go to payment', rec: 'See our VIP record', ref: 'Refund policy', talk: 'Message the team', human: 'Talk to a human',
@@ -1798,7 +1718,7 @@ const T = {   // every button and line of the chat, in each language
     chips: ['कीमत कितनी है?', 'मैं कैसे भुगतान करूं?', 'टिप्स कब आते हैं?', 'क्या टिप्स की गारंटी है?', 'क्या रिफंड मिलेगा?', 'किसी व्यक्ति से बात करें'] }
 };
 
-// Every answer, by topic. {P} = the price in his money, {U} = 20, {T} = the pick time line.
+
 const KB = [
   { id: 'price', act: 'pay', w: ['price', 'cost', 'how much', 'fee', 'amount', 'charge', 'much is', 'pay how much', 'prix', 'combien', 'precio', 'cuanto', 'preco', 'quanto', 'سعر', 'كم', 'bei', 'kiasi', 'nawa', 'kudin', 'elo', 'ego ole', 'preis', 'kostet', 'कीमत', 'कितना', 'naira', 'cedi', 'shilling', 'rand', 'pound', 'euro', 'dollar'],
     a: { en: 'Vision Premium is ${U} a month, one price for everyone. It renews every month and you can cancel any time.',
@@ -2047,7 +1967,7 @@ const KB = [
       pcm: 'No wahala. Tap below make you message the Match Vision team.',
       de: 'Klar. Tippe unten, um dem Match-Vision-Team zu schreiben.',
       hi: 'बिल्कुल। नीचे दबाकर Match Vision टीम को संदेश भेजें।' } },
-  // 7.4.0 (Philip 8 Dec, N24): his 50 approved answers that were not here yet + more (English; the bot answers in the person's language)
+  
   { id: 'onetime', act: 'pay', w: ['one time', 'one-time', 'onetime', 'once', 'lifetime', 'pay once', 'one off', 'forever'],
     a: { en: "No. It is a monthly membership." } },
   { id: 'whymonthly', w: ['why every month', 'why monthly', 'why pay every month', 'why do i pay again', 'pay every month', 'every month'],
@@ -2127,11 +2047,11 @@ const KB = [
   { id: 'thanks', w: ['thank you', 'thanks', 'thank u', 'thx', 'appreciate'],
     a: { en: "You are welcome. We are here if you need anything else." } }
 ];
-// 5.10.0 S2.12 (Philip 20 Dec: "the bot inside our website ... everywhere"): the ONE shared FAQ, site/faq.json, the same
-// answers and the same strict matching as the VIP bot, with the live prices and times. Not loaded = the answers above.
+
+
 let FAQR = null, OLDKB = [], faqAsked = false;
-// S8.19 (WEB-14): common questions the shared FAQ misses ("email", the Rollover time) or sends to the join answer (joining the free
-// Telegram channel). Exact question only, after faqNorm. The answers are the shared FAQ's own entries.
+
+
 const PAGE_ASK = [['when', ['what time is rollover', 'what time is the rollover', 'rollover time', 'rollover time please', 'what time does rollover come',
     'what time does the rollover come', 'when does rollover come', 'when does the rollover come', 'when is rollover posted', 'rollover what time']],
  ['email', ['email', 'e-mail', 'mail', 'by mail', 'email please', 'gmail please']],
@@ -2141,26 +2061,26 @@ const PAGE_ASK = [['when', ['what time is rollover', 'what time is the rollover'
 ];
 function pageAsk(q) { const n = faqNorm(q).trim().replace(/[.]+$/, '');
   const x = PAGE_ASK.find(function (x) { return x[1].some(function (s) { return faqNorm(s).trim() === n; }); }); return x ? x[0] : ''; }
-function loadFaq() { if (faqAsked) return; faqAsked = true;   // S7.20 WEB-19: only when the chat opens
+function loadFaq() { if (faqAsked) return; faqAsked = true;   
 fetch(MVA + 'site/faq.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
   const e = (j && j.entries) || [];
   if (e.length >= 20 && j.rules && e.every(function (k) { return k.id && k.k && k.a && k.a.en; })) {
-    OLDKB = KB.slice();                            // S6.13 (08-17): the old answers stay for the languages faq.json has no words in yet
+    OLDKB = KB.slice();                            
     FAQR = j.rules; KB.splice(0, KB.length); e.forEach(function (k) { KB.push(k); }); window.FAQ_SHARED = j.version || '1';
   }
 }).catch(function () { faqAsked = false; }); }
-// the bot's own word lists (mv_faqshared QW / FILL / SMALL_IDS); the ones in faq.json rules win when the bot sends them
+
 const FAQ_QW = ['how', 'what', 'whats', 'when', 'where', 'which', 'who', 'why', 'can', 'could', 'do', 'does', 'is', 'are', 'will',
   'would', 'should', 'may', 'any', 'wetin', 'na', 'abeg', 'please', 'pls', 'comment', 'como', 'quand', 'combien', 'cuanto', 'quanto',
   'est-ce', 'puis-je', 'pourquoi', 'ou'];
 const FAQ_FILL = ['please', 'the', 'a', 'an', 'my', 'your', 'me', 'you', 'sir', 'bro', 'boss', 'hi', 'hello', 'hey', 'now', 'again',
   'and', 'is', 'it', 'no', 'yes', 'any', 'i', 'to', 'want', 'need', 'quiero', 'je', 'veux'];
 const FAQ_SMALL = ['hello', 'thanks', 'okay', 'bye', 'howareyou', 'praise'];
-function faqNorm(t) {                             // mv_faq50._norm
+function faqNorm(t) {                             
   t = String(t || '').toLowerCase().replace(/\u2019/g, "'").replace(/[^\p{L}\p{N}_\s%'.-]/gu, ' ');
   return ' ' + t.split(/\s+/).filter(Boolean).map(function (w) { return FAQR.slang[w] || w; }).join(' ').split(/\s+/).filter(Boolean).join(' ') + ' ';
 }
-function seqRatio(a, b) {                         // Python difflib.SequenceMatcher(None, a, b).ratio() (no junk: words are short)
+function seqRatio(a, b) {                         
   if (!a.length && !b.length) return 1;
   let m = 0; const q = [[0, a.length, 0, b.length]];
   while (q.length) {
@@ -2175,10 +2095,10 @@ function seqRatio(a, b) {                         // Python difflib.SequenceMatc
   }
   return 2 * m / (a.length + b.length);
 }
-function nearBot(w, k) {                          // mv_faq50._near: a typo in a word of 5+ letters, at most 2 letters off
+function nearBot(w, k) {                          
   return k.length >= 5 && Math.abs(w.length - k.length) <= 2 && seqRatio(w, k) >= 0.84;
 }
-function faqScores(t, ws) {                       // mv_faqshared.scores: [[score, entry]] best first
+function faqScores(t, ws) {                       
   const one = function (w) { const n = FAQR.df[w] || 0; return n <= 3 ? 2 : n <= 8 ? 1.5 : 1; };
   const sc = [];
   KB.forEach(function (k) {
@@ -2196,34 +2116,34 @@ function faqScores(t, ws) {                       // mv_faqshared.scores: [[scor
   sc.sort(function (a, b) { return b[0] - a[0]; });
   return sc;
 }
-function faqPick(text) {                          // mv_faqshared.pick: the entry, or null = not sure (the team answers, never a guess)
+function faqPick(text) {                          
   const t = faqNorm(text), ws = t.trim().split(' ').filter(Boolean);
   if (FAQR.philip.some(function (rx) { try { return new RegExp(rx).test(t); } catch (e) { return false; } })) return null;
   let sc = faqScores(t, ws);
   if (!sc.length) return null;
-  for (let cv; sc.length > 1 && (cv = FAQR.covers[[sc[0][1].id, sc[1][1].id].sort().join('|')]);) {   // one answer covers the other
+  for (let cv; sc.length > 1 && (cv = FAQR.covers[[sc[0][1].id, sc[1][1].id].sort().join('|')]);) {   
     sc = [[Math.max(sc[0][0], sc[1][0]), cv === sc[0][1].id ? sc[0][1] : sc[1][1]]].concat(sc.slice(2));
   }
-  if (sc.filter(function (x) { return x[0] >= 2; }).length >= 3 && sc[0][0] < 2 * sc[2][0]) return null;   // a mixed question
+  if (sc.filter(function (x) { return x[0] >= 2; }).length >= 3 && sc[0][0] < 2 * sc[2][0]) return null;   
   let b = sc[0][0];
   const k = sc[0][1], n = sc.length > 1 ? sc[1][0] : 0, sure = FAQR.sure !== false;
   const QW = FAQR.qw || FAQ_QW, FILL = FAQR.fill || FAQ_FILL, SMALL = FAQR.small || FAQ_SMALL;
   const short = ws.length <= 3 || (ws.length <= 7 && (String(text).replace(/https?:\/\/\S+/g, '').indexOf('?') >= 0 || QW.indexOf(ws[0]) >= 0));
-  if (sure && ws.length > 20) return null;                                        // a long message: the team reads it
-  if (sure && sc.length === 1 && b >= 1.5 && b < 2 && (ws.length <= 2 || short)) b = 2;   // "Price?", "Momo": ONE answer has the word
-  if (sure && ws.length <= 2 && b < 3) {                                          // a 1-2 word message: every word must be in this answer
+  if (sure && ws.length > 20) return null;                                        
+  if (sure && sc.length === 1 && b >= 1.5 && b < 2 && (ws.length <= 2 || short)) b = 2;   
+  if (sure && ws.length <= 2 && b < 3) {                                          
     const kw = {}; k.k.forEach(function (x) { x.split(' ').forEach(function (w) { kw[w] = 1; }); });
     const all = ws.every(function (x) { const w = x.replace(/^[.'-]+|[.'-]+$/g, '');
       return !w || FILL.indexOf(w) >= 0 || kw[w] || Object.keys(kw).some(function (y) { return nearBot(w, y); }); });
     if (!all) return null;
   }
   if (b < 2) return null;
-  if (n && !(b - n >= 1.5 || b >= 1.6 * n)) return null;                         // two meanings
-  if (sure && b < 3 && !short) return null;                                       // one word only in a long message
-  if (sure && SMALL.indexOf(k.id) >= 0 && b < 3 && ws.length > 3) return null;    // "Hello, is it done?" is not just hello
+  if (n && !(b - n >= 1.5 || b >= 1.6 * n)) return null;                         
+  if (sure && b < 3 && !short) return null;                                       
+  if (sure && SMALL.indexOf(k.id) >= 0 && b < 3 && ws.length > 3) return null;    
   return k;
 }
-// website words for answers written for the Telegram bot (WEB-9), the visitor's own clock (WEB-7), the old answers' languages (08-17)
+
 const BOTT = 't.me/MatchVision707Bot';
 let viaBot = false;
 function webify(s) {
@@ -2235,20 +2155,20 @@ function webify(s) {
   if (s !== o) viaBot = true;
   return s;
 }
-function webTimes(s) {                            // "05:00 GMT" = the visitor's own clock, so "tell me your country" is not needed
+function webTimes(s) {                            
   if (!/\b\d{1,2}:\d{2} GMT\b/.test(s)) return s;
   let first = true;
   const yt = { en: ' (your time)', pcm: ' (your time)', fr: ' (votre heure)', es: ' (tu hora)', pt: ' (sua hora)', de: ' (deine Zeit)' }[lang];
-  if (!yt) return s;                              // S14.88: no words for it in this language = the GMT time stays
+  if (!yt) return s;                              
   return s.replace(/\b(\d{1,2}:\d{2}) GMT\b/g, function (m, hm) { const r = localHM(hm) + (first ? yt : ''); first = false; return r; })
     .replace(/\s*(Tell me your country|Dites-moi votre pays|Dime tu país|Diga-me o seu país)[^.!?]*[.!?]/g, '');
 }
-// the old page answer for an entry whose pay words are out of date (self-retiring: only while faq.json still has the old words)
+
 const WEBFIX = { localmoney: { old: /currency button/i, en: 'Your bank changes it to your own money when you pay. The price is the same for everyone: ${U} a month.',
   fr: 'Votre banque le convertit dans votre monnaie au paiement. Le prix est le même pour tout le monde : ${U} par mois.' } };
 function answerText(k) {
   let s = k.a[lang];
-  if (FAQR && lang !== 'en' && (!s || s === k.a.en)) {   // 08-17: no words in this language yet = the old page words
+  if (FAQR && lang !== 'en' && (!s || s === k.a.en)) {   
     const o = OLDKB.find(function (x) { return x.id === k.id && x.a[lang]; });
     if (o) s = o.a[lang];
   }
@@ -2257,7 +2177,7 @@ function answerText(k) {
   if (FAQR && f && f.old.test(k.a.en)) s = f[lang] || f.en;
   return webTimes(webify(s));
 }
-// WEB-2: a country in the question is taken out before matching ("I am in Nigeria, how do I pay?" = "how do I pay?")
+
 function restOf(text, cc) {
   const name = ((C.find(function (c) { return c[0] === cc; }) || [])[1]) || '';
   const ws = (CC_WORDS[cc] || []).concat(name ? [name] : []).map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
@@ -2271,7 +2191,7 @@ function norm(t) {
   return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
     .replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
 }
-function near(a, b) {                                  // one typo is still a match (short words must be exact)
+function near(a, b) {                                  
   if (a === b) return true;
   if (a.length < 5 || Math.abs(a.length - b.length) > 1) return false;
   let i = 0, j = 0, bad = 0;
@@ -2290,7 +2210,7 @@ function hits(text, words) {
     if (!k) return;
     if (k.indexOf(' ') >= 0) { if (t.indexOf(' ' + k + ' ') >= 0) n += 2; return; }
     if (t.indexOf(' ' + k + ' ') >= 0) { n += 1; return; }
-    if (ws.some(function (x) { return near(x, k); })) n += 1;   // one typo still counts
+    if (ws.some(function (x) { return near(x, k); })) n += 1;   
   });
   return n;
 }
@@ -2310,7 +2230,7 @@ function detect(text) {
   if (/[ऀ-ॿ]/.test(text)) return 'hi';
   let best = null, score = 0;
   Object.keys(LANGHINT).forEach(function (k) {
-    // 8.12.11 S14.88: whole words only ("hello" is not "hallo"); a draw keeps the language he is in; a local word beats a plain English one
+    
     const n = LANGHINT[k].filter(function (w) { return (' ' + t + ' ').indexOf(' ' + w + ' ') >= 0; }).length * (k === 'en' ? 0.5 : 1);
     if (n > score || (n && n === score && k === lang)) { score = n; best = k; }
   });
@@ -2323,13 +2243,13 @@ function setLang(l) {
   $('cq').placeholder = T[l].ph;
   $('chips').innerHTML = T[l].chips.map(function (c) { return '<button type="button" data-q="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
 }
-const VIP_FROM = '2026-12-14';                    // S6.15 (WEB-15): the first VIP Singles day
-function vipRecord() {                            // only real VIP days: no old 3-slip day, no Top 10; a refund (void) is neither won nor lost
+const VIP_FROM = '2026-12-14';                    
+function vipRecord() {                            
   let W = 0, N = 0, D = 0;
   recDays.forEach(function (r) { if (r.sof || String(r.date) < VIP_FROM) return; const v = Math.max(0, +r.void || 0); W += r.won - v; N += r.of - v; D++; });
   return { W: W, N: N, D: D };
 }
-function fillText(s) {                            // 5.9: renamed, it was hiding the country list's own fill()
+function fillText(s) {                            
   const p = priceOf(cur), r = vipRecord();
   return String(s).replace('{P}', p.text).replace(/\{U\}/g, USD_PRICE)
     .replace('{W}', r.W).replace('{N}', r.N).replace('{R}', r.N ? Math.round(r.W * 100 / r.N) : 0).replace('{D}', r.D);
@@ -2360,7 +2280,7 @@ function ask(text) {
   text = String(text || '').trim();
   if (!text) return;
   say(esc(text), 'me');
-  chat.classList.add('asked');           // 6.6: after the first question the list becomes one small sliding row
+  chat.classList.add('asked');           
   const d = detect(text);
   if (d && d !== lang) setLang(d);
   const t = say('<span class="typing"><i></i><i></i><i></i></span>');
@@ -2369,12 +2289,12 @@ function ask(text) {
     if (cc) chatCC = cc;
     let best = null, score = 0, second = 0;
     KB.forEach(function (k) { const n = hits(text, k.w); if (n > score) { second = score; score = n; best = k; } else if (n > second) second = n; });
-    if (best && second && score - second < 1 && score < 2 * second) best = null;   // 7.4.0 (Philip 7 Dec): two meanings = the team answers, never a guess
-    const q = cc ? restOf(text, cc) : text;       // S6.13 (WEB-2): the question without the country words
+    if (best && second && score - second < 1 && score < 2 * second) best = null;   
+    const q = cc ? restOf(text, cc) : text;       
     const pa = FAQR && q ? pageAsk(q) : '', pk = pa ? KB.find(function (k) { return k.id === pa; }) : null;
-    if (FAQR) { best = pk || (q ? faqPick(q) : null); score = best ? 9 : 0; }   // S8.19 WEB-14: the page's exact questions first    // 5.10.0 S2.12: the shared FAQ, the bot's own matching
+    if (FAQR) { best = pk || (q ? faqPick(q) : null); score = best ? 9 : 0; }   
     viaBot = false;
-    // a country on its own (or a time question): just give the time there
+    
     if (cc && (best ? best.id === 'when' : (!FAQR || !q))) {
       const hm = pickTime(cc), name = (C.find(function (c) { return c[0] === cc; }) || [,''])[1] || '';
       if (hm) {
@@ -2391,7 +2311,7 @@ function ask(text) {
         const hm = pickTime(chatCC);
         if (hm) a += ' — ' + hm + ' ' + ((C.find(function (c) { return c[0] === chatCC; }) || [,''])[1] || '');
       }
-      t.innerHTML = esc(a) + (best.act ? '<br>' + action(best.act) : viaBot ? '<br>' + action('talk') : '');   // S6.13: a bot step = the bot button
+      t.innerHTML = esc(a) + (best.act ? '<br>' + action(best.act) : viaBot ? '<br>' + action('talk') : '');   
     } else {
       t.innerHTML = esc(T[lang].none) + '<br>' + action('talk');
     }
@@ -2399,7 +2319,7 @@ function ask(text) {
   }, 600);
 }
 let greeted = false;
-function fitHead() {                             // number 77: the title gets smaller before it can touch the language button
+function fitHead() {                             
   const b = chat.querySelector('.who b'); b.textContent = 'Vision Premium Help'; b.style.fontSize = '';
   for (let z = parseFloat(getComputedStyle(b).fontSize); z > 11.5 && b.scrollWidth > b.clientWidth; z -= .5) b.style.fontSize = z - .5 + 'px';
   if (b.scrollWidth > b.clientWidth) { b.textContent = 'VIP Help'; b.style.fontSize = ''; }
@@ -2411,7 +2331,7 @@ function openChat() {
   if (!greeted) {
     greeted = true;
     const b = (navigator.language || 'en').slice(0, 2).toLowerCase();
-    let picked = ''; try { picked = localStorage.getItem('vp-lang-pick') || ''; } catch (e) {}   // S14.88: the language he picked stays
+    let picked = ''; try { picked = localStorage.getItem('vp-lang-pick') || ''; } catch (e) {}   
     if (!picked && LANGS.some(function (l) { return l[0] === b; })) lang = b;
     setLang(lang);
     say(esc(T[lang].greet));
@@ -2446,11 +2366,11 @@ $('msgs').addEventListener('click', function (e) {
 });
 addEventListener('scroll', function () { fab.classList.toggle('show', scrollY > 500); }, { passive: true });
 
-// 5.4: the record FIRST from join/vip.json (2 KB), so the days, the cards and the numbers are there in a second
-// even on phone data. feed.json (about 700 KB) is only read afterwards, quietly, in case it is newer.
+
+
 function newest(d) { return (d && d.length) ? String(d[0].date || '') : ''; }
-// S6.14 (WEB-24): the price and the VIP time come from the bot's join/vip.json (price "$19", times.vip "05:00" GMT);
-// until the bot sends them, today's $19 and 05:00 stay.
+
+
 function applyFeed(j) {
   j = j || {};
   const pr = parseFloat(String(j.price || '').replace(/[^0-9.]/g, ''));
@@ -2469,10 +2389,10 @@ fetch(MVA + 'join/vip.json', { cache: 'no-store' })
   .then(function (r) { return r.json(); })
   .then(function (j) {
     const d = (j && j.days) || [];
-    window.MVX = { t10: (j && j.top10_on === true && j.t10) || [], weekly: (j && j.weekly) || [], ro: (j && j.ro) || [] };   // S12 WEB-22: the won Rollover days too   // 7.2.0 (#104); S6.12 (WEB-1, 10-2): Top 10 only while it is on
-    applyFeed(j);                                  // S6.14 (WEB-24)
-    window.MVR = (j && j.record) || null;          // 7.4.1 (N12): VIP slip + Top 10 + weekly acca, voids out
-    setPay(j && j.pay);                            // 7.7.0 (S1.2)
+    window.MVX = { t10: (j && j.top10_on === true && j.t10) || [], weekly: (j && j.weekly) || [], ro: (j && j.ro) || [] };   
+    applyFeed(j);                                  
+    window.MVR = (j && j.record) || null;          
+    setPay(j && j.pay);                            
     if (!d.length) throw new Error('empty');
     shown = newest(d);
     showRecord(d);
@@ -2488,9 +2408,10 @@ fetch(MVA + 'join/vip.json', { cache: 'no-store' })
         })
         .catch(function () { if (!shown) $('calRange').textContent = 'Shows When You Are Online'; });
     };
-    if (shown) return;   // S7.20 WEB-19: join/vip.json had the record = feed.json is not read (it stays the fallback)
+    if (shown) return;   
     if ('requestIdleCallback' in window) requestIdleCallback(later, { timeout: 6000 }); else setTimeout(later, 3000);
   });
 </script>
-<script>/* 8.12.0 S11: Pay Now shows the live price (follows the currency) */(function(){var a=document.getElementById('baramt'),p=document.getElementById('barPay');if(!a||!p)return;function put(){var v=(a.textContent||'').trim()||'$19';p.innerHTML='<span class=pr>'+v.replace(/</g,'')+'<small> /month</small></span><span>Pay Now &rarr;</span>';p.setAttribute('aria-label','Pay '+v+' a month');}put();try{new MutationObserver(put).observe(a,{childList:true,characterData:true,subtree:true});}catch(e){}})();</script></body>
+<script> (function(){var a=document.getElementById('baramt'),p=document.getElementById('barPay');if(!a||!p)return;function put(){var v=(a.textContent||'').trim()||'$19';p.innerHTML='<span class=pr>'+v.replace(/</g,'')+'<small> /month</small></span><span>Pay Now &rarr;</span>';p.setAttribute('aria-label','Pay '+v+' a month');}put();try{new MutationObserver(put).observe(a,{childList:true,characterData:true,subtree:true});}catch(e){}})();</script><style id="b66">.iconbtn{position:relative}.iconbtn::after{content:"";position:absolute;inset:-4px -2px}.vsound::before{content:"";position:absolute;inset:-8px}.paywith button{position:relative}.paywith button::after{content:"";position:absolute;inset:-6px -2px}.agree{line-height:1.9}.agree button{padding:5px 3px;margin:-5px -3px}footer .flinks{row-gap:0;margin:-13px 0}footer .flinks button{padding:13px 0}</style>
+</body>
 </html>

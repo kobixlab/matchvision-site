@@ -2,11 +2,10 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Match Vision</title>
 <script>
-/* #408 (Philip 14 Dec 18:04): a link that came with a dot or a wrong ending (matchvision707.com/vip.) opened
-   "404 File not found". Any address that starts with /vip goes to the VIP page, /members to the members app,
-   anything else to the home page. */
+
+
 (function(){var p=location.pathname.toLowerCase(),h=location.hash||'';
-var to=/^\/(vip|join)/.test(p)?'/vip/':   /* S8.15: old /join/ links = the VIP page *//^\/members/.test(p)?'/members/':/^\/links/.test(p)?'/links/':'/';
+var to=/^\/(vip|join)/.test(p)?'/vip/':    /^\/members/.test(p)?'/members/':/^\/links/.test(p)?'/links/':'/';
 location.replace(to+h);})();
 </script>
 <style>body{margin:0;background:#0B0B0D;color:#fff;font:600 16px/1.5 system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}a{color:#DFFF4F}</style>
