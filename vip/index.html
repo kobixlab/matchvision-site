@@ -28,12 +28,15 @@
 <style>
 /* Join page 4.2 (14 Nov 2026): VIP record (not banker), animated MV logo, 3 hero styles (?hero=a|b|c),
    Title Case, pay bar always on, FAQ + Terms + Refunds + Responsible Play + Privacy. Match Vision black + lime. */
+/* 8.12.12 S14.163: until our heading letters are here, the phone's own letters in the same width: the Join button does not move */
+@font-face{font-family:"Sora Reserve";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold");size-adjust:107%}
+@font-face{font-family:"Sora Reserve R";src:local("Roboto Bold"),local("Roboto-Bold"),local("Roboto");size-adjust:109%}
 :root{
   --bg:#F3F7E4; --paper:#FFFFFF; --ink:#0D0D0D; --ink2:#2B2E25; --sub:#55594B; --dim:#7A7E70; --line:#0D0D0D17;
   --dark:#111111; --dark2:#1B1B1D; --dark3:#26262A;
   --lime:#DFFB51; --lime2:#C9E63B; --win:#16A34A; --part:#F2B544; --loss:#E5484D; --none:#3A3A3E;
   --f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --h:"Sora","Inter",system-ui,sans-serif;
+  --h:"Sora","Sora Reserve R","Sora Reserve","Inter",system-ui,sans-serif;
   --padL:max(18px,env(safe-area-inset-left,0px)); --padR:max(18px,env(safe-area-inset-right,0px));
   --r:22px; color-scheme:light;
 }
@@ -699,7 +702,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
       <div class="chip"><span class="dot"></span>Vision Premium · Private VIP Room</div>
       <h1>Stop Guessing. <em>Get Our Top Safest Picks</em> Every Day.</h1>
       <div class="vbox" id="vbox">
-        <video id="vvid" muted autoplay loop playsinline preload="none" poster="video/poster.jpg?v=8.6.1" data-src="video/vision-premium-phone.mp4?v=8.6.2"></video>
+        <video id="vvid" muted autoplay loop playsinline preload="none" poster="video/poster.jpg?v=8.6.1" data-src="video/vision-premium-small.mp4?v=8.12.12" data-full="video/vision-premium-phone.mp4?v=8.6.2"></video>
         <button class="vsound" id="vsound" type="button"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4Z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></i>Tap For Sound</button>
         <div class="vnote" id="vnote">Playing On Mute · Starts Over With Sound</div>
       </div>
@@ -1085,7 +1088,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '8.12.11';   // 8.12.11 S14.88 the chat answers price and pay questions in 12 languages, the picked language stays; 8.12.10 S14.102 (his word 25 Dec) the old top back: the whole label on every phone, only shorter where it was really cut (320 px); 8.12.9 S14.90 + S14.96 small phones and bigger letters: the top label and Tell Us Your Way fit; 8.12.8 S14.87 the price never cut on Pay, S14.91 a dead menu line gone; 8.12.7 S14.54 only our own pay links behind Join and Pay; 8.12.6 8.12.6 S14.46 no word leaves its card on a phone, S14.40 the win dates on one line; 8.12.5 S14.5 no "choose your country" in the chat's other languages or in Privacy; 8.12.4 S14.2 VIP Singles, not VIP Result; 8.12.3 S14.1 the Rollover from 3 straight wins; 8.12.1 (Philip 22 Dec): the bottom Pay Now opens Whop once, Back returns to the page; 8.11.0 (S10.16, Philip 22 Dec): My Way Is Not Here replaces the MoMo row; no MoMo in the answers
+const PAGE_VERSION = '8.12.12';   // 8.12.12 S14.163, S14.165: no jump, a light silent film (the big one after a tap); 8.12.11 S14.88 the chat answers price and pay questions in 12 languages, the picked language stays; 8.12.10 S14.102 (his word 25 Dec) the old top back: the whole label on every phone, only shorter where it was really cut (320 px); 8.12.9 S14.90 + S14.96 small phones and bigger letters: the top label and Tell Us Your Way fit; 8.12.8 S14.87 the price never cut on Pay, S14.91 a dead menu line gone; 8.12.7 S14.54 only our own pay links behind Join and Pay; 8.12.6 8.12.6 S14.46 no word leaves its card on a phone, S14.40 the win dates on one line; 8.12.5 S14.5 no "choose your country" in the chat's other languages or in Privacy; 8.12.4 S14.2 VIP Singles, not VIP Result; 8.12.3 S14.1 the Rollover from 3 straight wins; 8.12.1 (Philip 22 Dec): the bottom Pay Now opens Whop once, Back returns to the page; 8.11.0 (S10.16, Philip 22 Dec): My Way Is Not Here replaces the MoMo row; no MoMo in the answers
 //   // 7.7.0 (S1.2, Philip 20 Dec): Other Ways To Pay (Binance) slides down under his pay buttons; Ghana MoMo button (switches from the bot).     // 7.6.0 (#462 #463, 16 Dec 03:00 night build): the VIP app section right under payment, pay badges, his small rows.   // 7.5.4 (#257, Philip 12 Dec 13:43 "this is an international thing"): pick times in each visitor's own time
 // was 7.5.3:   // 7.5.3 (#247, Philip 12 Dec 12:37): the video music 20% lower
 //   // 7.5.2 (#242, Philip 12 Dec 05:29-05:32): the video without units (WE SHOW EVERY RESULT)
@@ -1313,18 +1316,16 @@ function render() {
 }
 
 (function () { const box = $('vbox'), v = $('vvid'); if (!box || !v) return;
-  let inView = true, loaded = false, ready = false;
+  let inView = true, now = '', ready = false;
   window.addEventListener('load', function () {   // 6.9.2: the film waits until the page is on screen (faster first view)
     setTimeout(function () { ready = true; if (inView && !box.classList.contains('sound')) { load(); v.play().catch(function () {}); } }, 1500);
   });
-  function load() {                              // 5.4: the film only downloads when he reaches it (882 KB saved)
-    if (loaded || !v.dataset.src) return;
-    loaded = true;
-    const s = document.createElement('source');
-    s.src = v.dataset.src; s.type = 'video/mp4';
-    v.appendChild(s); v.load();
+  function load(full) {                          // S14.165: on mute the small film (1.5 MB), the big one with sound only after a tap
+    const want = full ? v.dataset.full : now || v.dataset.src;
+    if (now === want) return;
+    now = v.src = want; v.load();
   }
-  function on() { load(); box.classList.add('sound'); v.loop = false; v.muted = false; v.controls = true; try { v.currentTime = 0; } catch (e) {} v.play().catch(function () {}); }
+  function on() { load(true); box.classList.add('sound'); v.loop = false; v.muted = false; v.controls = true; try { v.currentTime = 0; } catch (e) {} v.play().catch(function () {}); }
   $('vsound').addEventListener('click', on);
   v.addEventListener('click', function () { if (!box.classList.contains('sound')) on(); });
   v.addEventListener('ended', function () { box.classList.remove('sound'); v.controls = false; v.muted = true; v.loop = true; if (inView) v.play().catch(function () {}); });

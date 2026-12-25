@@ -362,7 +362,7 @@ html body .g5.csw.csw{border:1px solid #22C55E!important;box-shadow:none!importa
 <main>
   <section class="sec" id="s-live">
     <div class="sh rv">Live now</div>
-    <div id="liveBox"><div class="sk5"><i></i><i></i><i></i></div><div class="sk5"><i></i><i></i><i></i></div></div>
+    <div id="liveBox"><div class="sk5"><i></i><i></i><i></i></div><div class="sk5"><i></i><i></i><i></i></div><div class="sk5"><i></i><i></i><i></i></div><div class="sk5"><i></i><i></i><i></i></div><div class="sk5"><i></i><i></i><i></i></div></div><!-- 9.3.9 S14.163: room for the games, so nothing under them jumps -->
     <div class="sh rv" id="bHead" style="margin-top:22px;display:none">Telegram bonus</div>
     <div class="bk rv" id="bonus" style="display:none">
       <h3>TELEGRAM BONUS <span id="bTot"></span></h3>
@@ -411,13 +411,13 @@ html body .g5.csw.csw{border:1px solid #22C55E!important;box-shadow:none!importa
   <a class="lg" href="#"><img src="icons/icon-192.png" alt="Match Vision"></a>
   <nav><a href="vip/#t-terms">Terms</a><a href="vip/#t-refund">Refunds</a><a href="vip/#t-play">Responsible Play</a><a href="vip/#t-privacy">Privacy</a><a href="vip/#faq">FAQ</a></nav>
   <div class="age"><span>Adults only. Predictions are based on data and analysis. No outcome is guaranteed.</span></div>
-  <div class="cp2">© 2026 Match Vision · Home <span id="homeVer">9.3.8</span></div>
+  <div class="cp2">© 2026 Match Vision · Home <span id="homeVer">9.3.9</span></div>
   <a class="top" href="#">Back to top ↑</a>
 </footer>
 </div>
 
 <script>
-const PAGE_VERSION='9.3.8';   // 9.1.2 S11 WEB-10: the footer shows this number by itself
+const PAGE_VERSION='9.3.9';   // 9.1.2 S11 WEB-10: the footer shows this number by itself
 try{document.getElementById('homeVer').textContent=PAGE_VERSION;}catch(e){}   // 8.1.0 (#196): reads the small site file + today's softened cards from the bot
 const APP='https://kwabenaphill.github.io/matchvision-app/';
 const $=id=>document.getElementById(id);
@@ -475,6 +475,9 @@ function settleAny(text,home,away,L){const gh=+L.gh,ga=+L.ga,hh=L.hh!=null?+L.hh
   const names=[[h,'home'],[a,'away']].concat(hw.filter(w=>!aw.includes(w)).map(w=>[w,'home']),aw.filter(w=>!hw.includes(w)).map(w=>[w,'away'])).sort((x,y)=>y[0].length-x[0].length);
   q=q.replace(/@\s*\d+(?:\.\d+)?/g,' ').replace(/\(\s*\d+\.\d+\s*\)/g,' ').replace(/[()]/g,' ');
   for(const [n,t] of names)if(n.length>=3)q=q.replace(new RegExp('(^|[^a-z0-9])'+esc(n)+'(?![a-z0-9])','g'),'$1'+t);
+  /* S14.164 (audit 138): a common club word (Inter, United) that only one of the two teams has; club letters around a name; the same name twice */
+  {const all=n=>(n.match(/[a-z0-9]+/g)||[]).filter(w=>w.length>=4&&COMMON.has(w)),hc=all(h),ac=all(a);for(const [w,t] of hc.filter(w=>!ac.includes(w)).map(w=>[w,'home']).concat(ac.filter(w=>!hc.includes(w)).map(w=>[w,'away'])))q=q.replace(new RegExp('(^|[^a-z0-9])'+w+'(?![a-z0-9])','g'),'$1'+t);
+   q=q.replace(/\b(home|away)((?:\s*[&.\-]?\s*(?:fc|cf|sc|ac|afc|kv|fk|sk|bk|if|cd|ud|sv|\1)\b)+)/g,'$1');}
   q=q.replace(/\b(?:as|fc|ac|sc|cf|afc)\s+(home|away)\b/g,'$1').replace(/\b(asian handicap|european handicap|handicap|hcap|ah)\b/g,' ')
    .replace(/\b(goals?|full ?time|ft|match result|1x2|total|the match|in the match)\b/g,' ').replace(/\bboth teams to score\b|\bboth teams score\b|\bgg\b/g,' btts ')
    .replace(/\bbtts\s*[-:]?\s*yes\b/g,'btts').replace(/\bbtts\s*[-:]?\s*no\b|\bng\b/g,'btts_no').replace(/\b(home|away) team\b/g,'$1')
@@ -496,17 +499,19 @@ function settleAny(text,home,away,L){const gh=+L.gh,ga=+L.ga,hh=L.hh!=null?+L.hh
     if((m=q.match(/\b(home|away)\s*clean sheet\b/)))return (m[1]==='home'?ga:gh)===0?'w':'l';
     if((m=q.match(/\b(home|away)\s*(?:not to score|no score)\b/)))return (m[1]==='home'?gh:ga)===0?'w':'l';
     if((m=q.match(/\b(home|away)\s*(?:to )?score\b/)))return (m[1]==='home'?gh:ga)>0?'w':'l';
-    if((m=q.match(/\b(home|away)\s*(over|under)\s*(\d+(?:\.\d+)?)/))){const tg=m[1]==='home'?gh:ga;return m[2]==='over'?(tg>+m[3]?'w':'l'):(tg<+m[3]?'w':'l');}
+    const ou=(k,n,l)=>k==='over'?ah(n,-l):ah(-n,l);   /* a whole number (3.0) with exactly 3 goals = money back */
+    if(/\b(over|under)\b/.test(q)&&/[a-z]{2,}/.test(q.replace(/\b(home|away|over|under|to|score|or|more|than|in|of|the|team)\b/g,' ')))return null;   /* S14.164: a team word is left over = no answer, never a guess about the whole match */
+    if((m=q.match(/\b(home|away)\s*(over|under)\s*(\d+(?:\.\d+)?)/)))return ou(m[2],m[1]==='home'?gh:ga,+m[3]);
     if((m=q.match(/\b(home|away)\s*win (either|any|both) halv?f?e?s?\b/))){if(hh==null)return null;const s1=m[1]==='home'?hh-ha:ha-hh,s2=m[1]==='home'?(gh-hh)-(ga-ha):(ga-ha)-(gh-hh);return (m[2]==='both'?(s1>0&&s2>0):(s1>0||s2>0))?'w':'l';}
-    if((m=q.match(/\b(over|under)\s*(\d+(?:\.\d+)?)/)))return m[1]==='over'?(tot>+m[2]?'w':'l'):(tot<+m[2]?'w':'l');
+    if((m=q.match(/\b(over|under)\s*(\d+(?:\.\d+)?)/)))return ou(m[1],tot,+m[2]);
     if(/\bodd\b/.test(q))return tot%2===1?'w':'l';if(/\beven\b/.test(q))return tot%2===0?'w':'l';
     if(/btts_no/.test(q))return gh>0&&ga>0?'l':'w';if(/\bbtts\b/.test(q))return gh>0&&ga>0?'w':'l';
     if(/\b(1x|home or draw|draw or home)\b/.test(q))return gh>=ga?'w':'l';if(/\b(x2|draw or away|away or draw)\b/.test(q))return ga>=gh?'w':'l';
     if(/\b(12|home or away|away or home|no draw)\b/.test(q))return gh!==ga?'w':'l';if(/^(draw|x)$/.test(q))return gh===ga?'w':'l';
-    if(/^(home|1)( win)?$/.test(q)||(/\bhome\b/.test(q)&&/\bwin\b/.test(q)))return gh>ga?'w':'l';
-    if(/^(away|2)( win)?$/.test(q)||(/\baway\b/.test(q)&&/\bwin\b/.test(q)))return ga>gh?'w':'l';return null;};
+    if(/^(home|1)( win)?$/.test(q)||(/\bhome\b/.test(q)&&/\bwin\b/.test(q)&&!/\bhal/.test(q)))return gh>ga?'w':'l';
+    if(/^(away|2)( win)?$/.test(q)||(/\baway\b/.test(q)&&/\bwin\b/.test(q)&&!/\bhal/.test(q)))return ga>gh?'w':'l';return null;};
   const parts=(' '+q+' ').split(/\s(?:&|and|\+|with)\s/).map(x=>x.trim()).filter(Boolean);let r;
-  if(parts.length>1&&!/win both halves/.test(q)){const rs=parts.map(x=>one(x,gh,ga,hh,ha));if(rs.includes('l'))return 'l';if(rs.includes(null))return null;return 'w';}
+  if(parts.length>1&&!/win both halves/.test(q)){if(parts.some(x=>x.split(/[^a-z0-9_]+/).some(w=>w&&!/^(\d+(st|nd)?|x|1x|x2|home|away|draw|over|under|btts|btts_no|win|dnb|or|to|score|in|both|either|any|half|halves|first|second|ht|ft|1h|2h|clean|sheet|nil|not|no|yes|odd|even|correct|multi)$/.test(w))))return null;const rs=parts.map(x=>one(x,gh,ga,hh,ha));if(rs.includes('l'))return 'l';if(rs.includes(null))return null;return rs.includes('v')?'v':'w';}
   if(/\bor\b/.test(q)&&!/(home or draw|draw or home|draw or away|away or draw|home or away|away or home)/.test(q)){const rs=q.split(/\bor\b/).filter(x=>x.trim()).map(x=>one(x,gh,ga,hh,ha));if(rs.includes('w'))return 'w';if(rs.length&&rs.every(x=>x==='l'))return 'l';return null;}
   r=one(q,gh,ga,hh,ha);return r;}   /* 8.8.0 S2.2: a refund stays 'v' (the ash tick), still counted like a win */
 
