@@ -73,7 +73,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .g5 .h b{display:block;font-weight:800;font-size:16px;color:var(--lime);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.g5 .h small{display:block;font-weight:500;font-size:13px;color:#8A8A8A}
 .g5 .s5{position:absolute;top:14px;right:14px;background:#2a2a2c;border-radius:99px;padding:5px 11px;font-weight:800;font-size:11.5px;letter-spacing:.06em;color:#d0d0d4;white-space:nowrap}.g5 .s5.lv{color:#FF453A}.g5 .s5.ft{background:#3A3A3C;color:#E5E5EA}
 .g5 .w5{display:flex;align-items:center;margin:14px 0 2px;padding-bottom:4px}.g5 .c5{all:unset;cursor:pointer;width:clamp(86px,27vw,104px);flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;-webkit-tap-highlight-color:transparent}
-.g5 .c5 i{width:58px;height:58px;display:grid;place-items:center}.g5 .c5 img{width:58px;height:58px;object-fit:contain}.g5 .c5 b{font-weight:800;font-size:13.5px;color:#fff;max-width:clamp(86px,27vw,104px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g5 .c5 i{width:58px;height:58px;display:grid;place-items:center}.g5 .c5 img{width:58px;height:58px;object-fit:contain}.g5 .c5 b{font-weight:800;font-size:13.5px;color:#fff;max-width:calc(clamp(86px,27vw,104px) + 22px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .g5 .m5{flex:1;min-width:0;text-align:center}.g5 .m5 b{display:block;font-family:var(--h);font-weight:800;font-size:38px;line-height:1.05;color:#fff;white-space:nowrap}.g5 .m5.lv b{color:var(--lime)}.g5 .m5 b.fl{animation:flash .8s}
 .g5 .m5 em{display:block;white-space:nowrap;font-style:normal;font-weight:700;font-size:10px;letter-spacing:.1em;color:#8A8A8A;margin-top:4px;text-transform:uppercase}.g5 .m5 em i{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;background:#16A34A;color:#fff;font-style:normal;font-size:9px;margin-left:5px;vertical-align:1px}
 .g5 .r5{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #1f1f1f;cursor:pointer}.g5 .r5 .n{width:22px;height:22px;border-radius:50%;background:var(--lime);color:#111;font-weight:800;font-size:12px;display:grid;place-items:center;flex:none}
@@ -388,13 +388,13 @@ html body .tabs button.on.lv:before{background:#FF453A!important}
   <a class="lg" href="#"><img src="icons/icon-192.png" alt="Match Vision"></a>
   <nav><a href="vip/#t-terms">Terms</a><a href="vip/#t-refund">Refunds</a><a href="vip/#t-play">Responsible Play</a><a href="vip/#t-privacy">Privacy</a><a href="vip/#faq">FAQ</a></nav>
   <div class="age"><span>Adults only. Predictions are based on data and analysis. No outcome is guaranteed.</span></div>
-  <div class="cp2">© 2026 Match Vision · Home <span id="homeVer">9.2.1</span></div>
+  <div class="cp2">© 2026 Match Vision · Home <span id="homeVer">9.2.3</span></div>
   <a class="top" href="#">Back to top ↑</a>
 </footer>
 </div>
 
 <script>
-const PAGE_VERSION='9.2.1';   // 9.1.2 S11 WEB-10: the footer shows this number by itself
+const PAGE_VERSION='9.2.3';   // 9.1.2 S11 WEB-10: the footer shows this number by itself
 try{document.getElementById('homeVer').textContent=PAGE_VERSION;}catch(e){}   // 8.1.0 (#196): reads the small site file + today's softened cards from the bot
 const APP='https://kwabenaphill.github.io/matchvision-app/';
 const $=id=>document.getElementById(id);

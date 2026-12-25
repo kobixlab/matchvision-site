@@ -239,8 +239,8 @@ body[data-hero="a"] .hero[data-v="a"],body[data-hero="b"] .hero[data-v="b"],body
 .shot{flex:0 0 86%;max-width:440px;scroll-snap-align:center;border:0;padding:0;background:var(--dark);border-radius:22px;overflow:hidden;box-shadow:0 18px 36px #0D0D0D2E;text-align:left;transform:scale(.9);opacity:.55;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s ease}
 .shot.on{transform:none;opacity:1}
 .shot img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#1B1B1D;color:transparent}   /* 6.9.6: never zoomed or cut */
-.shot div{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;color:#fff;font-size:15px;font-weight:800;gap:10px}
-.shot div span{background:var(--win);color:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px;white-space:nowrap;flex:none}
+.shot div{white-space:nowrap;display:flex;justify-content:space-between;align-items:center;padding:13px 14px;color:#fff;font-size:15px;font-weight:800;gap:8px;letter-spacing:-.015em}
+.shot div span{background:var(--win);color:#fff;border-radius:999px;padding:5px 9px;font-size:12.5px;white-space:nowrap;flex:none}
 .shot div span.pp{background:var(--part);color:var(--ink)}
 .shot div span.ll{background:var(--loss);color:#fff}
 .railnav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:-8px}
@@ -321,7 +321,7 @@ section[hidden],.wrap>section[hidden]{display:none!important}
 .safe svg{width:15px;height:15px;flex:none}
 
 /* ===== Cards, steps, FAQ ===== */
-.feats{display:grid;gap:12px}
+.feats{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.feat p{flex:1;min-width:0}@media(max-width:340px){.hero .hc,.hc{font-size:8.6px!important}}
 .feat{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;transition:transform .2s ease,box-shadow .2s ease}
 .feat:hover{transform:translateY(-3px);box-shadow:0 12px 26px #0D0D0D12}
 .feat svg{flex:none;width:44px;height:44px;padding:11px;border-radius:13px;background:var(--dark);color:var(--lime)}
@@ -1068,7 +1068,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 // 6.5.2 (Philip 23 Nov): a phone that kept an old copy of the page gets the newest one by itself.
 // The page asks the server for its own newest copy (never from the cache); if the version differs it reloads once.
-const PAGE_VERSION = '8.12.5';   // 8.12.5 S14.5 no "choose your country" in the chat's other languages or in Privacy; 8.12.4 S14.2 VIP Singles, not VIP Result; 8.12.3 S14.1 the Rollover from 3 straight wins; 8.12.1 (Philip 22 Dec): the bottom Pay Now opens Whop once, Back returns to the page; 8.11.0 (S10.16, Philip 22 Dec): My Way Is Not Here replaces the MoMo row; no MoMo in the answers
+const PAGE_VERSION = '8.12.6';   // 8.12.6 S14.46 no word leaves its card on a phone, S14.40 the win dates on one line; 8.12.5 S14.5 no "choose your country" in the chat's other languages or in Privacy; 8.12.4 S14.2 VIP Singles, not VIP Result; 8.12.3 S14.1 the Rollover from 3 straight wins; 8.12.1 (Philip 22 Dec): the bottom Pay Now opens Whop once, Back returns to the page; 8.11.0 (S10.16, Philip 22 Dec): My Way Is Not Here replaces the MoMo row; no MoMo in the answers
 //   // 7.7.0 (S1.2, Philip 20 Dec): Other Ways To Pay (Binance) slides down under his pay buttons; Ghana MoMo button (switches from the bot).     // 7.6.0 (#462 #463, 16 Dec 03:00 night build): the VIP app section right under payment, pay badges, his small rows.   // 7.5.4 (#257, Philip 12 Dec 13:43 "this is an international thing"): pick times in each visitor's own time
 // was 7.5.3:   // 7.5.3 (#247, Philip 12 Dec 12:37): the video music 20% lower
 //   // 7.5.2 (#242, Philip 12 Dec 05:29-05:32): the video without units (WE SHOW EVERY RESULT)
@@ -1438,15 +1438,16 @@ if (/^#t-(terms|refund|play|privacy)$/.test(location.hash)) openTerm(location.ha
 // the line would wrap (never under the minimum; still too long = two lines as before, never cut). Wide screens: unchanged.
 const FIT = [['.title', 18], ['.acc summary', 12.5], ['.shot div', 12], ['.feat b', 13], ['#fine', 10.5], ['.step-h', 13]];
 function fitLines() {
-  FIT.forEach(function (f) { document.querySelectorAll(f[0]).forEach(function (el) {
+  FIT.forEach(function (f) { let small = 99; document.querySelectorAll(f[0]).forEach(function (el) {
     if (!el.offsetWidth) return;
     el.style.fontSize = ''; el.style.whiteSpace = 'nowrap';
     let px = parseFloat(getComputedStyle(el).fontSize);
     const tag = f[0] === '.shot div' && el.querySelector('span');   // S14.1: the room right of the tag stays
-    const over = function () { return el.scrollWidth > el.clientWidth + 1 || (tag && el.getBoundingClientRect().right - tag.getBoundingClientRect().right < 13); };
+    const over = function () { return el.scrollWidth > el.clientWidth + 1 || (tag && el.getBoundingClientRect().right - tag.getBoundingClientRect().right < 12); };
     while (over() && px > f[1]) { px -= 0.5; el.style.fontSize = px + 'px'; }
-    if (over()) { el.style.whiteSpace = ''; el.style.fontSize = ''; }
-  }); });
+    if (tag) small = Math.min(small, px);   // S14.40: the captions never go to two lines, all of them one size
+    else if (over()) { el.style.whiteSpace = ''; el.style.fontSize = ''; }
+  }); if (small < 99) document.querySelectorAll('.shot div').forEach(function (el) { el.style.fontSize = small + 'px'; }); });
 }
 fitLines(); addEventListener('resize', fitLines); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLines);
 $('faqMore').addEventListener('click', function () { setTimeout(fitLines, 30); });
