@@ -182,7 +182,7 @@ body[data-hero="a"] .hero[data-v="a"],body[data-hero="b"] .hero[data-v="b"],body
 .board{background:var(--dark);color:#fff;border-radius:26px;padding:22px 18px;box-shadow:0 18px 40px #0D0D0D2E}
 .board .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:16px}
 .board .t b{font-family:var(--h);font-size:19px;font-weight:700}
-.board .t span{color:#B5B5BA;font-size:13.5px}
+.board .t span{color:#B5B5BA;font-size:13.5px;font-variant-numeric:tabular-nums}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#record .stabs{flex-wrap:nowrap;gap:6px}#record .stab{flex:1 1 auto;padding-left:6px;padding-right:6px;font-size:clamp(12px,3.7vw,15px);white-space:nowrap;text-align:center;justify-content:center}#record .kpis{grid-template-columns:1fr 1.25fr 1fr;gap:8px}#record .kpi{padding-left:4px;padding-right:4px}#record .kpi.main b{font-size:clamp(19px,6.2vw,28px);white-space:nowrap}#record .board .t b{font-size:clamp(14px,4.5vw,19px);white-space:nowrap}#record .board .t span{font-size:clamp(11.5px,3.5vw,14px);white-space:nowrap}#record .board .t span b{font-size:clamp(14px,4.5vw,19px);margin-left:3px}#calWeek .pl{color:#22C55E}#calWeek .mi{color:#8E8E93}#record .kpi span{font-size:clamp(11px,3.3vw,12.5px);white-space:nowrap}#record .dayinfo{font-size:clamp(12px,3.8vw,14px);white-space:nowrap}.rrow .d b,.rrow .d small{white-space:nowrap}.rrow .d small{font-size:clamp(11px,3.35vw,12.5px)}.rrow .d b{font-size:clamp(12.5px,3.9vw,15px)}#recRows .tp{font-style:normal}@media(max-width:345px){#recRows .tp{display:none}#recRows .rrow .d b{font-size:12px;letter-spacing:-.01em}}@media(max-width:374px){.board{padding-left:12px;padding-right:12px}.rrow{gap:8px;padding-left:12px;padding-right:12px}.rrow .sc{padding:6px 9px;font-size:12.5px}}
 .cal button{aspect-ratio:1;border-radius:11px;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:var(--none);color:#D0D0D4;font-variant-numeric:tabular-nums;opacity:0;transform:scale(.6);padding:0}
 .cal button b{font-size:15px;font-weight:800;line-height:1}
@@ -1006,7 +1006,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 
 
-const PAGE_VERSION = '8.12.17';   
+const PAGE_VERSION = '8.12.18';   
 
 
 
@@ -1482,12 +1482,18 @@ if (SHOW_COUNTRY) fetch('https://open.er-api.com/v6/latest/USD').then(function (
 
 function countUp(el, to, suffix, show) {   
   const say = show || function (v) { return Math.round(v).toLocaleString('en'); };
+  
+  
+  const a = Math.abs(to), st = a >= 4 ? 1 : a >= 2 ? .5 : .1, id = el._cu = {};
+  const at = function (p) { return p >= 1 ? to : show ? Math.sign(to) * Math.floor(a * p / st + 1e-9) * st : to * (1 - Math.pow(1 - p, 3)); };
   const run = function () {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = say(to) + suffix; return; }
     const t0 = performance.now(), d = 1300;
-    (function step(t) { const p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = say(p < 1 ? to * e : to) + suffix; if (p < 1) requestAnimationFrame(step); })(t0);
+    (function step(t) { if (el._cu !== id) return;   
+      const p = Math.max(0, Math.min(1, (t - t0) / d));
+      el.textContent = say(at(p)) + suffix; if (p < 1) requestAnimationFrame(step); })(t0);
   };
+  el.textContent = say(0) + suffix;
   if (!('IntersectionObserver' in window)) return run();
   const o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { o.disconnect(); run(); } }, { threshold: .3 }); o.observe(el);
 }
@@ -1521,12 +1527,12 @@ function showRecord(list) {
   const sum = function (a) { return { units: Math.round(a.reduce(function (s, r) { return s + r.units; }, 0) * 100) / 100 }; };
   if (sg.length) {
     const p = sum(sg), D = function (d) { return new Date(d + 'T12:00:00'); };
-    const pm = function (v) { return recN({ units: Math.round(v * 100) / 100 }); };
-    countUp($('recPlus'), p.units, ' U', pm); $('recPlus').style.color = p.units < 0 ? '#C8C8CC' : '';
+    const pm = function (u) { return function (v) { return (u > 0 ? '+' : u < 0 ? '\u2212' : '') + Math.abs(v).toFixed(2); }; };   
+    countUp($('recPlus'), p.units, ' U', pm(p.units)); $('recPlus').style.color = p.units < 0 ? '#C8C8CC' : '';
     $('recPlusT').textContent = sg.length < 28 ? 'Since ' + D(sg[0].date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : 'Last 28 Days';
     const mon = function (d) { const x = new Date(d); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x.toDateString(); };
     const wk = mon(D(sg[sg.length - 1].date)), w = sum(sg.filter(function (r) { return mon(D(r.date)) === wk; }));
-    $('calWeek').innerHTML = (wk === mon(new Date()) ? 'This Week' : 'Last Week') + ' <b class="' + (w.units < 0 ? 'mi' : 'pl') + '">' + recN(w) + ' U</b>'; countUp($('calWeek').querySelector('b'), w.units, ' U', pm);
+    $('calWeek').innerHTML = (wk === mon(new Date()) ? 'This Week' : 'Last Week') + ' <b class="' + (w.units < 0 ? 'mi' : 'pl') + '">' + recN(w) + ' U</b>'; countUp($('calWeek').querySelector('b'), w.units, ' U', pm(w.units));
   }
   $('calRange').textContent = 'Last ' + last.length + ' VIP Days';
   let k = 0;
