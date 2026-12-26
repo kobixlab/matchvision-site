@@ -19,7 +19,7 @@ window.setInterval=function(fn,ms,...a){if(typeof fn!=='function'||!(ms>=500))re
 <link rel="manifest" href="manifest-members.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Match Vision VIP 4.84</title>
+<title>Match Vision VIP 4.85</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -1224,7 +1224,7 @@ html body .mg5 .cpill.cf-g,html body .cpill.cf-g{color:#22C55E!important;border-
 html body .mg5 .cpill.cf-l,html body .cpill.cf-l{color:#DFFB51!important;border-color:rgba(223,251,81,.55)!important;background:rgba(223,251,81,.12)!important}
 html body .mg5 .cpill.cf-y,html body .cpill.cf-y{color:#FACC15!important;border-color:rgba(250,204,21,.5)!important;background:rgba(250,204,21,.12)!important}
 html body .mg5 .cpill.cf-r,html body .cpill.cf-r{color:#F97316!important;border-color:rgba(249,115,22,.55)!important;background:rgba(249,115,22,.12)!important}</style>
-<script>window.MV_VER="4.84";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
+<script>window.MV_VER="4.85";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
 <script> 
 (function(){var R={};try{R=JSON.parse(localStorage.getItem('mvPicR')||'{}')||{};}catch(e){}var key=function(s){return String(s||'').split('?')[0].slice(-160);};
 function put(im){try{var r=R[key(im.getAttribute('src'))];if(r&&!im.style.aspectRatio)im.style.aspectRatio=r;}catch(e){}}var sv=0;
@@ -1426,7 +1426,7 @@ try{if(!localStorage.getItem('mv_mem_moved')){for(const k of Object.keys(localSt
 
 
 
-const VERSION='4.84';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.84' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.85';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.85' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -1899,9 +1899,9 @@ function matchesView(d){if(!d)return `<div class="card"><p class="empty">No Matc
   const allFin=ns=>SET.showFin!==true&&ns.length>0&&ns.every(m=>m&&mState(m,d)==='fin');   
   const fm=n=>(d.matches||[]).find(x=>x.n===n);
   const pDone=ptd&&allFin((ptd.picks||[]).map(g=>findM(d,g))),tDone=allFin((d.top_picks||[]).map(g=>fm(g.n))),bDone=d.banker&&allFin((d.banker.games||[]).map(g=>fm(g.n)));
-  const pinP=(ptd?rollHTML(ptd):'')+(ptd&&!pDone?`<div class="sechd" style="margin:0 0 8px"><span class="sect goldc" style="margin:0">👑 Vision Premium · pinned</span></div>`+premTicketHTML(ptd):'')+(ptd?top10Block(ptd,false):'')+(tDone?'':topPin(d))+bonusBlock(d)+(d.banker&&(d.banker.games||[]).length&&SET.bankPin!==false&&!bDone?`<div class="sechd" style="margin:0 0 8px"><span class="sect" style="margin:0">🏦 2 odds banker · pinned</span></div>`+bankerBlock(d,bst)+`<button class="btn-half w100" data-card="banker" data-dk="${d.date}" style="margin:-6px 0 14px">↗ Share the banker picture</button>`:'');
+  const pinP=(ptd?rollHTML(ptd):'')+(ptd&&!pDone?`<div class="sechd" style="margin:0 0 8px"><span class="sect goldc" style="margin:0">👑 Vision Premium · pinned</span></div>`+premTicketHTML(ptd):'')+(ptd?top10Block(ptd,false):'')+(tDone?'':topPin(d))+bonusBlock(d)+(d.banker&&(d.banker.games||[]).length&&SET.bankPin!==false&&!bDone?`<div class="sechd" style="margin:0 0 8px"><span class="sect" style="margin:0">🏦 Banker of the day · pinned</span></div>`+bankerBlock(d,bst)+`<button class="btn-half w100" data-card="banker" data-dk="${d.date}" style="margin:-6px 0 14px">↗ Share the banker picture</button>`:'');
   if(matchFilter==='vip')return banner+chips+(ptd?top10Block(ptd,false)+premLive(ptd):`<div class="card"><p class="empty">${prem?'No Vision Premium picks for this day.':'Vision Premium is locked: open the Premium tab and type your PIN.'}</p></div>`);
-  const finP=matchFilter==='fin'&&SET.finSlips!==false?((ptd?top10Block(ptd,true):'')+(ptd&&pDone?premBlock(ptd,true):'')+(tDone?topPin(d,true):'')+(bDone?`<div class="sechd" style="margin:0 0 8px"><span class="sect" style="margin:0">🏦 2 odds banker · finished</span></div>`+bankerBlock(d,bst):'')):'';   
+  const finP=matchFilter==='fin'&&SET.finSlips!==false?((ptd?top10Block(ptd,true):'')+(ptd&&pDone?premBlock(ptd,true):'')+(tDone?topPin(d,true):'')+(bDone?`<div class="sechd" style="margin:0 0 8px"><span class="sect" style="margin:0">🏦 Banker of the day · finished</span></div>`+bankerBlock(d,bst):'')):'';   
   return banner+chips+finP+pinP+(list.length?list.map(m=>matchCard(m,d)).join(''):`<div class="card"><p class="empty">${matchFilter==='all'&&ms.length?'Every game is over: see Results.':'No matches here.'}</p></div>`)+`<button class="btn-half w100" data-act="copypicks" style="margin-top:2px">📋 Copy the picks</button>`;}
 function legSheet(d,m){
   
@@ -2009,8 +2009,8 @@ function topPin(d,fin){const tp=(d.top_picks||[]);if(!tp.length||SET.topPin===fa
   const rows=it.map(x=>pinRow(d,x.m,x.g.text,x.g.odds,x.v?'v':x.s,true,x.g.p)).join('');const np=tp.length-nv;
   const one=d.one_single===true&&tp.length===1;
   const sv=one&&it[0].v;    
-  const st=!sv&&np&&w===np?'w':null;   
-  return `<div class="bkcard ${st==='w'?'won':st==='l'?'lost':''}"><div class="bkh col"><b style="white-space:nowrap">${one?'SINGLE OF THE DAY':'SINGLES OF THE DAY'}</b><span class="pill ${st==='w'?'won':'wait'}">${sv?'VOID':(w||l||nv||vv)?w+'/'+np+' WON':'WAITING'}</span></div>${rows}${one?'<div class="t10f">PLAY IT ON ITS OWN</div>':''}</div><button class="btn-half w100" data-card="picks" data-dk="${d.date}" style="margin:-6px 0 14px">↗ Share the ${one?'single':'singles'} picture</button>`;}
+  const st=sv||(np&&w===np)?'w':null;   
+  return `<div class="bkcard ${st==='w'?'won':st==='l'?'lost':''}"><div class="bkh col"><b style="white-space:nowrap">${one?'SINGLE OF THE DAY':'SINGLES OF THE DAY'}</b><span class="pill ${st==='w'?'won':'wait'}">${sv?'WON':(w||l||nv||vv)?w+'/'+np+' WON':'WAITING'}</span></div>${rows}${one?'<div class="t10f">PLAY IT ON ITS OWN</div>':''}</div><button class="btn-half w100" data-card="picks" data-dk="${d.date}" style="margin:-6px 0 14px">↗ Share the ${one?'single':'singles'} picture</button>`;}
 
 
 function weeklyBlock(wk){if(!wk||!(wk.games||[]).length)return '';let w=0,n=0;   
@@ -2408,7 +2408,7 @@ function folderRows(f){const appsOn=APPS.filter(p=>SET.apps[p]);const upd=feed&&
     srow('premwinstyle','Premium wins picture',{gold:'1 Gold',lime:'2 Lime',emerald:'3 Emerald',diamond:'4 Diamond',royal:'5 Royal'}[SET.premWinStyle||'gold'],'',gi('crown'))+
     srow('recapstyle','Weekly recap style',['','1 Classic','2 Scoreboard','3 Percent','4 Short','5 Big wins'][+(SET.recapStyle||1)],'',gi('textbold'))+
     srow('recapLink','Weekly recap: YouTube link',"Get Tomorrow's Games + your YouTube link",SET.recapLink!==false,gi('ticket'))+
-    srow('bankerInResults','Banker in Results','The 2 odds banker with Won / Lost and Share',SET.bankerInResults!==false,gi('ticket'))+
+    srow('bankerInResults','Banker in Results','The Banker of the day with Won / Lost and Share',SET.bankerInResults!==false,gi('ticket'))+
     srow('bankerwinstyle','Banker win picture',{gold:'1 Gold',lime:'2 Lime',emerald:'3 Emerald',diamond:'4 Diamond',royal:'5 Royal'}[SET.bankerWinStyle||'gold'],'',gi('ticket'))+
     srow('tapShare','Tap a finished match = share','Live or upcoming: Won / Lost buttons',SET.tapShare!==false,gi('phone'))+
     srow('premstyle','Premium slip style',{gold:'1 Gold',lime:'2 Lime',dark:'3 Dark',blue:'4 Blue',red:'5 Red'}[SET.premStyle||'gold'],'',gi('crown'))+
@@ -3084,7 +3084,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{document.querySelectorAll
   const kind=/VIP WEEKLY ACCA/.test(t)?'wk':/BANKER/.test(t)?'bk':/TELEGRAM/.test(t)?'tg':/SINGLE OF THE DAY/.test(t)?'sg':/TOP 10/.test(t)?'t10':'';if(!kind)return;
   const pill=h.querySelector('.pill');let ps=pill?pill.textContent.trim():'';
    
-  if(kind!=='t10'){const lg=[...c.querySelectorAll('.leg')];const wn=lg.filter(x=>x.matches('.won,.vw')).length,ls=lg.filter(x=>x.matches('.lost')||!!x.closest('.pklost')).length;if(lg.length)ps=ls?'\u2716 LOST':kind==='sg'&&lg.every(x=>x.matches('.vw'))?'VOID':wn===lg.length?'WON':'WAITING';}const r=c.querySelector('.bkr[data-dk]');
+  if(kind!=='t10'){const lg=[...c.querySelectorAll('.leg')];const wn=lg.filter(x=>x.matches('.won,.vw')).length,ls=lg.filter(x=>x.matches('.lost')||!!x.closest('.pklost')).length;if(lg.length)ps=ls?'\u2716 LOST':wn===lg.length?'WON':'WAITING';}const r=c.querySelector('.bkr[data-dk]');
   const dk=(r&&r.dataset.dk)||(typeof today==='function'?today():'');const dt=dk?new Date(dk+'T12:00:00'):null;
   const odds=kind==='bk'?(t.match(/(\d+\.\d+)\s*ODDS/)||[])[1]:kind==='tg'?h.dataset.bt:kind==='sg'?((c.querySelector('.bkr .o')||{}).textContent||'').trim():'';
   const mm=ps.match(/^(\d+)\/(\d+)\s*WON/i);const allw=(mm&&+mm[2]>0&&mm[1]===mm[2])||/^(\u2714\s*)?WON$/i.test(ps);    
@@ -3093,8 +3093,8 @@ try{document.fonts.addEventListener('loadingdone',()=>{document.querySelectorAll
   const sub=kind==='t10'?'':`<div class="bds"><span>${kind==='wk'?'TOTAL ODDS '+esc(h.dataset.wt||''):dt?DY[dt.getDay()]+' · '+dt.getDate()+' '+MO[dt.getMonth()]:''}</span>${ps?`<span class="pill bdp${allw?' bdw':''}">${allw?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#111" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}${esc(ps)}</span>`:''}</div>`;
   h.outerHTML=`<div class="bdh ${T[0]}"><span class="bdt">${T[1]}<span class="bdx">${T[2]}</span></span><b>${esc(right)}</b></div>`+sub;c.classList.add('bnd','bnd-'+kind);
    
-  if((kind==='tg'||kind==='bk'||kind==='sg')&&SET.slipClose!==false&&!c.querySelector(':scope > .t573')){const L2=[...c.querySelectorAll('.leg')];const W2=L2.filter(x=>x.matches('.won')).length,V2=L2.filter(x=>x.matches('.vw')).length,X2=L2.filter(x=>x.matches('.lost')||!!x.closest('.pklost')).length;const G2=W2===L2.length||(kind!=='sg'&&W2+V2===L2.length);    
-   if(L2.length&&W2+V2+X2===L2.length){const ln=kind==='sg'&&L2.every(x=>x.matches('.vw'))?'<div class="t10f t573 a">VOID</div>':`<div class="t10f t573 ${G2?'w':'a'}">${G2?'\u2713 ':''}${kind==='sg'?W2:W2+V2} OF ${L2.length} WON</div>`;const bt=c.querySelector(':scope > button');if(bt)bt.insertAdjacentHTML('beforebegin',ln);else c.insertAdjacentHTML('beforeend',ln);if(kind==='sg'){const pf=c.querySelector(':scope > .t10f:not(.t573)');if(pf)pf.remove();}}}});}    
+  if((kind==='tg'||kind==='bk'||kind==='sg')&&SET.slipClose!==false&&!c.querySelector(':scope > .t573')){const L2=[...c.querySelectorAll('.leg')];const W2=L2.filter(x=>x.matches('.won')).length,V2=L2.filter(x=>x.matches('.vw')).length,X2=L2.filter(x=>x.matches('.lost')||!!x.closest('.pklost')).length;const G2=W2+V2===L2.length;    
+   if(L2.length&&W2+V2+X2===L2.length){const ln=`<div class="t10f t573 ${G2?'w':'a'}">${G2?'\u2713 ':''}${W2+V2} OF ${L2.length} WON</div>`;const bt=c.querySelector(':scope > button');if(bt)bt.insertAdjacentHTML('beforebegin',ln);else c.insertAdjacentHTML('beforeend',ln);if(kind==='sg'){const pf=c.querySelector(':scope > .t10f:not(.t573)');if(pf)pf.remove();}}}});}    
  
 
  const LZ=new Map();let lzN=0;
