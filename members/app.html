@@ -19,7 +19,7 @@ window.setInterval=function(fn,ms,...a){if(typeof fn!=='function'||!(ms>=500))re
 <link rel="manifest" href="manifest-members.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Match Vision VIP 4.86</title>
+<title>Match Vision VIP 4.87</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -1224,7 +1224,7 @@ html body .mg5 .cpill.cf-g,html body .cpill.cf-g{color:#22C55E!important;border-
 html body .mg5 .cpill.cf-l,html body .cpill.cf-l{color:#DFFB51!important;border-color:rgba(223,251,81,.55)!important;background:rgba(223,251,81,.12)!important}
 html body .mg5 .cpill.cf-y,html body .cpill.cf-y{color:#FACC15!important;border-color:rgba(250,204,21,.5)!important;background:rgba(250,204,21,.12)!important}
 html body .mg5 .cpill.cf-r,html body .cpill.cf-r{color:#F97316!important;border-color:rgba(249,115,22,.55)!important;background:rgba(249,115,22,.12)!important}</style>
-<script>window.MV_VER="4.86";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
+<script>window.MV_VER="4.87";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
 <script> 
 (function(){var R={};try{R=JSON.parse(localStorage.getItem('mvPicR')||'{}')||{};}catch(e){}var key=function(s){return String(s||'').split('?')[0].slice(-160);};
 function put(im){try{var r=R[key(im.getAttribute('src'))];if(r&&!im.style.aspectRatio)im.style.aspectRatio=r;}catch(e){}}var sv=0;
@@ -1426,7 +1426,7 @@ try{if(!localStorage.getItem('mv_mem_moved')){for(const k of Object.keys(localSt
 
 
 
-const VERSION='4.86';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.86' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.87';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.87' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -3052,7 +3052,7 @@ matchCard=mg5Card;
    
 
    const hsc=!!(L&&L.gh!=null&&!['NS','NF','PST','CANC'].includes(L.st));const lvc=!!(L&&(L.st==='LIVE'||L.st==='HT'));
-   const tn=n=>{let x=String(tn0(n)||'');if(!hsc)return x;const y=x.replace(/\b(FC|SC|CF|AFC|FK|SK|AC|AS|CD|SV|BK|IF)\b\.?/gi,'').replace(/\s+/g,' ').trim();if(y)x=y;if(x.length>11){const w=x.split(' ');x=w[0].length>=4?w[0]:w.slice(0,2).join(' ');}return x;};
+   const tn=n=>{let x=String(tn0(n)||'');if(!hsc)return x;const y=x.replace(/\b(FC|SC|CF|AFC|FK|SK|AC|AS|CD|SV|BK|IF)\b\.?/gi,'').replace(/\s+/g,' ').trim();if(y)x=y;if(x.length>11){if(window.mvOne)return mvOne(x);const w=x.split(' ');x=w[0].length>=4?w[0]:w.slice(0,2).join(' ');}return x;};
    const mid=hsc?`<b class="sc${lvc?' lv':''}">${L.gh}-${L.ga}</b>`:'<i class="vsx">vs</i>';
    const roll=!!r.closest('.rl2');
    const h=`<div class="bkr one tv6 ${roll?'rlx':'vpx'}" data-pv="1" data-rf="1" data-pin="${m.n}" data-m="${m.n}" data-dk="${r.dataset.dk}" data-vip="${esc(r.dataset.vip)}"><span class="pvhd"><span class="pvtm"><span class="tmn">${esc(tn(m.home))}</span>${mid}<span class="tmn">${esc(tn(m.away))}</span></span>${statePill(L,m,s).replace('class="pill','class="pill pvti').replace('>LIVE ','>').replace('class="pill pvti live">HT<','class="pill pvti pvht">HT<').replace('class="pill pvti wait">FT<','class="pill pvti wait pvft">FT<') }${cv?`<span class="cpill ${k} pvpc">${cv}%</span>`:''}</span><span class="pcr">${(r.querySelector('.tcr')||{}).innerHTML||''}</span><span class="pvb"><span class="pvl1"><b class="pvpk">${esc(p.text||r.dataset.vip)}</b></span></span><span class="o">${(r.querySelector('.tod')||{}).textContent||''}</span>${legMark(s)}</div>`;
@@ -3315,7 +3315,7 @@ const _tk8=premTicketHTML;premTicketHTML=function(td){if(td&&td.picks&&td.picks.
 (function(){
 const NM=['1st','2nd','3rd'];let rkL=0,rkNS=false,gmF='all';
 const DROP=new Set(['fc','sc','ac','afc','cf','kv','kvc','fk','sk','bk','club','real','cd','ud','sv','vfb','vfl','tsg','as','ss','ssc','us','rc','rcd','sd','ca','cs','fsv','bsc']);
-const one=n=>{let t=String(n||'').trim();const w=t.split(/\s+/).filter(x=>!DROP.has(x.toLowerCase().replace(/[^a-z0-9.]/g,'')));t=w.join(' ')||t;if(/^hearts?(?: of midlothian)?$/i.test(t))return 'Hearts';if(t.length>11&&w.length>1&&!/^(sheffield|dundee|bristol|melbourne|crystal|notts)\b/i.test(t)){const PF=/^(hapoel|maccabi|bnei|ironi|sporting|athletic|racing|deportivo|union|united|utd|city|town|county|rovers|wanderers|albion|\d+)$/i; const K=w.filter(x=>!PF.test(x));const J=K.join(' ');t=/^beitar$/i.test(w[0])?w[0]:(K.length&&K.length<w.length&&J.length<=12?J:(K.length?K:w).reduce((a,b)=>b.length>a.length?b:a));}return t;};
+const one=n=>{let t=String(n||'').trim();const w=t.split(/\s+/).filter(x=>!DROP.has(x.toLowerCase().replace(/[^a-z0-9.]/g,'')));t=w.join(' ')||t;if(/^hearts?(?: of midlothian)?$/i.test(t))return 'Hearts';if(t.length>11&&w.length>1&&!/^(sheffield|dundee|bristol|melbourne|crystal|notts|sparta pra|dinamo tir)\b/i.test(t)){const PF=/^(hapoel|maccabi|bnei|ironi|sporting|athletic|racing|deportivo|union|united|utd|city|town|county|rovers|wanderers|albion|\d+)$/i; const K=w.filter(x=>!PF.test(x));const J=K.join(' ');t=/^beitar$/i.test(w[0])?w[0]: (K.length&&K.length<w.length&&J.length<=12?J:(L=>{const W=/^(borussia|eintracht|bayer|olympique|stade|austria|virtus|dinamo|dynamo|fortuna|omonia|inter|red|bull|saint|st|san|santa|new|\d.*)$/i,i=L.findIndex((x,n)=>!W.test(x)&&!(n<L.length-1&&x!=='PSV'&&/^[A-Z]{2,4}$/.test(x)&&!/^(AL|EL|GO)$/.test(x))),k=i<0?0:i,x=L[k];return x.length<4&&x!=='PSV'?L.slice(k,k+2).join(' '):x;})(K.length?K:w));}return t;};window.mvOne=one;
 const pk=(t,m)=>{let s=String(t||'');for(const n of [m.home,m.away].filter(Boolean).sort((a,b)=>b.length-a.length)){const o=one(n);s=s.split(n).join(o);const sn=shortTeam(n);if(sn&&sn!==n)s=s.split(sn).join(o);}return s.replace(/\b(FC|KV|KVC|SC|AFC|CF|FK|SK|BK|AC|SV|CD|UD)\b\s?/g,'').replace(/\s{2,}/g,' ').trim();};
 window.mvPickDay=()=>pickDay();function pickDay(){try{if(window.mvDay){const x=dayOf(window.mvDay);if(x&&(x.matches||[]).length)return x;}}catch(e){}
   try{const t=todayDay();if(t&&(t.matches||[]).length)return t;}catch(e){}const a=days().filter(x=>(x.matches||[]).length).sort((p,q)=>p.date<q.date?-1:1);return a[a.length-1]||null;}
@@ -3423,7 +3423,7 @@ document.addEventListener('click',e=>{const pg=e.target.closest('#p-home,#p-vide
 
 (function(){
 const DROP=new Set(['fc','sc','ac','afc','cf','kv','kvc','fk','sk','bk','club','real','cd','ud','sv','vfb','vfl','tsg','as','ss','ssc','us','rc','rcd','sd','ca','cs','fsv','bsc']);
-const one=n=>{let t=String(n||'').trim();const w=t.split(/\s+/).filter(x=>!DROP.has(x.toLowerCase().replace(/[^a-z0-9.]/g,'')));t=w.join(' ')||t;if(/^hearts?(?: of midlothian)?$/i.test(t))return 'Hearts';if(t.length>11&&w.length>1&&!/^(sheffield|dundee|bristol|melbourne|crystal|notts)\b/i.test(t)){const PF=/^(hapoel|maccabi|bnei|ironi|sporting|athletic|racing|deportivo|union|united|utd|city|town|county|rovers|wanderers|albion|\d+)$/i; const K=w.filter(x=>!PF.test(x));const J=K.join(' ');t=/^beitar$/i.test(w[0])?w[0]:(K.length&&K.length<w.length&&J.length<=12?J:(K.length?K:w).reduce((a,b)=>b.length>a.length?b:a));}return t;};
+const one=n=>{let t=String(n||'').trim();const w=t.split(/\s+/).filter(x=>!DROP.has(x.toLowerCase().replace(/[^a-z0-9.]/g,'')));t=w.join(' ')||t;if(/^hearts?(?: of midlothian)?$/i.test(t))return 'Hearts';if(t.length>11&&w.length>1&&!/^(sheffield|dundee|bristol|melbourne|crystal|notts|sparta pra|dinamo tir)\b/i.test(t)){const PF=/^(hapoel|maccabi|bnei|ironi|sporting|athletic|racing|deportivo|union|united|utd|city|town|county|rovers|wanderers|albion|\d+)$/i; const K=w.filter(x=>!PF.test(x));const J=K.join(' ');t=/^beitar$/i.test(w[0])?w[0]: (K.length&&K.length<w.length&&J.length<=12?J:(L=>{const W=/^(borussia|eintracht|bayer|olympique|stade|austria|virtus|dinamo|dynamo|fortuna|omonia|inter|red|bull|saint|st|san|santa|new|\d.*)$/i,i=L.findIndex((x,n)=>!W.test(x)&&!(n<L.length-1&&x!=='PSV'&&/^[A-Z]{2,4}$/.test(x)&&!/^(AL|EL|GO)$/.test(x))),k=i<0?0:i,x=L[k];return x.length<4&&x!=='PSV'?L.slice(k,k+2).join(' '):x;})(K.length?K:w));}return t;};
 function fix(r){if(r.dataset.rf)return;r.dataset.rf='1';
   const b=r.querySelector('.t b'),cp=b&&b.querySelector('.cpill'),sm=r.querySelector('.t small'),st=sm&&sm.querySelector('.pill');
   const tm=[...r.querySelectorAll('.t small .tmn')];const names=tm.map(x=>x.textContent);
