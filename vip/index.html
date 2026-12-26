@@ -1006,7 +1006,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 
 
-const PAGE_VERSION = '8.12.18';   
+const PAGE_VERSION = '8.12.19';   
 
 
 
@@ -1484,14 +1484,13 @@ function countUp(el, to, suffix, show) {
   const say = show || function (v) { return Math.round(v).toLocaleString('en'); };
   
   
-  const a = Math.abs(to), st = a >= 4 ? 1 : a >= 2 ? .5 : .1, id = el._cu = {};
-  const at = function (p) { return p >= 1 ? to : show ? Math.sign(to) * Math.floor(a * p / st + 1e-9) * st : to * (1 - Math.pow(1 - p, 3)); };
+  const id = el._cu = {};
   const run = function () {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = say(to) + suffix; return; }
     const t0 = performance.now(), d = 1300;
     (function step(t) { if (el._cu !== id) return;   
-      const p = Math.max(0, Math.min(1, (t - t0) / d));
-      el.textContent = say(at(p)) + suffix; if (p < 1) requestAnimationFrame(step); })(t0);
+      const p = Math.max(0, Math.min(1, (t - t0) / d)), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = say(p < 1 ? to * e : to) + suffix; if (p < 1) requestAnimationFrame(step); })(t0);
   };
   el.textContent = say(0) + suffix;
   if (!('IntersectionObserver' in window)) return run();
