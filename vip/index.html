@@ -183,18 +183,18 @@ body[data-hero="a"] .hero[data-v="a"],body[data-hero="b"] .hero[data-v="b"],body
 .board .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:16px}
 .board .t b{font-family:var(--h);font-size:19px;font-weight:700}
 .board .t span{color:#B5B5BA;font-size:13.5px}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#record .stabs{flex-wrap:nowrap;gap:6px}#record .stab{flex:1 1 auto;padding-left:6px;padding-right:6px;font-size:clamp(12px,3.7vw,15px);white-space:nowrap;text-align:center;justify-content:center}#record .kpis{grid-template-columns:1fr 1.25fr 1fr;gap:8px}#record .kpi{padding-left:4px;padding-right:4px}#record .kpi.main b{font-size:clamp(19px,6.2vw,28px);white-space:nowrap}#record .board .t b{font-size:clamp(14px,4.5vw,19px);white-space:nowrap}#record .board .t span{font-size:clamp(11.5px,3.5vw,14px);white-space:nowrap}#record .board .t span b{font-size:clamp(14px,4.5vw,19px);margin-left:3px}#calWeek .pl{color:#22C55E}#calWeek .mi{color:#8E8E93}#record .kpi span{font-size:clamp(11px,3.3vw,12.5px);white-space:nowrap}#record .dayinfo{font-size:clamp(12px,3.8vw,14px);white-space:nowrap}.rrow .d b,.rrow .d small{white-space:nowrap}.rrow .d small{font-size:clamp(11px,3.35vw,12.5px)}.rrow .d b{font-size:clamp(12.5px,3.9vw,15px)}#recRows .tp{font-style:normal}@media(max-width:345px){#recRows .tp{display:none}#recRows .rrow .d b{font-size:12px;letter-spacing:-.01em}}@media(max-width:374px){.board{padding-left:12px;padding-right:12px}.rrow{gap:8px;padding-left:12px;padding-right:12px}.rrow .sc{padding:6px 9px;font-size:12.5px}}
 .cal button{aspect-ratio:1;border-radius:11px;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:var(--none);color:#D0D0D4;font-variant-numeric:tabular-nums;opacity:0;transform:scale(.6);padding:0}
 .cal button b{font-size:15px;font-weight:800;line-height:1}
-.cal button small{font-size:10px;font-weight:700;opacity:.85;line-height:1}
+.cal button small{font-size:11px;letter-spacing:-.02em;font-weight:700;opacity:.85;line-height:1}
 .cal button.w{background:var(--win);color:#fff;box-shadow:inset 0 0 0 1px #FFFFFF26}
 .cal button.p{background:var(--part);color:#0D0D0D}
-.cal button.l{background:var(--loss);color:#fff}
+.cal button.l{background:#8E8E93;color:#fff}
 .cal button.e{background:#1C1C1F;pointer-events:none}
 .cal button:not(.e):hover{outline:2px solid #fff;outline-offset:1px}
 .board.go .cal button{animation:pop .45s cubic-bezier(.3,1.5,.5,1) forwards;animation-delay:calc(var(--k) * 45ms)}
 @keyframes pop{to{opacity:1;transform:none}}
-.key{display:flex;gap:8px 16px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:#D6D6D9}
+.key{display:flex;gap:8px;justify-content:space-between;margin-top:16px;font-size:clamp(11px,3.4vw,13px);color:#D6D6D9;white-space:nowrap}
 .key span{display:inline-flex;align-items:center;gap:7px}
 .key i{width:11px;height:11px;border-radius:4px;display:inline-block}
 .honest{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#FBFFE9,#EEF8C9);border:1.5px solid #0D0D0D1F;border-radius:20px;padding:16px 18px}
@@ -399,7 +399,7 @@ body.lock .bar{visibility:hidden}
 .rrow .d b{font-weight:800;font-size:15px}
 .rrow .d small{color:var(--sub);font-size:12.5px}
 .rrow .sc{flex:none;border-radius:999px;padding:6px 11px;font-weight:800;font-size:13px;color:#fff;background:var(--part)}
-.rrow .sc.w{background:var(--win)}.rrow .sc.l{background:var(--loss)}.rrow .sc.p{color:var(--ink)}
+.rrow .sc.w{background:var(--win)}.rrow .sc.l{background:#8E8E93}.rrow .sc.p{color:var(--ink)}
 .rrow .go{flex:none;width:30px;height:30px;border-radius:10px;background:var(--dark);display:grid;place-items:center}
 .rrow .go svg{width:15px;height:15px;color:var(--lime)}
 .rsum{margin:0 20px 6px;font-size:13.5px;color:var(--sub)}
@@ -667,22 +667,17 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
 
   <section id="record" hidden>
     <h2 class="title">Every VIP Day, Wins And Losses</h2>
-    <div class="stabs" role="tablist" aria-label="Sport">
-      <button type="button" class="stab on" data-sport="football" role="tab" aria-selected="true">⚽ Football</button>
-      <button type="button" class="stab" data-sport="tennis" role="tab" aria-selected="false">🎾 Tennis</button>
-      <button type="button" class="stab" data-sport="basketball" role="tab" aria-selected="false">🏀 Basketball</button>
-    </div>
     <div class="ssoon" id="ssoon" hidden><span class="sball" id="ssoonIcon">🎾</span><b id="ssoonTitle">Tennis Starts Soon</b><span>Its own record shows here from its first day, wins and losses.</span></div>
     <div class="kpis">
-      <button class="kpi" data-rec="all"><b data-k="won">–</b><span>VIP Picks Won</span></button>
-      <button class="kpi main" data-rec="all"><b data-k="rate">–</b><span>Win Rate</span></button>
+      <button class="kpi" data-rec="all"><b data-k="won">–</b><span>VIP Games Won</span></button>
+      <button class="kpi main" data-rec="all"><b id="recPlus">–</b><span id="recPlusT">Total Plus</span></button>
       <button class="kpi" data-rec="perfect"><b data-k="perfect">–</b><span>Perfect Days</span></button>
     </div>
     <div class="board" id="board">
-      <div class="t"><b id="calRange">Loading…</b></div>
+      <div class="t"><b id="calRange">Loading…</b><span id="calWeek"></span></div>
       <div class="cal" id="cal"></div>
-      <div class="key"><span><i style="background:var(--win)"></i>All Picks Won</span><span><i style="background:var(--part)"></i>Some Picks Won</span><span><i style="background:var(--loss)"></i>None Won</span></div>
-      <div class="dayinfo hint" id="dayinfo"><span class="hi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.6-2.2L4 15.6a1.6 1.6 0 0 1 2.4-2.1L9 16"/></svg></span><span id="dayText">Tap any day to see its real VIP card</span></div>
+      <div class="key"><span><i style="background:var(--win)"></i>Plus Day</span><span><i style="background:var(--part)"></i>Some Picks Won</span><span><i style="background:#8E8E93"></i>Minus Day</span></div>
+      <div class="dayinfo hint" id="dayinfo"><span class="hi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.6-2.2L4 15.6a1.6 1.6 0 0 1 2.4-2.1L9 16"/></svg></span><span id="dayText">Tap Any Card To See Real VIP</span></div>
     </div>
   </section>
 
@@ -968,7 +963,7 @@ function joinLinks() {
 }
 
 
-const SHOW_RECORD = false;
+const SHOW_RECORD = true;
 
 const WINS_FROM = '2026-11-10', WINS_MAX = 10;
 const HERO = 'b';                             
@@ -1011,7 +1006,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 
 
-const PAGE_VERSION = '8.12.15';   
+const PAGE_VERSION = '8.12.16';   
 
 
 
@@ -1507,6 +1502,10 @@ watch(document.querySelectorAll('.rv'), 'in');
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function words(iso) { const d = new Date(iso + 'T12:00:00Z'); return DAYS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()]; }
+
+function recU(r) { return typeof r.units === 'number'; }
+function recC(r) { return recU(r) ? (r.units >= 0 ? 'w' : 'l') : r.won === r.of ? 'w' : r.won === 0 ? 'l' : 'p'; }
+function recN(r) { return (r.units > 0 ? '+' : r.units < 0 ? '\u2212' : '') + Math.abs(r.units).toFixed(2); }
 function showRecord(list) {
   const days = (list || []).filter(function (r) { return r && r.date && r.of; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
   if (!days.length) { $('calRange').textContent = 'Coming Soon'; return; }
@@ -1517,12 +1516,22 @@ function showRecord(list) {
   document.querySelectorAll('[data-k="perfect"]').forEach(function (el) { countUp(el, perfect, ''); });
   document.querySelectorAll('[data-k="days"]').forEach(function (el) { countUp(el, days.length, ''); });
   const last = days.slice(-28);
+  const sg = last.filter(function (r) { return r.mode === 'singles' && recU(r); });   
+  const sum = function (a) { return { units: Math.round(a.reduce(function (s, r) { return s + r.units; }, 0) * 100) / 100 }; };
+  if (sg.length) {
+    const p = sum(sg), D = function (d) { return new Date(d + 'T12:00:00'); };
+    $('recPlus').textContent = recN(p) + ' U'; $('recPlus').style.color = p.units < 0 ? '#C8C8CC' : '';
+    $('recPlusT').textContent = sg.length < 28 ? 'Since ' + D(sg[0].date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : 'Last 28 Days';
+    const mon = function (d) { const x = new Date(d); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x.toDateString(); };
+    const wk = mon(D(sg[sg.length - 1].date)), w = sum(sg.filter(function (r) { return mon(D(r.date)) === wk; }));
+    $('calWeek').innerHTML = (wk === mon(new Date()) ? 'This Week' : 'Last Week') + ' <b class="' + (w.units < 0 ? 'mi' : 'pl') + '">' + recN(w) + ' U</b>';
+  }
   $('calRange').textContent = 'Last ' + last.length + ' VIP Days';
   let k = 0;
   const cells = last.map(function (r, i) {
-    const c = r.won === r.of ? 'w' : r.won === 0 ? 'l' : 'p';
+    const c = recC(r);
     return '<button type="button" style="--k:' + (k++) + '" class="' + c + '" data-i="' + (days.length - last.length + i) + '" aria-label="' + words(r.date) + ': ' + r.won + ' Of ' + r.of + ' Won">' +
-      '<b>' + Number(r.date.slice(8, 10)) + '</b><small>' + r.won + '/' + r.of + '</small></button>';
+      '<b>' + Number(r.date.slice(8, 10)) + '</b><small>' + (recU(r) ? recN(r) : r.won + '/' + r.of) + '</small></button>';
   });
   while (cells.length % 7) cells.push('<button type="button" class="e" style="--k:' + (k++) + '" tabindex="-1" aria-hidden="true"></button>');
   $('cal').innerHTML = cells.join('');
@@ -1575,11 +1584,11 @@ function openRecord(kind) {
   const list = recDays.slice().reverse().filter(function (r) { return kind !== 'perfect' || r.won === r.of; });
   let W = 0, N = 0; recDays.forEach(function (r) { W += r.won; N += r.of; });
   $('rec-t').textContent = kind === 'perfect' ? 'Perfect VIP Days' : 'Every VIP Day';
-  $('recSum').textContent = kind === 'perfect' ? list.length + ' Days Where Every VIP Pick Won.' : W + ' Of ' + N + ' VIP Picks Won Over ' + recDays.length + ' Days. Wins And Losses.';
+  $('recSum').textContent = kind === 'perfect' ? list.length + ' Days Where Every VIP Pick Won.' : W + ' Of ' + N + ' VIP Games Won Over ' + recDays.length + ' Days';
   $('recRows').innerHTML = list.map(function (r) {
-    const c = r.won === r.of ? 'w' : r.won === 0 ? 'l' : 'p';
+    const c = recC(r);
     const si = shots.findIndex(function (s) { return s.date === r.date; });
-    return '<button class="rrow" data-si="' + si + '"><span class="d"><b>' + words(r.date) + '</b><small>' + (r.odds ? 'Total Odds ' + r.odds.toFixed(2) : 'VIP Picks') + (si >= 0 ? ' · Tap To See The Card' : '') + '</small></span><span class="sc ' + c + '">' + r.won + '/' + r.of + ' Won</span>' + (si >= 0 ? GO : '') + '</button>';
+    return '<button class="rrow" data-si="' + si + '"><span class="d"><b>' + words(r.date).replace(/^([A-Za-z]{3})[a-z]+/, '$1') + '</b><small>' + (recU(r) ? r.won + '/' + r.of + ' Won' : 'VIP Picks') + (si >= 0 ? '<i class=tp> · Tap To See It</i>' : '') + '</small></span><span class="sc ' + c + '">' + (recU(r) ? recN(r) + ' U' : r.won + '/' + r.of + ' Won') + '</span>' + (si >= 0 ? GO : '') + '</button>';
   }).join('');
   recsheet.hidden = false; lock(true);
 }
