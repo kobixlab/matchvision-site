@@ -353,13 +353,13 @@ html body .g5.csw.csw{border:1px solid #22C55E!important;box-shadow:none!importa
   <a class="lg" href="#"><img src="icons/icon-192.png" alt="Match Vision"></a>
   <nav><a href="vip/#t-terms">Terms</a><a href="vip/#t-refund">Refunds</a><a href="vip/#t-play">Responsible Play</a><a href="vip/#t-privacy">Privacy</a><a href="vip/#faq">FAQ</a></nav>
   <div class="age"><span>Adults only. Predictions are based on data and analysis. No outcome is guaranteed.</span></div>
-  <div class="cp2">© 2026 Match Vision · Home <span id="homeVer">9.3.11</span></div>
+  <div class="cp2">© 2026 Match Vision · Home <span id="homeVer">9.3.12</span></div>
   <a class="top" href="#">Back to top ↑</a>
 </footer>
 </div>
 
 <script>
-const PAGE_VERSION='9.3.11';   
+const PAGE_VERSION='9.3.12';   
 try{document.getElementById('homeVer').textContent=PAGE_VERSION;}catch(e){}   
 const APP='https://kwabenaphill.github.io/matchvision-app/';
 const $=id=>document.getElementById(id);
@@ -624,6 +624,7 @@ function renderResults(){if(!feed)return;const d=resDay();
 
 
 
+const LS=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};    
 let cdTm=0;function countdown(d){clearInterval(cdTm);const b=$('cdBand');if(!d||!d.video_at){b.hidden=true;return;}const at=new Date(d.video_at);if(isNaN(at)){b.hidden=true;return;}
   b.hidden=false;$('cdWhen').textContent=at.toLocaleDateString([], {weekday:'long',day:'numeric',month:'short'})+' · '+at.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' your time';
   const f=()=>{let ms=at-Date.now();if(ms<=0){b.querySelector('.l').firstChild.nodeValue='TODAY\'S VIDEO';$('cdT').textContent='DROPPING NOW';return;}const h=Math.floor(ms/3600000),m=Math.floor(ms/60000)%60,sec=Math.floor(ms/1000)%60;$('cdT').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');};f();cdTm=setInterval(f,1000);}
@@ -632,7 +633,7 @@ function render(){const d=todayDay();if(!d)return;
   $('roDay').textContent=[1,2].includes(vdate().getDay())?'STARTS WEDNESDAY':'';    
     if(d.video_link){$('watchBtn').href=d.video_link;$('thumbA').href=d.video_link;}
   {const id=(String(d.video_link||'').match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/)||[])[1];const im=$('thumbImg');const ct=feed.cards||{};const tb=ct.thumb===d.date?APP+'site/thumb.jpg?v='+encodeURIComponent(d.date+'|'+(ct.thumb_v||'')):'';const want=tb||(d.thumb?APP+d.thumb:(id?`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`:''));countdown(id?null:d);if(want)im.style.visibility='';
-   if(want&&im.dataset.src!==want){im.dataset.src=want;im.onerror=()=>{im.onerror=null;if(id)im.src=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;};im.src=want;}if(want&&localStorage.getItem('mvThumb')!==want)fetch(want).then(r=>r.ok?r.blob():null).then(b=>{if(!b||b.size>400000)return;const fr=new FileReader();fr.onload=()=>{try{localStorage.setItem('mvThumbD',fr.result);localStorage.setItem('mvThumb',want);}catch(e){}};fr.readAsDataURL(b);}).catch(()=>{});}    
+   if(want&&im.dataset.src!==want){im.dataset.src=want;im.onerror=()=>{im.onerror=null;if(id)im.src=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;};im.src=want;}if(want&&LS('mvThumb')!==want)fetch(want).then(r=>r.ok?r.blob():null).then(b=>{if(!b||b.size>400000)return;const fr=new FileReader();fr.onload=()=>{try{localStorage.setItem('mvThumbD',fr.result);localStorage.setItem('mvThumb',want);}catch(e){}};fr.readAsDataURL(b);}).catch(()=>{});}    
   mergeLive(d);
   renderLive(d);renderResults();    
   if(feed.updated){$('upd').textContent='Updated '+new Date(feed.updated+'Z').toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' (your time)';}
@@ -689,7 +690,7 @@ function cards(){const t=Date.now()-Date.now()%600000;const day0=((feed&&todayDa
 let FIRST=true;
 async function load(){if(FIRST&&!feed){FIRST=false;try{const c=JSON.parse(localStorage.getItem('mvsite1')||'null');if(c&&c.days){feed=c;cards();render();}}catch(e){}}
   try{try{feed=await getJSON(APP+'site/today.json');}catch(e){feed=await getJSON(APP+'feed.json');}try{if(feed&&feed.days&&JSON.stringify(feed).length<1500000)localStorage.setItem('mvsite1',JSON.stringify(feed));}catch(e){}cards();render();liveTick(!LGAT);}
-  catch(e){if(!feed){$('liveBox').innerHTML='<div class="empty"><b>Could not load the games</b><p>Check your internet and pull down to refresh.</p></div>';}}}
+  catch(e){if(!feed||$('liveBox').querySelector('.sk5')){$('liveBox').innerHTML='<div class="empty"><b>Could not load the games</b><p>'+(feed?'Pull':'Check your internet and pull')+' down to refresh.</p></div>';}}}
 reveal();load();
 setInterval(()=>{if(!document.hidden)load();},60000);let LTN=0;const LT0=Date.now();setInterval(()=>{if(!document.hidden&&(Date.now()-LT0<6e5||++LTN%3===0))liveTick(false);},5000);    
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
