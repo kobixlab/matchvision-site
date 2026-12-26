@@ -353,13 +353,13 @@ html body .g5.csw.csw{border:1px solid #22C55E!important;box-shadow:none!importa
   <a class="lg" href="#"><img src="icons/icon-192.png" alt="Match Vision"></a>
   <nav><a href="vip/#t-terms">Terms</a><a href="vip/#t-refund">Refunds</a><a href="vip/#t-play">Responsible Play</a><a href="vip/#t-privacy">Privacy</a><a href="vip/#faq">FAQ</a></nav>
   <div class="age"><span>Adults only. Predictions are based on data and analysis. No outcome is guaranteed.</span></div>
-  <div class="cp2">© 2026 Match Vision · Home <span id="homeVer">9.3.10</span></div>
+  <div class="cp2">© 2026 Match Vision · Home <span id="homeVer">9.3.11</span></div>
   <a class="top" href="#">Back to top ↑</a>
 </footer>
 </div>
 
 <script>
-const PAGE_VERSION='9.3.10';   
+const PAGE_VERSION='9.3.11';   
 try{document.getElementById('homeVer').textContent=PAGE_VERSION;}catch(e){}   
 const APP='https://kwabenaphill.github.io/matchvision-app/';
 const $=id=>document.getElementById(id);
@@ -458,7 +458,9 @@ function settleAny(text,home,away,L){const gh=+L.gh,ga=+L.ga,hh=L.hh!=null?+L.hh
 
 function resOf(d,m){return ((d.results&&d.results.matches)||[]).find(x=>x.n===m.n)||null;}
  
-function runMin(L){const t=tsOf(L);if(L.st!=='LIVE'||!L.min||!t||L.src==='you')return L;const add=Math.floor((Date.now()-t)/6e4);if(add<=0)return L;return Object.assign({},L,{min:Math.min(+L.min+add,L.min<=45?45:Math.max(90,+L.min))});}
+const SHOWN={};
+function runMin(L){const t=tsOf(L);if(L.st!=='LIVE'||!L.min||!t||L.src==='you')return L;const add=Math.floor((Date.now()-t)/6e4);let mi=add>0?Math.min(+L.min+add,L.min<=45?45:Math.max(90,+L.min)):+L.min;
+  const k=L.id||L.home+'|'+L.away,o=SHOWN[k],h=+L.min>45;if(o&&o.h===h&&o.mi>mi&&o.mi-mi<=5)mi=o.mi;SHOWN[k]={h,mi};return mi===+L.min?L:Object.assign({},L,{min:mi});}    
  
 function liveOf(d,m){const L=m.live;if(m.postponed&&(!L||!L.st||L.st==='NS'))return {st:'PST'};if(L&&L.gh!=null){const k=koOf(d,m);return L.st==='FT'&&L.src!=='you'&&k&&Date.now()-k<105*60e3?Object.assign({},L,{st:'LIVE',min:L.min||90}):runMin(L);}const r=resOf(d,m);if(r&&r.score){const s=String(r.score).match(/(\d+)\s*-\s*(\d+)/);if(s)return {st:'FT',gh:+s[1],ga:+s[2]};}return L||null;}
  
