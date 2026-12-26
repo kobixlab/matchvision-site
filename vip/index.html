@@ -1006,7 +1006,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 
 
-const PAGE_VERSION = '8.12.19';   
+const PAGE_VERSION = '8.12.20';   
 
 
 
@@ -1909,18 +1909,18 @@ const KB = [
       de: 'Ein Tipp kann jeder angebotene Markt sein: Sieg, über/unter Tore, Halbzeitsieg, Handicap. Wir nehmen den sichersten pro Spiel.',
       hi: 'टिप कोई भी मार्केट हो सकता है: जीत, ओवर/अंडर गोल, कोई हाफ जीतना, हैंडिकैप। हम हर मैच का सबसे सुरक्षित चुनते हैं।' } },
   { id: 'record', act: 'record', w: ['record', 'result', 'results', 'win rate', 'proof', 'won', 'history', 'historique', 'resultat', 'resultado', 'historial', 'نتائج', 'سجل', 'matokeo', 'rekodi', 'sakamako', 'tarihi', 'abajade', 'akọọlẹ', 'nsonaazụ', 'ndekọ', 'bilanz', 'ergebnisse', 'रिकॉर्ड', 'नतीजे'],
-    a: { en: 'So far {W} of {N} VIP picks won ({R}%) over {D} days. Every VIP day is in our record, wins and losses.',
-      fr: 'Jusqu\'ici {W} pronostics VIP gagnés sur {N} ({R}%) en {D} jours. Chaque journée est dans notre historique, victoires et défaites.',
-      es: 'Hasta ahora {W} de {N} pronósticos VIP ganados ({R}%) en {D} días. Cada día está en nuestro historial, ganados y perdidos.',
-      pt: 'Até agora {W} de {N} palpites VIP ganhos ({R}%) em {D} dias. Cada dia está no nosso histórico, ganhos e perdidos.',
-      ar: 'حتى الآن {W} من {N} توقعات VIP ناجحة ({R}%) خلال {D} يوما. كل يوم مسجل عندنا، الربح والخسارة.',
-      sw: 'Hadi sasa utabiri {W} kati ya {N} umeshinda ({R}%) kwa siku {D}. Kila siku iko kwenye rekodi yetu.',
-      ha: 'Zuwa yanzu {W} daga {N} na hasashen VIP sun yi nasara ({R}%) cikin kwana {D}. Kowace rana tana cikin tarihinmu.',
-      yo: 'Titi di isisiyi {W} ninu {N} asọtẹlẹ VIP ti jere ({R}%) ni ọjọ {D}. Gbogbo ọjọ wa ninu akọọlẹ wa.',
-      ig: 'Ruo ugbu a {W} n’ime {N} amụma VIP emeriela ({R}%) n’ime ụbọchị {D}. Ụbọchị ọbụla dị na ndekọ anyị.',
-      pcm: 'Till now {W} out of {N} VIP picks don win ({R}%) for {D} days. Every day dey our record, win or loss.',
-      de: 'Bisher {W} von {N} VIP-Tipps gewonnen ({R}%) in {D} Tagen. Jeder Tag steht in unserer Bilanz, Siege und Niederlagen.',
-      hi: 'अब तक {D} दिनों में {N} में से {W} VIP टिप्स जीते ({R}%)। हर दिन हमारे रिकॉर्ड में है।' } },
+    a: { en: 'So far {W} of {N} VIP picks won over {D} days. Every VIP day is in our record, wins and losses.',
+      fr: 'Jusqu\'ici {W} pronostics VIP gagnés sur {N} en {D} jours. Chaque journée est dans notre historique, victoires et défaites.',
+      es: 'Hasta ahora {W} de {N} pronósticos VIP ganados en {D} días. Cada día está en nuestro historial, ganados y perdidos.',
+      pt: 'Até agora {W} de {N} palpites VIP ganhos em {D} dias. Cada dia está no nosso histórico, ganhos e perdidos.',
+      ar: 'حتى الآن {W} من {N} توقعات VIP ناجحة خلال {D} يوما. كل يوم مسجل عندنا، الربح والخسارة.',
+      sw: 'Hadi sasa utabiri {W} kati ya {N} umeshinda kwa siku {D}. Kila siku iko kwenye rekodi yetu.',
+      ha: 'Zuwa yanzu {W} daga {N} na hasashen VIP sun yi nasara cikin kwana {D}. Kowace rana tana cikin tarihinmu.',
+      yo: 'Titi di isisiyi {W} ninu {N} asọtẹlẹ VIP ti jere ni ọjọ {D}. Gbogbo ọjọ wa ninu akọọlẹ wa.',
+      ig: 'Ruo ugbu a {W} n’ime {N} amụma VIP emeriela n’ime ụbọchị {D}. Ụbọchị ọbụla dị na ndekọ anyị.',
+      pcm: 'Till now {W} out of {N} VIP picks don win for {D} days. Every day dey our record, win or loss.',
+      de: 'Bisher {W} von {N} VIP-Tipps gewonnen in {D} Tagen. Jeder Tag steht in unserer Bilanz, Siege und Niederlagen.',
+      hi: 'अब तक {D} दिनों में {N} में से {W} VIP टिप्स जीते। हर दिन हमारे रिकॉर्ड में है।' } },
   { id: 'guarantee', act: 'record', w: ['guarantee', 'guaranteed', 'sure', '100', 'fixed', 'never lose', 'always win', 'lose', 'loss', 'garanti', 'garantizado', 'garantido', 'مضمون', 'uhakika', 'tabbaci', 'daju', 'ejisiri ike', 'garantie', 'गारंटी'],
     a: { en: 'No prediction is ever guaranteed and losing days happen. We post our strongest picks and show every result honestly, wins and losses.',
       fr: "Aucun pronostic n'est garanti et il y a des jours perdants. Nous publions nos meilleurs pronostics et montrons tous les résultats.",
@@ -2262,16 +2262,15 @@ function setLang(l) {
   $('cq').placeholder = T[l].ph;
   $('chips').innerHTML = T[l].chips.map(function (c) { return '<button type="button" data-q="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
 }
-const VIP_FROM = '2026-12-14';                    
 function vipRecord() {                            
   let W = 0, N = 0, D = 0;
-  recDays.forEach(function (r) { if (r.sof || String(r.date) < VIP_FROM) return; W += r.won; N += r.of; D++; });
+  recDays.forEach(function (r) { W += r.won; N += r.of; D++; });
   return { W: W, N: N, D: D };
 }
 function fillText(s) {                            
   const p = priceOf(cur), r = vipRecord();
   return String(s).replace('{P}', p.text).replace(/\{U\}/g, USD_PRICE)
-    .replace('{W}', r.W).replace('{N}', r.N).replace('{R}', r.N ? Math.round(r.W * 100 / r.N) : 0).replace('{D}', r.D);
+    .replace('{W}', r.W).replace('{N}', r.N).replace('{D}', r.D);
 }
 function action(kind) {
   const t = T[lang];
