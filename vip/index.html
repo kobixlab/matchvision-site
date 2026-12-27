@@ -1006,7 +1006,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 
 
-const PAGE_VERSION = '8.12.21';   
+const PAGE_VERSION = '8.12.22';   
 
 
 
@@ -1405,7 +1405,7 @@ function fitBig() {
   if (T) fit(all('#board .t b,#board .t span'), function () { return wide(T); });
   if (Y) fit([Y], function () { return wide(Y); });
   if (D) fit([$('dayText')], function () { return wide(D) || $('dayText').getBoundingClientRect().right > D.getBoundingClientRect().right - 8; });
-  fit(all('#cal button b,#cal button small'), function () { return [].some.call(all('#cal button:not(.e)'), function (b) { return b.lastChild.offsetWidth > b.clientWidth - 1 || b.firstChild.offsetHeight + b.lastChild.offsetHeight > b.clientHeight; }); });
+  fit(all('#cal button b,#cal button small'), function () { return [].some.call(all('#cal button:not(.e)'), function (b) { return b.lastChild.offsetWidth > b.clientWidth - (b.clientWidth > 36 ? 5 : 3) || b.firstChild.offsetHeight + b.lastChild.offsetHeight > b.clientHeight; }); });
   [].forEach.call(all('.join2 .jt'), function (j) {   
     const ar = j.parentNode.querySelector('i'), r = document.createRange(), t = [].filter.call(j.childNodes, function (n) { return n.nodeType === 3 && n.nodeValue.trim(); })[0];
     if (!ar || !t) return; r.selectNodeContents(t);
