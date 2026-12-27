@@ -261,7 +261,7 @@ html body .g5.csw.csw{border:1px solid #22C55E!important;box-shadow:none!importa
 .bk .row{background:#121214;border:1px solid #26262b;border-radius:13px;padding:14px;margin-top:10px}.bk .row i{width:28px;height:28px}
 .bk .go,.bk .go.yt{top:auto!important;bottom:14px;transform:translate(-50%,0);box-shadow:none}.bk.b1 .row{padding:26px 14px}
 .bk .go,.bk.b1 .go{bottom:calc(14px + var(--gb,0px))}
-.sl5 .s5r .k5{width:25px;flex:none}.sl5 .s5r .s5t.sq .tm{flex:0 1 auto}.sl5 .s5r .s5t .tm{flex:none}
+.sl5 .s5r .k5{width:25px;flex:none}.sl5 .s5r .s5t.sq .tm{flex:0 1 auto;white-space:normal;text-overflow:clip;line-height:1.15;min-width:min-content}.sl5 .s5r .s5t.sa .tm{min-width:0;overflow-wrap:anywhere}.sl5 .s5r .s5t .tm{flex:none}
 .sl5 .s5r .s5m{grid-template-columns:auto minmax(0,1fr) auto auto}.sl5 .s5r .k:empty{display:none}.sl5 .s5r .o:has(+.k:empty){margin-right:-10px}
 .vc{border-radius:18px;box-shadow:none}#roBox{border:1px solid #26262b!important;background:#0b0b0d!important}
 .bar{gap:10px}.bar .l,.bar .l>div{min-width:0}.bar .l img{flex:none}.bar .l b,.bar .l small{white-space:nowrap}.bar .vip{flex:none;white-space:nowrap}.btns a{white-space:nowrap}.btns a svg{flex:none}
@@ -353,13 +353,13 @@ html body .g5.csw.csw{border:1px solid #22C55E!important;box-shadow:none!importa
   <a class="lg" href="#"><img src="icons/icon-192.png" alt="Match Vision"></a>
   <nav><a href="vip/#t-terms">Terms</a><a href="vip/#t-refund">Refunds</a><a href="vip/#t-play">Responsible Play</a><a href="vip/#t-privacy">Privacy</a><a href="vip/#faq">FAQ</a></nav>
   <div class="age"><span>Adults only. Predictions are based on data and analysis. No outcome is guaranteed.</span></div>
-  <div class="cp2">© 2026 Match Vision · Home <span id="homeVer">9.3.12</span></div>
+  <div class="cp2">© 2026 Match Vision · Home <span id="homeVer">9.3.13</span></div>
   <a class="top" href="#">Back to top ↑</a>
 </footer>
 </div>
 
 <script>
-const PAGE_VERSION='9.3.12';   
+const PAGE_VERSION='9.3.13';   
 try{document.getElementById('homeVer').textContent=PAGE_VERSION;}catch(e){}   
 const APP='https://kwabenaphill.github.io/matchvision-app/';
 const $=id=>document.getElementById(id);
@@ -673,7 +673,7 @@ document.addEventListener('click',e=>{const w=e.target.closest('.whyl,.mvr');if(
   const one=(e,room,lo,q)=>{const k=ep+'|'+Math.round(room)+'|'+e.textContent;if(!e.clientWidth&&!e.offsetWidth||e._ok===k)return;e.style.removeProperty('font-size');const W=()=>{R.selectNodeContents(e);return R.getBoundingClientRect().width;};let f=parseFloat(getComputedStyle(e).fontSize)||14;while(f>lo&&W()>room){f-=.5;e.style.setProperty('font-size',f+'px','important');}e._ok=k;};
   function rows(){const B=document.querySelector('.bar'),v=B&&B.querySelector('.vip');if(v)B.querySelectorAll('.l b,.l small').forEach(b=>one(b,v.getBoundingClientRect().left-b.getBoundingClientRect().left-10,10));document.querySelectorAll('.btns a').forEach(a=>one(a,a.clientWidth-20,11));document.querySelectorAll('.kick span').forEach(a=>one(a,a.parentElement.clientWidth-24,10));
     document.querySelectorAll('.g5 .w5').forEach(c=>{const I=c.querySelectorAll('.c5 i'),b=c.querySelector('.m5>b'),em=c.querySelector('.m5>em');if(I.length<2||!c.clientWidth)return;const k=ep+'|'+c.clientWidth+'|'+c.textContent;if(c._ok===k)return;const gap=I[1].getBoundingClientRect().left-I[0].getBoundingClientRect().right-8;b._ok=0;one(b,gap,18);if(em){em._ok=0;one(em,gap,8);}let q=parseFloat(getComputedStyle(b).fontSize);while(q>18&&c.querySelector('.m5').getBoundingClientRect().height>61){q-=.5;b.style.setProperty('font-size',q+'px','important');}c._ok=k;});}    
-  function fit(){room();rows();document.querySelectorAll('.tp4').forEach(h=>{if(!h.clientWidth||h._w===ep+'|'+h.clientWidth+h.textContent)return;const a=h.children[0],b=h.children[1];a.style.padding='';for(let z=19;z>=12;z-=.5){h.style.setProperty('--z',z+'px');if(z<17)a.style.padding='0 28px 0 14px';if(a.offsetWidth+(b?b.offsetWidth+30:0)<=h.clientWidth)break;}h._w=ep+'|'+h.clientWidth+h.textContent;});document.querySelectorAll('.sl5 .s5t').forEach(h=>{if(!h.clientWidth||h._w===ep+'|'+h.clientWidth+h.textContent)return;for(let z=14;z>=10;z-=.5){h.style.fontSize=z+'px';h.style.gap=z<12?'5px':'';if(h.scrollWidth<=h.clientWidth)break;}h.classList.toggle('sq',h.scrollWidth>h.clientWidth);h._w=ep+'|'+h.clientWidth+h.textContent;});document.querySelectorAll('.g5 .gcp,.sl5 .s5p,.g5 .c5 b,.g5 .h b').forEach(t=>{if(!t.clientWidth)return;const tight=!t.matches('.gcp,.s5p'),key=()=>ep+'|'+t.clientWidth+'|'+t.parentElement.clientWidth+'|'+t.textContent;
+  function fit(){room();rows();document.querySelectorAll('.tp4').forEach(h=>{if(!h.clientWidth||h._w===ep+'|'+h.clientWidth+h.textContent)return;const a=h.children[0],b=h.children[1];a.style.padding='';for(let z=19;z>=12;z-=.5){h.style.setProperty('--z',z+'px');if(z<17)a.style.padding='0 28px 0 14px';if(a.offsetWidth+(b?b.offsetWidth+30:0)<=h.clientWidth)break;}h._w=ep+'|'+h.clientWidth+h.textContent;});document.querySelectorAll('.sl5 .s5t').forEach(h=>{if(!h.clientWidth||h._w===ep+'|'+h.clientWidth+h.textContent)return;h.classList.remove('sq','sa');for(let z=14;z>=10;z-=.5){h.style.fontSize=z+'px';h.style.gap=z<12?'5px':'';if(h.scrollWidth<=h.clientWidth)break;}if(h.classList.toggle('sq',h.scrollWidth>h.clientWidth)){for(let z=11;z>=9;z-=.5){h.style.fontSize=z+'px';if(h.scrollWidth<=h.clientWidth)break;}h.classList.toggle('sa',h.scrollWidth>h.clientWidth);}h._w=ep+'|'+h.clientWidth+h.textContent;});document.querySelectorAll('.g5 .gcp,.sl5 .s5p,.g5 .c5 b,.g5 .h b').forEach(t=>{if(!t.clientWidth)return;const tight=!t.matches('.gcp,.s5p'),key=()=>ep+'|'+t.clientWidth+'|'+t.parentElement.clientWidth+'|'+t.textContent;
     if(t._fk===key())return;t.style.removeProperty('font-size');const nm=t.matches('.c5 b');t.classList.remove('n2');let f=parseFloat(getComputedStyle(t).fontSize)||16;while(f>(nm?11:9)&&wide(t,tight)){f-=.5;t.style.setProperty('font-size',f+'px','important');}if(nm&&wide(t,tight)){t.classList.add('n2');t.style.setProperty('font-size','12px','important');}t._fk=key();});}    
   let q=0;const later=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;fit();});};new MutationObserver(later).observe(document.body,{childList:true,subtree:true});window.addEventListener('resize',later);document.addEventListener('click',()=>setTimeout(fit,30));
   try{document.fonts.addEventListener('loadingdone',()=>{ep++;fit();});}catch(e){}fit();})();    
