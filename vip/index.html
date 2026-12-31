@@ -1019,7 +1019,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 
 
-const PAGE_VERSION = '8.12.28';   
+const PAGE_VERSION = '8.12.29';   
 
 
 
@@ -2196,6 +2196,19 @@ function faqScores(t, ws) {
   sc.sort(function (a, b) { return b[0] - a[0]; });
   return sc;
 }
+function faqFits(text, ws, k, R, near) {   // S14.542: a ready answer only when it covers what the person wrote, the same as in the bot
+  if (!R.fit || !R.plain || k.team) return true;
+  if (new RegExp(R.buy).test(k.id)) return !new RegExp(R.other, 'i').test(text);
+  if (k.id.indexOf('refund') === 0 && /\b(my|me)\b/i.test(text)) return false;
+  const kw = {}; k.k.forEach(function (x) { x.split(' ').forEach(function (w) { kw[w] = 1; }); });
+  const all = Object.keys(kw), ag = R.against || [], ok = [], no = [];
+  ws.forEach(function (x) { const w = x.replace(/^[.,!'-]+|[.,!'-]+$/g, ''); if (w.length < 2) return;
+    const kn = kw[w] || all.some(function (y) { return near(w, y); }), pl = R.plain.indexOf(w) >= 0;
+    if (kn) { if (!pl) ok.push(w); } else if (!pl || ag.indexOf(w) >= 0) no.push(w); });
+  if ((R.small || []).indexOf(k.id) >= 0) return !no.length;
+  if (no.some(function (w) { return ag.indexOf(w) >= 0; })) return false;
+  return !no.length || ok.length >= 2 * no.length || (ok.length >= no.length && no.length === 1);
+}
 function faqPick(text) {                          
   const t = faqNorm(text), ws = t.trim().split(' ').filter(Boolean);
   if ((FAQR.team || FAQR.philip).some(function (rx) { try { return new RegExp(rx).test(t); } catch (e) { return false; } })) {   
@@ -2224,7 +2237,7 @@ function faqPick(text) {
   if (n && !(b - n >= 1.5 || b >= 1.6 * n)) return null;                         
   if (sure && b < 3 && !short) return null;                                       
   if (sure && SMALL.indexOf(k.id) >= 0 && b < 3 && ws.length > 3) return null;    
-  return k;
+  return faqFits(String(text), ws, k, FAQR, nearBot) ? k : null;
 }
 
 const BOTT = 't.me/MatchVision707Bot';
