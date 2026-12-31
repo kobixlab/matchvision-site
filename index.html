@@ -327,7 +327,7 @@ html body .g5.csw.csw{border:1px solid #22C55E!important;box-shadow:none!importa
 
   <section class="sec" id="s-premium">
     <div class="sh rv"><svg width="14" height="14" style="color:var(--gold)"><use href="#i-cr"/></svg><span style="color:var(--gold)">Vision Premium</span></div>
-    <div class="vn rv"><div class="tp4 gd"><span><svg viewBox="0 0 30 34"><use href="#i-cr"/></svg>VIP PICKS</span><b id="vnD1"></b></div><img src="media/vc-picks.jpg" alt="VIP PICKS, games hidden" loading="lazy"><div class="fade"></div></div>
+    <div class="vn rv"><div class="tp4 gd"><span><svg viewBox="0 0 30 34"><use href="#i-cr"/></svg>VIP PICKS</span><b id="vnD1"></b></div><img id="vnP" src="media/vc-picks-5.jpg" alt="VIP PICKS, games hidden" loading="lazy"><div class="fade"></div></div>
     <div class="vu rv"><div class="r"><div><h3>Today's VIP Picks</h3><p>Up to 5 picks, 1 unit each</p></div><div class="pr" id="hPrice">$19<small>a month</small></div></div>
       <a class="jb lime shine" href="vip/"><svg><use href="#i-cr"/></svg>Join Vision Premium<svg><use href="#i-ar"/></svg></a></div>
     <div class="gap"></div>
@@ -378,7 +378,7 @@ html body .g5.csw.csw{border:1px solid #22C55E!important;box-shadow:none!importa
 </div>
 
 <script>
-const PAGE_VERSION='9.9';   
+const PAGE_VERSION='9.10';   
 try{document.getElementById('homeVer').textContent=PAGE_VERSION;}catch(e){}   
 try {   
   const q = location.search.toLowerCase(), r = document.referrer.toLowerCase();
@@ -714,6 +714,7 @@ $('rChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!
  
 async function getJSON(u){const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json();}
 function cards(){const c=(feed&&feed.cards)||{},d0=((feed&&todayDay())||{}).date,sd=k=>{const q=new Date(k+'T12:00:00');return [q.getDate(),SLMO[q.getMonth()].slice(0,3),q];};   /* S14.514: the VIP cards, the Rollover and the Weekly Acca only when they are on */
+  if(d0){const n=c.vip===d0&&+c.picks||5,f=`media/vc-picks-${Math.max(1,Math.min(5,n))}.jpg`;if($('vnP').getAttribute('src')!==f)$('vnP').src=f;}   /* S14.556: the hidden card with today's number of VIP Picks (the bot says it; 5 until then) */
   if(d0)['vnD1','vnD2','vnD3'].forEach(i=>{$(i).textContent=sd(d0).slice(0,2).join(' ');});
   $('roWrap').style.display=d0&&c.rollover===d0?'':'none';$('roDay').textContent=c.ro_day?'DAY '+c.ro_day:'';
   const w=String(c.weekly||'').slice(0,10);$('wkWrap').style.display=w?'':'none';if(w){const a=sd(w),q=a[2];q.setDate(q.getDate()+6);const b=[q.getDate(),SLMO[q.getMonth()].slice(0,3)];$('wkD').textContent=a[1]===b[1]?`${a[0]}-${b[0]} ${b[1]}`:`${a[0]} ${a[1]}-${b[0]} ${b[1]}`;}}
