@@ -7,16 +7,13 @@
 <meta name="theme-color" content="#F3F7E4">
 <link rel="icon" href="../icons/icon-192.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Match Vision"><meta property="og:title" content="Vision Premium · Match Vision">
-<meta property="og:description" content="Our safest football picks every morning, $19 a month. Every VIP result shown, wins and losses.">
+<meta property="og:description" content="Our safest football picks every morning, $19 a month. Our last 28 VIP days shown.">
 <meta property="og:image" content="https://matchvision707.com/vip/share.jpg?v=2"><meta name="twitter:card" content="summary_large_image">
 <title>Payment Received · Vision Premium</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap">
 <style>
-/* Thank-you page 1.0 (Philip 1 Dec 2026, site 6.9): Whop sends every website buyer here with ?way=room|pm|wa|email.
-   S14.227 (Philip 25 Dec 2026): Email is off (EMAIL_ON below), an old Email link shows the Telegram step.
-   It tells them the one last step for the way they chose. Match Vision black + lime, same as the join page. */
 :root{--bg:#F3F7E4;--paper:#FFFFFF;--ink:#0D0D0D;--ink2:#2B2E25;--sub:#55594B;--lime:#DFFB51;--dark:#111111;--win:#16A34A;
   --f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--h:"Sora","Inter",system-ui,sans-serif}
 *{box-sizing:border-box}
@@ -47,9 +44,6 @@ h1{font-family:var(--h);font-size:28px;line-height:1.1;margin:4px 0 0;letter-spa
 .ok{margin:0;background:#16A34A14;border:1px solid #16A34A55;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.5;color:var(--ink2)}
 .small{font-size:13px;color:var(--sub);text-align:center;line-height:1.5;margin:4px 0 0}
 .small a{color:var(--ink);font-weight:700}
-.mail{display:flex;flex-direction:column;gap:8px;margin:2px 0 0}.mail label{font-size:13px;font-weight:800;color:var(--sub)}
-.mail input{font:600 16px var(--f);padding:13px 14px;border:2px solid #0D0D0D2E;border-radius:14px;background:#fff;color:var(--ink);width:100%}
-.mail .btn{min-height:50px;font-size:15.5px;border:0;cursor:pointer;font-family:inherit}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -63,23 +57,15 @@ h1{font-family:var(--h);font-size:28px;line-height:1.1;margin:4px 0 0;letter-spa
     <p>Welcome To Vision Premium. Thank you for joining us.</p>
   </section>
 
-  <!-- 1.1 (Philip 1 Dec 19:50): paid with the big Join button = choose where the games go NOW -->
   <section class="step" id="w-choose" hidden>
     <span class="lbl">One Last Step</span>
     <h2>Where Do You Want Your Games?</h2>
     <p class="tip"><span class="dot"></span><span><b>Tip: Telegram Is Our Fastest.</b> Your games land the second they drop.</span></p>
     <a class="btn lime" href="https://t.me/MatchVision707Bot?start=whop_room">📢 Telegram VIP Channel</a>
     <a class="btn dark" href="https://t.me/MatchVision707Bot?start=whop_pm">💬 Telegram Private Message</a>
-    <button class="btn ghost" type="button" id="emailBtn" hidden>✉️ Email</button>
     <p class="small" id="tgnote">Telegram opens our VIP bot: send it the email you just paid with and your access comes in seconds.</p>
-    <p class="ok" id="emailOk" hidden><b>✅ You Are All Set.</b> Your VIP games come to <b>the email you paid with</b>, every day before kick-off. The first ones come within <span class="eh">2 hours</span> at the latest. The first day, check your spam folder and mark us as safe.</p>
-    <form class="mail" id="mailForm" hidden novalidate><label for="mailIn">Faster: type the email you paid with</label>
-      <input id="mailIn" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="you@example.com" required>
-      <button class="btn dark" type="submit" id="mailBtn">Start My Games Now</button></form>
-    <p class="ok" id="mailOk" hidden><b>✅ Got It.</b> We start your VIP games at that email now.</p>
   </section>
 
-  <!-- Telegram VIP Channel / Telegram private message -->
   <section class="step" id="w-tg" hidden>
     <span class="lbl">One Last Tap</span>
     <h2>Get Your Private VIP Link</h2>
@@ -89,7 +75,6 @@ h1{font-family:var(--h);font-size:28px;line-height:1.1;margin:4px 0 0;letter-spa
     <p class="small" id="pmnote" hidden>Your VIP games then come straight to your Telegram chats.</p>
   </section>
 
-  <!-- WhatsApp -->
   <section class="step" id="w-wa" hidden>
     <span class="lbl">One Last Tap</span>
     <h2>Send Us Your WhatsApp</h2>
@@ -98,14 +83,6 @@ h1{font-family:var(--h);font-size:28px;line-height:1.1;margin:4px 0 0;letter-spa
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </section>
 
-  <!-- Email -->
-  <section class="step" id="w-email" hidden>
-    <span class="lbl">You Are All Set</span>
-    <h2>Your Games Come By Email</h2>
-    <p>Your VIP games come to <b>the email you paid with</b>, every day before kick-off. The first ones come within <span class="eh">2 hours</span> at the latest. The first day, check your spam folder and mark us as safe.</p>
-  </section>
-
-  <!-- Telegram is our fastest (WhatsApp and Email buyers) -->
   <section class="fast" id="fast" hidden>
     <b>⚡ Telegram Is Our Fastest</b>
     <p>Your games land the second they drop. Want them on Telegram instead? Open our VIP bot and send it the email you paid with.</p>
@@ -115,14 +92,18 @@ h1{font-family:var(--h);font-size:28px;line-height:1.1;margin:4px 0 0;letter-spa
   <p class="small">Questions? <a href="https://t.me/MatchVision707Bot">Message our VIP assistant</a> · <a href="./">Back to Vision Premium</a></p>
 </main>
 <script>
-// WhatsApp number with country code, digits only (the same one as the join page's WA).
+const FROM = (function () { try {
+  const k = 'mvFrom', q = location.search.toLowerCase(), r = document.referrer.toLowerCase(), old = localStorage.getItem(k);
+  if (/[?&]w=/.test(q)) { localStorage.setItem(k, 'bot'); return ''; }
+  const f = /[?&]yt\b/.test(q) || /youtube\.com|youtu\.be|android\.youtube/.test(r) ? 'yt' : /[?&]tg\b/.test(q) || /\/\/t\.me|telegram/.test(r) ? 'tg' : '';
+  if (f && !old) localStorage.setItem(k, f);
+  const s = old || f || 'web'; return s === 'bot' ? '' : '_' + s;
+} catch (e) { return '_web'; } })();
+document.addEventListener('click', function (e) {
+  const a = e.target.closest && e.target.closest('a[href*="MatchVision707Bot?start="]');
+  if (a && FROM && !/_(yt|tg|web)$/.test(a.href)) a.href += FROM;
+}, true);
 const WA = '';
-const EMAIL_ON = false;   // true = Email is back as a way to get the games
-const CLAIM = 'https://mv-vip.matchvision707.workers.dev/api/pub/claim';   // S6.16: the members worker passes it to the bot (job B)
-fetch('https://kwabenaphill.github.io/matchvision-app/join/vip.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
-  const h = +(j && j.email_hours);                 // WHOP_SITE_EMAIL_HOURS from the bot
-  if (h > 0 && h <= 72) document.querySelectorAll('.eh').forEach(function (e) { e.textContent = h === 1 ? '1 hour' : h + ' hours'; });
-}).catch(function () {});
 const way = (new URLSearchParams(location.search).get('way') || 'room').toLowerCase();
 const $ = function (id) { return document.getElementById(id); };
 if (way === 'wa' && WA) {
@@ -132,21 +113,6 @@ if (way === 'wa' && WA) {
     'Hi Match Vision, I just paid for Vision Premium on your website. Please send my VIP games to this WhatsApp number. The email I paid with: ');
 } else if (way === 'choose') {
   $('w-choose').hidden = false;
-  $('emailBtn').hidden = !EMAIL_ON;
-  $('emailBtn').addEventListener('click', function () { $('emailOk').hidden = false; $('mailForm').hidden = false; $('tgnote').hidden = true; this.hidden = true; });
-  $('mailForm').addEventListener('submit', function (e) {   // S6.16 (WEB-12): the Email choice goes to the bot with the email they paid with
-    e.preventDefault();
-    const em = $('mailIn').value.trim();
-    if (!/^[^\s@]{1,64}@[^\s@]{1,80}\.[^\s@]{2,}$/.test(em)) { $('mailIn').focus(); return; }
-    const ref = {}; new URLSearchParams(location.search).forEach(function (v, k) { if (/^(membership|receipt|payment|checkout|plan)_?id$|^session$/.test(k)) ref[k] = v.slice(0, 80); });
-    $('mailBtn').disabled = true;
-    fetch(CLAIM, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ way: 'email', email: em, ref: ref }) })
-      .then(function (r) { if (!r.ok) throw r.status; $('mailForm').hidden = true; $('mailOk').hidden = false; })
-      .catch(function () { $('mailForm').hidden = true; });   // not reached: the bot still sends the games within the hours above
-  });
-} else if (way === 'email' && EMAIL_ON) {
-  $('w-email').hidden = false;
-  $('fast').hidden = false;
 } else {
   $('w-tg').hidden = false;
   if (way === 'pm') $('pmnote').hidden = false;
