@@ -677,6 +677,8 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
     </div>
     <div class="board" id="board">
       <div class="t"><b id="calRange">Loading…</b><span id="calWeek"></span></div>
+      <div class="calspan" id="calSpan"></div>
+      <div class="calhead" id="calHead" aria-hidden="true"></div>
       <div class="cal" id="cal"></div>
       <div class="key"><span class="kp"><i></i>Plus Day</span><span class="kw"><i></i>VIP Win</span><span class="kl"><i></i>No Win</span></div>
       <div class="dayinfo hint" id="dayinfo"><span class="hi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.6-2.2L4 15.6a1.6 1.6 0 0 1 2.4-2.1L9 16"/></svg></span><span id="dayText">Tap A Green Day To See What Won</span></div>
@@ -850,7 +852,7 @@ footer{margin-bottom:calc(-150px - env(safe-area-inset-bottom,0px));padding-bott
     <a class="brand" href="#" aria-label="Back To Top"><img src="data:image/png;base64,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" alt="Match Vision" fetchpriority="high" onerror="this.replaceWith(Object.assign(document.createElement('b'),{className:'lw',textContent:'MV.'}))"></a>
     <div class="flinks"><button data-goto="t-terms">Terms</button><button data-goto="t-refund">Refunds</button><button data-goto="t-play">Responsible Play</button><button data-goto="t-privacy">Privacy</button><button data-goto="faq">FAQ</button></div>
     <div>Adults only. Predictions are based on data and analysis. No outcome is guaranteed.</div>
-    <div>© <span id="yr">2026</span> Match Vision · Vision Premium · Page <span id="pv">8.12.31</span></div>
+    <div>© <span id="yr">2026</span> Match Vision · Vision Premium · Page <span id="pv">8.12.32</span></div>
     <button class="up" type="button" id="backtop">Back to top ↑</button>
   </footer>
 </main>
@@ -1019,7 +1021,7 @@ $('yr').textContent = new Date().getFullYear();
 $('backtop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
 
 
-const PAGE_VERSION = '8.12.31';   
+const PAGE_VERSION = '8.12.32';   
 
 
 
@@ -1553,7 +1555,13 @@ function words(iso) { const d = new Date(iso + 'T12:00:00Z'); return DAYS[d.getU
 
 
 function dayU(r) { return typeof r.day === 'number' ? r.day : typeof r.units === 'number' ? r.units : null; }
-function dayWin(r) { return typeof r.win === 'boolean' ? r.win : r.won === r.of || r.units > 0; }
+/* S14.595 (Philip 1 Jan 20:36): a card counts as won only when ALL of it won; the days before 2 January keep the old rule (picks in plus) */
+const ALL_FROM = '2027-01-02';
+function cardAll(c) { return !!c.win && (c.key !== 'picks' || c.won === c.of); }
+function cardUp(r, c) { return r.date < ALL_FROM ? !!c.win : cardAll(c); }
+function cardRank(r, c) { return cardAll(c) ? (c.key === 'picks' ? 1e6 : 1e3 + (Number(c.total) || 0)) : cardUp(r, c) ? 1 : 0; }
+function nth(n) { const v = n % 100; return n + '<sup>' + (v > 10 && v < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th') + '</sup>'; }
+function dayWin(r) { if (r.date >= ALL_FROM && r.cards && r.cards.length) return r.cards.some(cardAll); return typeof r.win === 'boolean' ? r.win : r.won === r.of || r.units > 0; }
 function dayPlus(r) { const u = dayU(r); return u === null ? r.won === r.of : u > 0; }
 function dayG(r) { return r.cards && r.cards.length ? r.cards.reduce(function (a, c) { return [a[0] + c.won, a[1] + c.of]; }, [0, 0]) : [r.won, r.of]; }
 function recC(r) { return dayWin(r) ? 'w' + (dayPlus(r) ? ' pl' : '') : 'l'; }
@@ -1567,7 +1575,7 @@ function showRecord(list) {
   document.querySelectorAll('[data-k="won"]').forEach(function (el) { countUp(el, W, ''); });
   document.querySelectorAll('[data-k="rate"]').forEach(function (el) { countUp(el, Math.round(W * 100 / N), '%'); });
   document.querySelectorAll('[data-k="perfect"]').forEach(function (el) { countUp(el, perfect, ''); });
-  const cw = days.reduce(function (a, r) { return a + (r.cards || []).filter(function (c) { return c.win; }).length; }, 0);
+  const cw = days.reduce(function (a, r) { return a + (r.cards || []).filter(function (c) { return cardUp(r, c); }).length; }, 0);
   document.querySelectorAll('[data-k="cards"]').forEach(function (el) { countUp(el, cw, ''); });
   document.querySelectorAll('[data-k="days"]').forEach(function (el) { countUp(el, days.length, ''); });
   const last = days.slice(-28);
@@ -1575,12 +1583,18 @@ function showRecord(list) {
   const wd = last.filter(dayWin).length;
   $('recDaysW').textContent = last.reduce(function (a, r) { return a + dayG(r)[0]; }, 0);
   let k = 0;
+  /* S14.594 (Philip 1 Jan: style 4): like a real calendar, the names of the days on top, 1st 2nd 3rd; a day without VIP games keeps its empty place */
+  const at = function (iso) { return new Date(iso + 'T12:00:00Z'); }, lab = function (iso, mo) { const d = at(iso); return nth(d.getUTCDate()).replace(/<.?sup>/g, '') + (mo ? ' ' + MONTHS[d.getUTCMonth()] : ''); };
+  const a0 = last[0].date, z0 = last[last.length - 1].date, gone = '<button type="button" class="e" tabindex="-1" aria-hidden="true"></button>';
+  $('calSpan').textContent = lab(a0, a0.slice(0, 7) !== z0.slice(0, 7)) + ' To ' + lab(z0, true);
+  $('calHead').innerHTML = [0, 1, 2, 3, 4, 5, 6].map(function (i) { return '<span>' + DAYS[(at(a0).getUTCDay() + i) % 7].slice(0, 3) + '</span>'; }).join('');
   const cells = last.map(function (r, i) {
-    const c = recC(r);
-    return '<button type="button" style="--k:' + (k++) + '" class="' + c + '" data-i="' + (days.length - last.length + i) + '" aria-label="' + words(r.date) + ': ' + (dayWin(r) ? 'A VIP Win' : 'No VIP Win') + '">' +
-      '<b>' + Number(r.date.slice(8, 10)) + '</b><small></small></button>';
+    const c = recC(r), miss = i ? Math.max(0, Math.round((at(r.date) - at(last[i - 1].date)) / 864e5) - 1) : 0;
+    k += miss;
+    return gone.repeat(miss) + '<button type="button" style="--k:' + (k++) + '" class="' + c + '" data-i="' + (days.length - last.length + i) + '" aria-label="' + words(r.date) + ': ' + (dayWin(r) ? 'A VIP Win' : 'No VIP Win') + '">' +
+      '<b class="o">' + nth(Number(r.date.slice(8, 10))) + '</b></button>';
   });
-  while (cells.length % 7) cells.push('<button type="button" class="e" style="--k:' + (k++) + '" tabindex="-1" aria-hidden="true"></button>');
+  while (k % 7) { cells.push(gone); k++; }
   $('cal').innerHTML = cells.join('');
   watch([$('board')], 'go');
   const withImg = days.filter(function (r) { return r.img; }).reverse();
@@ -1593,7 +1607,7 @@ function showRecord(list) {
 
   const winsAll = [], olderW = [];
   days.slice().reverse().forEach(function (r) { if (r.date < WINS_FROM) return; const cs = (r.cards || []).filter(function (c) { return c.img; });
-    cs.forEach(function (c) { const w = c.key === 'picks' ? r.fwd === true && c.units > 0 : c.win && (!/^slip/.test(c.key) || cs.every(function (x) { return x.win; }));
+    cs.forEach(function (c) { const w = c.key === 'picks' ? cardAll(c) : c.win && (!/^slip/.test(c.key) || cs.every(function (x) { return x.win; }));
       if (w) (c.key === 'vip' || /^slip/.test(c.key) ? olderW : winsAll).push({ r: r, c: c }); }); });
   shots = [];
   function vipX(x) { const c = x.c, tag = c.key === 'picks' ? fmtU(c.units) + ' U' : 'WON ' + Number(c.total).toFixed(2), nm = c.key === 'vip' ? 'VIP' : c.name.replace(/^VIP (?=S)/, '');
@@ -1601,9 +1615,9 @@ function showRecord(list) {
   function xtra(r, nm, title, tag) { shots.push({ src: MVA + r.img, title: title, date: r.date }); return { r: r, v: shots.length - 1, nm: nm, tag: tag }; }
   const won = function (k) { return ((window.MVX || {})[k] || []).filter(function (r) { return r && r.img && r.of && r.won === r.of && r.date >= WINS_FROM; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; }); };
   const more = won('weekly').map(function (r) { return [r, 'VIP Weekly Acca', 'All Won']; }).concat(won('t10').map(function (r) { return [r, 'Top 10 Picks', r.won + '/' + r.of + ' Won']; })).sort(function (a, b) { return a[0].date < b[0].date ? 1 : -1; });
-  /* S14.520 (Philip 31 Dec 13:25): the newest day first; inside a day the won odds first, the biggest on top, the picks with their units after them */
+  /* S14.520 (Philip 31 Dec 13:25): the newest day first; inside a day the VIP Picks that ALL won, then the won odds, the biggest on top (S14.595: a card with a lost pick never shows here) */
   const od = function (n) { return Number(n) || 0; }, inOrder = function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : b.o - a.o; };
-  const vipQ = function (x) { return { d: x.r.date, o: x.c.key === 'picks' ? -1 : od(x.c.total), f: function () { return vipX(x); } }; };
+  const vipQ = function (x) { return { d: x.r.date, o: x.c.key === 'picks' ? 1e6 : od(x.c.total), f: function () { return vipX(x); } }; };
   let line = winsAll.map(vipQ).concat(more.map(function (m) { return { d: m[0].date, o: od(m[0].total || m[0].odds), f: function () { return xtra(m[0], m[1], m[1] + ' · ' + words(m[0].date) + ' · ' + m[2], m[2]); } }; })).sort(inOrder).slice(0, WINS_MAX);
   if (line.length < WINS_MAX) line = line.concat(olderW.slice(0, WINS_MAX - line.length).map(vipQ)).sort(inOrder);
   const wins = line.map(function (q) { return q.f(); });
@@ -1644,9 +1658,9 @@ function openRecord(kind) {
 }
 const daysheet = $('daysheet');
 function openDay(r) {   
-  const cs = (r && r.cards || []).filter(function (c) { return c.img; }).slice().sort(function (a, b) { return (b.win ? 1 : 0) - (a.win ? 1 : 0); });
+  const cs = (r && r.cards || []).filter(function (c) { return c.img; }).slice().sort(function (a, b) { return cardRank(r, b) - cardRank(r, a); });
   const im = cs.length ? cs : r && r.img ? [{ img: r.img, sm: r.sm, name: 'VIP' }] : []; if (!im.length) return;
-  const g = dayG(r), up = im.filter(function (c) { return c.win; }), rest = im.filter(function (c) { return !c.win; });
+  const g = dayG(r), up = im.filter(function (c) { return cardUp(r, c); }), rest = im.filter(function (c) { return !cardUp(r, c); });
   $('dsT').textContent = words(r.date); $('dsS').textContent = up.length && im.length > 1 ? (rest.length ? up.length + ' Of ' + im.length : 'All ' + im.length) + ' VIP Cards Won' : g[0] + ' Of ' + g[1] + ' Games Won';
   const pic = function (c) { return '<img decoding="async" src="' + MVA + (c.sm || c.img) + '" data-full="' + MVA + c.img + '" onerror="cardErr(this)" alt="' + c.name + ' ' + words(r.date) + (c.of ? ', ' + c.won + ' Of ' + c.of + ' Won' : '') + '">'; };
   $('dsC').innerHTML = (up.length ? '' : '<div class="nowin"><b>No VIP Win This Day</b></div>') + up.map(pic).join('') +
@@ -2539,7 +2553,7 @@ fetch(MVA + 'join/vip.json', { cache: 'no-store' })
   });
 </script>
 <script> (function(){var a=document.getElementById('baramt'),p=document.getElementById('barPay');if(!a||!p)return;function put(){var v=(a.textContent||'').trim()||'$19';p.innerHTML='<span class=pr>'+v.replace(/</g,'')+'<small> /month</small></span><span>Pay Now &rarr;</span>';p.setAttribute('aria-label','Pay '+v+' a month');}put();try{new MutationObserver(put).observe(a,{childList:true,characterData:true,subtree:true});}catch(e){}})();</script><style id="b67">.daysheet{position:fixed;inset:0;z-index:60;background:#0B0B0C;display:flex;flex-direction:column;animation:fade .2s ease}.daysheet[hidden]{display:none}.dsh{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;border-bottom:1px solid #FFFFFF1F}.dsh b{display:block;font-family:var(--h);font-size:19px;font-weight:800;line-height:1.2}.dsh small{display:block;color:#B5B5BA;font-size:13px;margin-top:3px;font-variant-numeric:tabular-nums}.dsh button{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:#FFFFFF1F;color:#fff;font-size:20px}.dsc{overflow-y:auto;overscroll-behavior:contain;padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:14px}.dsc img{display:block;width:100%;max-width:440px;aspect-ratio:1;border-radius:18px;box-shadow:inset 0 0 0 1px #FFFFFF1F;outline:1px solid #FFFFFF24;outline-offset:-1px;background:#0B0B0C;color:transparent;flex:none}
-.cal button small{display:none}.cal button b{font-size:clamp(15px,4.6vw,18px)}#calWeek i{font-style:normal;color:#8E8E93}#record .board .t span b.pl{margin:0}.key{justify-content:flex-start;gap:18px}.key .kp{display:none}.key .kw i{background:var(--win)}.key .kl i{background:#3A3A3E}.dsmore{display:block;width:100%;min-height:52px;border-radius:14px;border:1px solid #FFFFFF2E;background:#1C1C1F;color:#fff;font-family:inherit;font-weight:800;font-size:16px;flex:none}.nowin{text-align:center;padding:34px 16px;color:#fff;flex:none}.nowin b{font-size:21px;font-weight:900}#record .kpi:hover{transform:none}.cnt{display:block;background:#0B0B0C;color:#fff;border-radius:16px;padding:4px 16px;margin-top:4px}.cnt>span{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #FFFFFF1C;font-weight:800;font-size:15px}.cnt>span.tt{border:0}.cnt b{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums}.cnt .pl{color:#22C55E}.cnt .mi{color:#A1A1AA}.cnt .tt .pl{color:var(--lime)}.cnh{display:block;margin-top:12px;font-size:13.5px;line-height:1.5}.cal button.l{background:#2A2A2D;color:#8E8E93}
+.calspan{color:#B5B5BA;font-weight:600;font-size:14px;margin:-6px 0 14px}.calspan:empty{display:none}.calhead{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:0 0 8px}.calhead span{text-align:center;color:#B5B5BA;font-size:12px;font-weight:700}.cal button b.o{display:inline-flex;align-items:flex-start;line-height:1;font-size:clamp(14px,4.3vw,17px)}.cal b.o sup{font-size:.64em;font-weight:800;line-height:1;margin:0 0 0 1px;vertical-align:baseline}.cal button small{display:none}.cal button b{font-size:clamp(15px,4.6vw,18px)}#calWeek i{font-style:normal;color:#8E8E93}#record .board .t span b.pl{margin:0}.key{justify-content:flex-start;gap:18px}.key .kp{display:none}.key .kw i{background:var(--win)}.key .kl i{background:#3A3A3E}.dsmore{display:block;width:100%;min-height:52px;border-radius:14px;border:1px solid #FFFFFF2E;background:#1C1C1F;color:#fff;font-family:inherit;font-weight:800;font-size:16px;flex:none}.nowin{text-align:center;padding:34px 16px;color:#fff;flex:none}.nowin b{font-size:21px;font-weight:900}#record .kpi:hover{transform:none}.cnt{display:block;background:#0B0B0C;color:#fff;border-radius:16px;padding:4px 16px;margin-top:4px}.cnt>span{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #FFFFFF1C;font-weight:800;font-size:15px}.cnt>span.tt{border:0}.cnt b{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums}.cnt .pl{color:#22C55E}.cnt .mi{color:#A1A1AA}.cnt .tt .pl{color:var(--lime)}.cnh{display:block;margin-top:12px;font-size:13.5px;line-height:1.5}.cal button.l{background:#2A2A2D;color:#8E8E93}
 </style><style id="b66">.iconbtn{position:relative}.iconbtn::after{content:"";position:absolute;inset:-4px -2px}.vsound::before{content:"";position:absolute;inset:-8px}.paywith button{position:relative}.paywith button::after{content:"";position:absolute;inset:-6px -2px}.agree{line-height:1.9}.agree button{padding:5px 3px;margin:-5px -3px}footer .flinks{row-gap:0;margin:-13px 0}footer .flinks button{padding:13px 0}</style>
 </body>
 </html>
