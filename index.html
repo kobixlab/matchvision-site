@@ -323,15 +323,15 @@ html body .g5.csw.csw{border:1px solid #22C55E!important;box-shadow:none!importa
 
   <section class="sec" id="s-premium">
     <div class="sh rv"><svg width="14" height="14" style="color:var(--gold)"><use href="#i-cr"/></svg><span style="color:var(--gold)">Vision Premium</span></div>
-    <div class="vn rv"><div class="tp4 gd"><span><svg viewBox="0 0 30 34"><use href="#i-cr"/></svg><span>VIP PICKS<small id="vnD1"></small></span></span></div><img id="vnP" src="media/vc-picks-2.jpg" alt="VIP PICKS, games hidden" loading="lazy"><div class="fade"></div></div>
+    <div class="vn rv"><div class="tp4 gd"><span><svg viewBox="0 0 30 34"><use href="#i-cr"/></svg><span>VIP PICKS<small id="vnD1"></small></span></span></div><img id="vnP" src="media/vc-picks-2.jpg?v=2" alt="VIP PICKS, games hidden" loading="lazy"><div class="fade"></div></div>
     <div class="vu rv"><div class="r"><div><h3>Today's VIP Picks</h3><p>Up to 2 picks, 1 unit each</p></div><div class="pr" id="hPrice">$19<small>a month</small></div></div>
       <a class="jb lime shine" href="vip/"><svg><use href="#i-cr"/></svg>Join Vision Premium<svg><use href="#i-ar"/></svg></a></div>
     <div class="gap"></div>
-    <div class="vn rv"><div class="tp4 gd"><span><svg viewBox="0 0 30 34"><use href="#i-cr"/></svg><span>VIP SOLID 5<small id="vnD2"></small></span></span></div><img src="media/vc-solid5.jpg" alt="VIP SOLID 5, games hidden" loading="lazy"><div class="fade"></div></div>
+    <div class="vn rv"><div class="tp4 gd"><span><svg viewBox="0 0 30 34"><use href="#i-cr"/></svg><span>VIP SOLID 5<small id="vnD2"></small></span></span></div><img src="media/vc-solid5.jpg?v=2" alt="VIP SOLID 5, games hidden" loading="lazy"><div class="fade"></div></div>
     <div class="vu rv"><h3>VIP SOLID 5</h3><p>5 games on one slip, total odds 4 to 5</p>
       <a class="jb dk shine" href="vip/"><svg><use href="#i-lk"/></svg>Unlock SOLID 5<svg><use href="#i-ar"/></svg></a></div>
     <div class="gap"></div>
-    <div class="vn rv"><div class="tp4 gd"><span><svg viewBox="0 0 30 34"><use href="#i-cr"/></svg><span>VIP SAFE 3<small id="vnD3"></small></span></span></div><img src="media/vc-safe3.jpg" alt="VIP SAFE 3, games hidden" loading="lazy"><div class="fade"></div></div>
+    <div class="vn rv"><div class="tp4 gd"><span><svg viewBox="0 0 30 34"><use href="#i-cr"/></svg><span>VIP SAFE 3<small id="vnD3"></small></span></span></div><img src="media/vc-safe3.jpg?v=2" alt="VIP SAFE 3, games hidden" loading="lazy"><div class="fade"></div></div>
     <div class="vu rv"><h3>VIP SAFE 3</h3><p>3 games on one slip, total odds 2 to 3</p>
       <a class="jb dk shine" href="vip/"><svg><use href="#i-lk"/></svg>Unlock SAFE 3<svg><use href="#i-ar"/></svg></a></div>
     <div id="wkWrap" style="display:none"><div class="gap"></div>
@@ -364,13 +364,13 @@ html body .g5.csw.csw{border:1px solid #22C55E!important;box-shadow:none!importa
   <a class="lg" href="#"><img src="icons/icon-192.png" alt="Match Vision"></a>
   <nav><a href="vip/#t-terms">Terms</a><a href="vip/#t-refund">Refunds</a><a href="vip/#t-play">Responsible Play</a><a href="vip/#t-privacy">Privacy</a><a href="vip/#faq">FAQ</a></nav>
   <div class="age"><span>Adults only. Predictions are based on data and analysis. No outcome is guaranteed.</span></div>
-  <div class="cp2">© <span id="cpYear">2026</span> Match Vision · Home <span id="homeVer">9.13</span><script>document.getElementById("cpYear").textContent=Math.max(2026,new Date().getFullYear())</script></div>
+  <div class="cp2">© <span id="cpYear">2026</span> Match Vision · Home <span id="homeVer">9.14</span><script>document.getElementById("cpYear").textContent=Math.max(2026,new Date().getFullYear())</script></div>
   <a class="top" href="#">Back to top ↑</a>
 </footer>
 </div>
 
 <script>
-const PAGE_VERSION='9.13';   
+const PAGE_VERSION='9.14';   
 try{document.getElementById('homeVer').textContent=PAGE_VERSION;}catch(e){}   
 try {   
   const q = location.search.toLowerCase(), r = document.referrer.toLowerCase();
@@ -707,7 +707,7 @@ $('rChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!
  
 async function getJSON(u){const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json();}
 function cards(){const c=(feed&&feed.cards)||{},d0=((feed&&todayDay())||{}).date,sd=k=>{const q=new Date(k+'T12:00:00');return [q.getDate(),SLMO[q.getMonth()].slice(0,3),q];};   /* S14.514: the VIP cards, and the Weekly Acca only when it is on */
-  if(d0){const n=c.vip===d0&&+c.picks||2,f=`media/vc-picks-${Math.max(1,Math.min(5,n))}.jpg`;if($('vnP').getAttribute('src')!==f)$('vnP').src=f;}   /* S14.556: the hidden card with today's number of VIP Picks (the bot says it; 2 until then) */
+  if(d0){const n=c.vip===d0&&+c.picks||2,f=`media/vc-picks-${Math.max(1,Math.min(5,n))}.jpg?v=2`;if($('vnP').getAttribute('src')!==f)$('vnP').src=f;}   /* S14.556: the hidden card with today's number of VIP Picks (the bot says it; 2 until then) */
   if(d0)['vnD1','vnD2','vnD3'].forEach(i=>{$(i).textContent=new Date(d0+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}).replace(',','');});
   const w=String(c.weekly||'').slice(0,10);$('wkWrap').style.display=w?'':'none';if(w){const a=sd(w),q=a[2];q.setDate(q.getDate()+6);const b=[q.getDate(),SLMO[q.getMonth()].slice(0,3)],tc=x=>x[0]+x.slice(1).toLowerCase();$('wkD').textContent=a[1]===b[1]?`${a[0]} - ${b[0]} ${tc(b[1])}`:`${a[0]} ${tc(a[1])} - ${b[0]} ${tc(b[1])}`;}}
 
